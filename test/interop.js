@@ -25,6 +25,7 @@ try {
     () => document.getElementById("name").value === "native",
   );
   const pending = page.waitForEvent("download");
+  await page.click("#fileTab");
   await page.click("#game");
   const result = SkinDocument.fromBuffer(
     readFileSync(await (await pending).path()),

@@ -37,6 +37,7 @@ export async function advanced(page) {
       el.dispatchEvent(new Event("input"));
       el.dispatchEvent(new Event("change"));
     }, v);
+  await click("fileTab");
   await wait("new");
   await click("flat");
   await click("paintTab");
@@ -239,6 +240,7 @@ export async function advanced(page) {
     beforeMove.at(-1),
     ...beforeMove.slice(0, -1),
   ]);
+  await click("fileTab");
   await wait("new");
   await click("paintTab");
   await click("dual");

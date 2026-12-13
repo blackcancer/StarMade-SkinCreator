@@ -7,6 +7,7 @@ export async function details(page) {
     await click(id);
     await ready();
   };
+  await click("fileTab");
   await wait("new");
   await click("flat");
   await click("reset");

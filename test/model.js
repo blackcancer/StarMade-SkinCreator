@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 export async function model(page) {
   const $ = (id) => page.locator("#" + id),
     click = (id) => $(id).click();
+  await click("fileTab");
   await click("new");
   await $("size").evaluate((el) => (el.value = "4"));
   await page.waitForFunction(() => !document.body.inert);

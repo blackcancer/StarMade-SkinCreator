@@ -92,6 +92,7 @@ export async function workspace(page) {
   await page.waitForSelector("#cards img");
   assert.match(await page.textContent("#cards"), /Archive QoL/);
   await click("shelfClose");
+  await click("fileTab");
   await click("new");
   await page.waitForFunction(() => !document.body.inert);
   await click("library");

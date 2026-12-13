@@ -74,22 +74,46 @@ try {
         await page.setViewportSize({ width, height: width > 800 ? 720 : 844 });
         for (const lang of ["fr", "en", "de", "es", "ru", "ja"]) {
           await $("locale").selectOption(lang);
-          const clipped = await page.evaluate(() =>
-            [
-              ...document.querySelectorAll(
-                "nav button,nav input,header button,#locale",
-              ),
-            ]
-              .filter((el) => {
-                const bounds = el.getBoundingClientRect();
-                const parent = el.closest("nav,header").getBoundingClientRect();
-                return (
-                  bounds.top < parent.top - 1 ||
-                  bounds.bottom > parent.bottom + 1
-                );
-              })
-              .map((el) => el.id),
-          );
+          const clipped = await page.evaluate(() => {
+            const errors = [];
+            for (const tab of document.querySelectorAll(
+              "#studioTabs button:enabled",
+            )) {
+              tab.click();
+              const active = document.querySelectorAll(
+                ".commandsRow:not([hidden])",
+              );
+              if (
+                active.length !== 1 ||
+                active[0].id !== tab.getAttribute("aria-controls")
+              )
+                errors.push(tab.id);
+              errors.push(
+                ...[
+                  ...document.querySelectorAll(
+                    "nav button,nav input,header button,#locale",
+                  ),
+                ]
+                  .filter((el) => {
+                    if (!el.getClientRects().length) return false;
+                    const bounds = el.getBoundingClientRect();
+                    const parent = el
+                      .closest("nav,header")
+                      .getBoundingClientRect();
+                    return (
+                      (el.parentElement.id === "studioTabs" &&
+                        (el.scrollWidth > el.clientWidth + 1 ||
+                          el.scrollHeight > el.clientHeight + 1)) ||
+                      bounds.top < parent.top - 1 ||
+                      bounds.bottom > parent.bottom + 1
+                    );
+                  })
+                  .map((el) => el.id || el.title),
+              );
+            }
+            document.getElementById("paintTab").click();
+            return errors;
+          });
           assert.deepEqual(
             clipped,
             [],

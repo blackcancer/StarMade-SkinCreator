@@ -93,6 +93,7 @@ try {
   assert.match(await page.textContent("#maskTip"), /Pencil hides/);
   assert.match(await page.textContent("#layersPane"), /Drag rows/);
   await page.selectOption("#locale", "fr");
+  await click("helpTab");
   await click("help");
   await page.fill("#find", "bibliothèque");
   assert.match(await page.textContent("#instructions"), /30 versions/);
@@ -129,6 +130,7 @@ try {
     await click(id);
     return (await p).path();
   };
+  await click("fileTab");
   const archive = await download("export");
   const skin = SkinDocument.fromBuffer(
     await (await import("node:fs/promises")).readFile(archive),
@@ -159,6 +161,7 @@ try {
   assert.equal(await page.inputValue("#name"), "Pilote");
   await value("name", "Pilote bleu");
   const saved = await read(await download("save"));
+  await click("fileTab");
   await click("new");
   await ready();
   await upload("essai.skinproj", saved);
@@ -176,6 +179,7 @@ try {
   await page.keyboard.up("Alt");
   assert.ok(await page.isVisible("#erase.on"));
   await click("pen");
+  await click("helpTab");
   await click("help");
   await click("close");
   await click("solid");
@@ -309,6 +313,7 @@ try {
   await page.keyboard.press("Control+y");
   await ready();
   await page.keyboard.press("Control+s");
+  await click("fileTab");
   await click("new");
   await ready();
   const pristine = await state();
@@ -351,6 +356,7 @@ try {
   await click("pen");
   await upload("excess.png", png);
   await msg(/32/);
+  await click("fileTab");
   await click("new");
   await ready();
   await controls(page);

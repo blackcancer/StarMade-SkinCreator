@@ -2,6 +2,53 @@ import assert from "node:assert/strict";
 export async function controls(page) {
   const $ = (id) => page.locator("#" + id);
   const click = (id) => $(id).click();
+  assert.equal(await page.locator("header button").count(), 0);
+  assert.deepEqual(
+    await page
+      .locator("#studioTabs button")
+      .allTextContents()
+      .then((labels) => labels.map((s) => s.trim())),
+    [
+      "Fichier",
+      "Édition",
+      "Vue",
+      "Peinture",
+      "Sélection",
+      "Calques",
+      "Personnage",
+      "Outils",
+      "Paramètres",
+      "Aide",
+    ],
+  );
+  await click("editTab");
+  assert.ok(await page.isVisible('[data-command="copyArea"]'));
+  await page.keyboard.press("ArrowRight");
+  await page.click('[data-command="flat"]');
+  assert.ok(await $("atlas").isVisible());
+  await page.click('[data-command="solid"]');
+  await click("foldRibbon");
+  assert.ok(await $("ribbon").isHidden());
+  await click("fileTab");
+  assert.ok(await $("save").isVisible());
+  await page.keyboard.press("ArrowLeft");
+  assert.ok(await $("help").isVisible());
+  await page.keyboard.press("Tab");
+  await click("tutorial");
+  assert.ok(await $("guideDialog").isVisible());
+  await click("close");
+  await click("keyHelp");
+  assert.ok(await $("keys").isVisible());
+  await click("close");
+  await click("prefsTab");
+  await click("language");
+  assert.ok(await page.locator("#locale:focus").count());
+  await click("shortcuts");
+  assert.ok(await page.locator("#key-pen:focus").count());
+  await click("toolsTab");
+  await page.click('[data-command="validate"]');
+  assert.match(await $("validation").textContent(), /256/);
+  await click("paintTab");
   await click("studioToggle");
   assert.ok(await $("studio").isHidden());
   await click("paintTab");

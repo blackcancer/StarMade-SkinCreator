@@ -28,14 +28,23 @@ try {
   await page.waitForFunction(
     () => document.querySelector("header img").naturalWidth === 490,
   );
-  assert.equal(await page.locator("#studioTabs button").count(), 5);
+  assert.equal(await page.locator("#studioTabs button").count(), 10);
+  assert.equal(await page.locator("header button").count(), 0);
   await page.screenshot({ path: ".tmp/live.png" });
+  await page.click("#fileTab");
+  await page.waitForSelector("#open");
+  await page.screenshot({ path: ".tmp/live-file.png" });
+  await page.click("#foldRibbon");
+  assert.ok(await page.isHidden("#ribbon"));
+  await page.click("#viewTab");
+  assert.ok(await page.isVisible('[data-command="split"]'));
   await page.selectOption("#locale", "en");
   await page.keyboard.press("F1");
   await page.fill("#find", "emission");
   assert.match(await page.textContent("#heading"), /emission/);
   await page.click("#close");
   await page.selectOption("#locale", "fr");
+  await page.click("#helpTab");
   await page.click("#help");
   await page.screenshot({ path: ".tmp/live-guide.png" });
   await page.click("#close");
@@ -89,6 +98,7 @@ try {
   await page.waitForSelector("#cards img");
   await page.click("#shelfClose");
   const pending = page.waitForEvent("download");
+  await page.click("#fileTab");
   await page.click("#export");
   const file = await pending;
   await file.saveAs(".tmp/export.smskin");
@@ -98,6 +108,8 @@ try {
   await page.click("#solid");
   await page.screenshot({ path: ".tmp/live-mobile.png" });
   for (const id of ["export", "game", "locale", "help", "size", "alpha"]) {
+    if (id === "help") await page.click("#helpTab");
+    if (id === "size") await page.click("#paintTab");
     const box = await page.locator("#" + id).boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= 390, id);
   }

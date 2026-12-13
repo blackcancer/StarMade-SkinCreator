@@ -17,7 +17,11 @@ export function sceneTools(view) {
     spin = $("spin");
   for (const name of view.animations) animation.add(new Option(name, name));
   animation.value = "StandIdle";
-  const run = () => view.playback(playing.checked, spin.checked);
+  const run = () => {
+    for (const input of [playing, spin])
+      input.classList.toggle("on", input.checked);
+    view.playback(playing.checked, spin.checked);
+  };
   spin.onchange = run;
   playing.onchange = () => {
     if ($("pose").classList.contains("on")) animation.onchange();

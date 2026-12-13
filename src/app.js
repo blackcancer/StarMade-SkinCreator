@@ -1,3 +1,4 @@
+import { ribbon } from "./ribbon.js";
 import { controls } from "./controls.js";
 import { workspace } from "./workspace.js";
 import { library } from "./library.js";
@@ -12,6 +13,17 @@ import { polyline } from "./polyline.js";
 import { surface, clone, shapes, stroke, paths } from "./paint.js";
 import {
   createIcons,
+  ImageDown,
+  Scissors,
+  Clipboard,
+  History,
+  Wand,
+  RotateCw,
+  FlipHorizontal,
+  FlipVertical,
+  Play,
+  Check,
+  Languages,
   Stamp,
   Replace,
   Shapes,
@@ -64,6 +76,17 @@ import {
   EyeOff,
 } from "lucide";
 const icons = {
+  ImageDown,
+  Scissors,
+  Clipboard,
+  History,
+  Wand,
+  RotateCw,
+  FlipHorizontal,
+  FlipVertical,
+  Play,
+  Check,
+  Languages,
   Stamp,
   Replace,
   Shapes,
@@ -616,7 +639,7 @@ const shortcutLabels = workspace(bindings, updateTools, message);
 installGuide(() => [
   ...bindings.map(([, , name, key]) => [key.toUpperCase(), name]),
 
-  ["Ctrl+S", "Projet"],
+  ["Ctrl+S", "Enregistrer"],
   ["F1", "Aide"],
 ]);
 const selectionTools = ["marquee", "wand", "lasso"];
@@ -627,28 +650,27 @@ const tabs = [
   "sceneTab",
   "prefsTab",
 ];
-tabs.forEach((tab, i) =>
-  action(tab, () => {
-    const layout = document.querySelector("main");
-    if (matchMedia("(max-width:800px)").matches)
-      layout.classList.add("mobileStudio");
-    else if (layout.classList.contains("collapsed")) $("studioToggle").click();
-    $("studio").scrollTop = 0;
-    $("tolerance").parentElement.hidden =
-      tab !== "selectTab" && !["fill", "replace", "wand"].includes(tool);
-    $(tab === "selectTab" ? "wandTolerance" : "paintTolerance").append(
-      $("tolerance").parentElement,
-    );
-    if (tab === "paintTab" && selectionTools.includes(tool)) select("pen");
-    for (const [j, el] of [
-      ...$("studio").querySelectorAll(":scope > section"),
-    ].entries()) {
-      el.hidden = i !== j;
-      toggle(tabs[j], i === j);
-      $(tabs[j]).setAttribute("aria-pressed", i === j);
-    }
-  }),
-);
+function showPane(tab) {
+  const i = tabs.indexOf(tab);
+  const layout = document.querySelector("main");
+  if (matchMedia("(max-width:800px)").matches)
+    layout.classList.add("mobileStudio");
+  else if (layout.classList.contains("collapsed")) $("studioToggle").click();
+  $("studio").scrollTop = 0;
+  $("tolerance").parentElement.hidden =
+    tab !== "selectTab" && !["fill", "replace", "wand"].includes(tool);
+  $(tab === "selectTab" ? "wandTolerance" : "paintTolerance").append(
+    $("tolerance").parentElement,
+  );
+  if (tab === "paintTab" && selectionTools.includes(tool)) select("pen");
+  for (const [j, el] of [
+    ...$("studio").querySelectorAll(":scope > section"),
+  ].entries()) {
+    el.hidden = i !== j;
+  }
+}
+for (const tab of tabs) action(tab, () => showPane(tab));
+action("toolsTab", () => showPane("prefsTab"));
 for (const id of selectionTools) action(id, () => select(id));
 action("deselect", () => {
   selection.set(null);
@@ -775,6 +797,7 @@ for (const [id, icon, label, shortcut] of tools) {
   );
 }
 action("sample", () => select("pick"));
+ribbon();
 const syncControls = controls();
 let zoom = 1,
   dx = 0,

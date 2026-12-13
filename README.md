@@ -8,18 +8,19 @@
 - B crayon, E gomme, I pipette, G remplissage contigu du calque actif, L ligne, U rectangle. Les formes sont tracées dans la vue 2D. Le zoom fait apparaître la grille de pixels. Le tracé UV montre les triangles du modèle.
 - En 3D, le contact avec le casque ou le corps sélectionne la texture correspondante et conserve le canal diffus ou émissif. Certaines surfaces partagent les mêmes pixels. Masquer le casque pour peindre le visage. La pose bras écartés facilite l’accès aux flancs.
 - Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique en mémoire conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
-- **Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
-- **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
-- **Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
+- **Fichier → Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
+- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
+- **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.5.2
+## Atelier et outils avancés de la version 0.6.0
 
-- Les cinq onglets du ruban ouvrent la peinture, la sélection, les calques, la scène et l’atelier. Cliquez sur un onglet pour afficher son panneau, même après l’avoir masqué.
+- **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
+- Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
 - Les outils de dessin restent à gauche. Les neuf boutons de **Peinture** donnent accès aux effets, motifs et dégradés. Les réglages de couleur secondaire, d’intensité et de tolérance suivent l’outil choisi. La baguette et le remplissage partagent la même tolérance.
 - La taille de la pointe, l’opacité du pinceau et celle du calque acceptent la saisie directe. Entrée valide la valeur, Échap rétablit la précédente. Les flèches du clavier permettent de régler un curseur sélectionné.
 - Sur ordinateur, les chevrons à droite replient la couleur, la texture ou les calques. Sur petit écran, les raccourcis **Couleur**, **Texture**, **Calques** et **Outils** restent sous la vue. Choisissez un onglet en haut pour ouvrir ses commandes en bas.
 
-Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
+Dans **Paramètres**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
 
 ### Tracer des formes en 2D et en vue mixte
 
@@ -43,7 +44,7 @@ Glissez les lignes pour réordonner les calques. Cochez les lignes à associer a
 
 Le verrou du calque protège le dessin. Le verrou alpha conserve la transparence. Choisissez un mode de fusion ou utilisez **Modifier le masque** sur une sélection. Sans sélection, le masque commence entièrement visible. Le crayon masque les pixels, la gomme les révèle. Cliquez à nouveau pour quitter le masque. Les données de calques, groupes et masques sont conservées dans le projet .skinproj.
 
-### Scène
+### Personnage
 
 Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des trois éclairages et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
 
@@ -85,7 +86,7 @@ Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la la
 - Déposer un PNG, un .skinproj ou un .smskin sur l’éditeur ouvre le fichier. Alt + clic prélève une couleur en conservant l’outil de dessin.
 - Le crayon du panneau Calques renomme la sélection. Un nom vide rétablit le libellé automatique. Les noms personnalisés sont enregistrés dans le .skinproj.
 - Le bouton + près du code couleur mémorise une couleur personnalisée. Sélectionner une couleur mémorisée puis utiliser − pour la retirer.
-- La manette exporte une archive standard de quatre PNG sans fichiers annexes. Le bouton principal continue de préserver les entrées supplémentaires.
+- La manette exporte une archive standard de quatre PNG sans fichiers annexes. La commande **Exporter .smskin** conserve les entrées supplémentaires.
 
 ## Recette native StarMade
 

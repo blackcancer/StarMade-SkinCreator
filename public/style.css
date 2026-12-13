@@ -96,12 +96,6 @@ svg {
   height: 18px;
   flex: none;
 }
-header button {
-  background: var(--raised);
-  border-color: var(--line);
-  padding: 0 14px;
-  height: 36px;
-}
 #export {
   color: #061626;
   background: #50acff;
@@ -496,9 +490,6 @@ dialog::backdrop {
   #name {
     width: 100px;
   }
-  header button {
-    padding: 0 7px;
-  }
   main {
     grid-template-columns: 56px 1fr 252px;
   }
@@ -518,11 +509,6 @@ dialog::backdrop {
   nav {
     overflow-x: auto;
     padding: 0 7px;
-  }
-  header button,
-  #help {
-    font-size: 0;
-    gap: 0;
   }
   header img {
     width: 30px;
@@ -761,11 +747,6 @@ a {
   color: var(--text);
   cursor: pointer;
 }
-#game {
-  font-size: 0;
-  gap: 0;
-  padding: 0 10px;
-}
 #drop {
   position: fixed;
   inset: 14px;
@@ -868,9 +849,6 @@ kbd {
   gap: 5px;
 }
 @media (max-width: 1180px) {
-  header button {
-    padding: 0 8px;
-  }
   #name {
     width: 110px;
   }
@@ -882,11 +860,6 @@ kbd {
   }
 }
 @media (max-width: 980px) {
-  #help,
-  header button {
-    font-size: 0;
-    gap: 0;
-  }
   nav strong,
   nav i {
     display: none;
@@ -950,10 +923,6 @@ kbd {
     width: 90px;
     padding: 3px;
     font-size: 12px;
-  }
-  header button,
-  #game {
-    padding: 0 5px;
   }
   #name {
     min-width: 34px;
@@ -1570,11 +1539,8 @@ kbd {
   --focus: #60b8ff;
   --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
-  --frame: 124px;
 }
-body {
-  grid-template-rows: 52px 46px minmax(0, 1fr) 26px;
-}
+
 header,
 nav {
   padding-inline: 14px;
@@ -1609,15 +1575,11 @@ header img {
 #name:hover {
   border-color: var(--muted);
 }
-header button,
 #locale {
   font-family: inherit;
   height: 34px;
   background: var(--raised);
   border-color: var(--line);
-}
-header button {
-  padding-inline: 11px;
 }
 #export {
   color: white;
@@ -1627,12 +1589,6 @@ header button {
 }
 #export:hover {
   background: #087aca;
-}
-#help {
-  width: 34px;
-  padding: 0;
-  gap: 0;
-  font-size: 0;
 }
 nav {
   background: var(--panel);
@@ -1659,10 +1615,6 @@ nav {
   font-weight: 500;
   white-space: nowrap;
   position: relative;
-}
-#studioTabs svg {
-  width: 16px;
-  height: 16px;
 }
 #studioTabs button:hover:enabled {
   background: var(--hover);
@@ -2045,14 +1997,8 @@ input:disabled {
   }
 }
 @media (max-width: 1250px) {
-  header button {
-    padding-inline: 8px;
-  }
   header i {
     margin-inline: 2px;
-  }
-  #studioTabs button {
-    padding-inline: 8px;
   }
   nav #toolName,
   nav i {
@@ -2060,13 +2006,8 @@ input:disabled {
   }
 }
 @media (min-width: 801px) and (max-width: 1120px) {
-  #studioTabs svg,
   .version {
     display: none;
-  }
-  #studioTabs button {
-    padding-inline: 7px;
-    font-size: 12px;
   }
   .setting {
     margin-left: 4px;
@@ -2080,10 +2021,6 @@ input:disabled {
   }
   #locale {
     max-width: 112px;
-  }
-  header button {
-    font-size: 0;
-    gap: 0;
   }
   #stage #modes {
     top: 8px;
@@ -2104,10 +2041,6 @@ input:disabled {
     padding-inline: 5px;
     gap: 2px;
   }
-  #studioTabs button {
-    padding-inline: 5px;
-    font-size: 11px;
-  }
   #studioTabs {
     min-width: 0;
   }
@@ -2125,9 +2058,6 @@ input:disabled {
   }
 }
 @media (max-width: 800px) {
-  body {
-    grid-template-rows: 48px 80px minmax(0, 1fr) 24px;
-  }
   header {
     padding: 0 6px;
     gap: 4px;
@@ -2147,50 +2077,12 @@ input:disabled {
     min-width: 0;
     width: 1px;
   }
-  header button,
-  #game,
-  #help {
-    height: 32px;
-    width: 32px;
-    gap: 0;
-    padding: 0;
-    font-size: 0;
-  }
   #locale {
     position: static;
     width: 86px;
     padding: 3px;
     font-size: 12px;
     min-width: 50px;
-  }
-  nav {
-    display: grid;
-    grid-template-columns: 32px 32px 1fr 1fr;
-    grid-template-rows: 34px 46px;
-    gap: 0 4px;
-    padding: 0 6px;
-    overflow: visible;
-  }
-  nav .space {
-    display: none;
-  }
-  #studioTabs {
-    grid-column: 1/-1;
-    position: static;
-    background: transparent;
-    gap: 0;
-    min-width: 0;
-  }
-  #studioTabs button {
-    font-size: 12px;
-    flex: 1;
-    gap: 4px;
-    padding-inline: 4px;
-    min-width: 0;
-  }
-  #studioTabs svg {
-    width: 15px;
-    height: 15px;
   }
   .setting {
     margin: 0;
@@ -2259,21 +2151,6 @@ input:disabled {
   }
 }
 @media (max-width: 590px) {
-  #studioTabs svg {
-    display: none;
-  }
-  #studioTabs button {
-    font-size: 11px;
-    white-space: normal;
-    line-height: 1.04;
-    overflow-wrap: anywhere;
-    flex: auto;
-    padding: 0 2px;
-  }
-  #studioTabs {
-    justify-content: space-between;
-  }
-
   #stage #modes button {
     font-size: 12px;
   }
@@ -2289,11 +2166,6 @@ input:disabled {
   header picture,
   header img {
     width: 26px;
-  }
-  header button,
-  #game,
-  #help {
-    width: 29px;
   }
   #locale {
     width: 71px;
@@ -2437,5 +2309,221 @@ select:hover,
     #studio #quickTools button {
       min-height: 44px;
     }
+  }
+}
+
+/* Menu bar and contextual ribbon */
+body {
+  --menu-height: 36px;
+  --ribbon-height: 46px;
+  --header-height: 50px;
+  --footer-height: 26px;
+  --frame: calc(
+    var(--header-height) + var(--menu-height) + var(--ribbon-height) +
+      var(--footer-height)
+  );
+  grid-template-rows:
+    var(--header-height) calc(var(--menu-height) + var(--ribbon-height))
+    minmax(0, 1fr) var(--footer-height);
+}
+body:has(#ribbon[hidden]) {
+  --ribbon-height: 0px;
+}
+body nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  grid-template-rows: var(--menu-height) var(--ribbon-height);
+  padding: 0;
+  gap: 0;
+  background: #161c26;
+  border: 0;
+}
+nav #studioTabs {
+  grid-column: 1;
+  padding-left: 8px;
+  justify-content: flex-start;
+}
+nav #studioTabs button {
+  font-size: 13px;
+  flex: none;
+  padding: 0 clamp(5px, 1vw, 16px);
+  white-space: nowrap;
+}
+#foldRibbon {
+  width: 34px;
+  color: var(--blue);
+}
+#foldRibbon[aria-expanded="false"] svg {
+  transform: rotate(180deg);
+}
+#ribbon {
+  display: flex;
+  align-items: center;
+  grid-column: 1/-1;
+  gap: 3px;
+  padding: 0 10px;
+  background: #131923;
+  border-block: 1px solid var(--line);
+  align-self: stretch;
+  min-width: 0;
+}
+#ribbon i {
+  display: block;
+  margin: 0 5px;
+}
+.commandsRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow: auto hidden;
+  flex: 1;
+  height: 100%;
+  scrollbar-width: thin;
+}
+#ribbon button,
+#ribbon a {
+  width: auto;
+  height: 32px;
+  padding: 0 9px;
+  gap: 7px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+#ribbon a {
+  display: flex;
+  align-items: center;
+  color: var(--blue);
+}
+#ribbon svg {
+  color: #64dbc5;
+  width: 17px;
+  height: 17px;
+}
+#ribbon #export svg {
+  color: white;
+}
+#ribbon #undo svg,
+#ribbon #redo svg {
+  color: var(--blue);
+}
+#paintTabCommands .setting {
+  flex: none;
+}
+#paintTabCommands .setting:last-of-type {
+  margin-right: 15px;
+}
+#paintTabCommands label {
+  display: block;
+}
+#ribbon button:focus-visible,
+nav #studioTabs button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+@media (max-width: 1100px) {
+  nav #studioTabs button {
+    font-size: 12px;
+    padding-inline: 6px;
+  }
+  #ribbon button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  #paintTabCommands button[data-command] {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (max-width: 960px) {
+  nav #studioTabs button {
+    font-size: 11px;
+    padding-inline: 4px;
+  }
+}
+@media (max-width: 800px) {
+  body {
+    --header-height: 44px;
+    --footer-height: 24px;
+    --menu-height: 68px;
+  }
+  nav #studioTabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 34px);
+    padding: 0;
+  }
+  nav #studioTabs button {
+    font-size: 12px;
+    padding: 0 2px;
+    white-space: normal;
+    hyphens: auto;
+    overflow-wrap: anywhere;
+    line-height: 1.04;
+  }
+  #ribbon {
+    padding: 0 4px;
+    gap: 1px;
+  }
+  #ribbon #undo,
+  #ribbon #redo {
+    width: 32px;
+  }
+  #ribbon i {
+    margin: 0 2px;
+  }
+  #paintTabCommands button[data-command],
+  #paintTabCommands #toolName {
+    display: none;
+  }
+  #paintTabCommands .setting {
+    flex: 1;
+    margin: 0;
+  }
+  #paintTabCommands .setting input[type="range"] {
+    grid-column: span 2;
+  }
+  #ribbon .commandsRow:not(#helpTabCommands) button {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 36px;
+    height: 36px;
+  }
+  #ribbon .commandsRow svg {
+    width: 19px;
+    height: 19px;
+  }
+  #ribbon #fileTabCommands button {
+    flex: 1;
+    width: auto;
+  }
+  #ribbon #fileTabCommands i {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  nav #studioTabs button {
+    font-size: 11px;
+  }
+}
+/* Reserve enough vertical room to drag between four rows with a custom palette. */
+@media (min-width: 801px) {
+  #panel:has(#layers > :nth-child(4)) #spectrum {
+    height: clamp(88px, calc(100dvh - 808px), 185px);
+  }
+  #panel:has(#layers > :nth-child(4)) #palette {
+    max-height: 90px;
+  }
+}
+@media (max-width: 800px) {
+  #ribbon #fileTabCommands button:is(#export, [data-command="png"]) {
+    flex-direction: column;
+  }
+  #ribbon #fileTabCommands #export span {
+    display: inline;
+    font-size: 10px;
+  }
+  #ribbon #fileTabCommands [data-command="png"] {
+    font-size: 10px;
   }
 }

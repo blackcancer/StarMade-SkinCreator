@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.5.2" />
+    <link rel="stylesheet" href="style.css?v=0.6.0" />
   </head>
   <body>
     <header>
@@ -13,96 +13,404 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.5.2</span><i></i>
+      <span class="version">v0.6.0</span><i></i>
       <input
         id="name"
         value="Mon skin"
         maxlength="48"
         aria-label="Nom du skin"
-      /><span class="space"></span>
-      <button id="new" title="Nouveau skin" data-i="file-plus-2">
-        Nouveau
-      </button>
-      <button
-        id="open"
-        title="Ouvrir un skin, un projet ou un PNG"
-        data-i="folder-open"
-      >
-        Ouvrir</button
-      ><input id="file" type="file" accept=".smskin,.png,.skinproj" hidden />
-      <button
-        id="save"
-        title="Enregistrer le projet avec ses calques"
-        data-i="save"
-      >
-        Projet
-      </button>
-      <button
-        id="game"
-        title="Exporter uniquement les quatre PNG standard"
-        data-i="gamepad-2"
-      >
-        Export pour le jeu</button
-      ><button id="export" title="Exporter en .smskin" data-i="download">
-        Exporter <span>.smskin</span>
-      </button>
-      <i></i
+      /><span class="space"></span> <i></i
       ><select id="locale" aria-label="Langue" title="Langue">
         <option value="fr">Français</option>
         <option value="en">English</option>
         <option value="de">Deutsch</option>
         <option value="es">Español</option>
         <option value="ru">Русский</option>
-        <option value="ja">日本語</option></select
-      ><button id="help" data-i="circle-help">Aide</button>
+        <option value="ja">日本語</option>
+      </select>
     </header>
     <nav>
       <div id="studioTabs">
         <button
+          id="fileTab"
+          aria-controls="fileTabCommands"
+          aria-pressed="false"
+        >
+          Fichier</button
+        ><button
+          id="editTab"
+          aria-controls="editTabCommands"
+          aria-pressed="false"
+        >
+          Édition</button
+        ><button
+          id="viewTab"
+          aria-controls="viewTabCommands"
+          aria-pressed="false"
+        >
+          Vue</button
+        ><button
           id="paintTab"
+          aria-controls="paintTabCommands"
           aria-pressed="true"
-          title="Peinture"
-          data-i="brush"
           class="on"
         >
-          Peinture
+          Peinture</button
+        ><button
+          id="selectTab"
+          aria-controls="selectTabCommands"
+          aria-pressed="false"
+        >
+          Sélection</button
+        ><button
+          id="layersTabButton"
+          aria-controls="layersTabButtonCommands"
+          aria-pressed="false"
+        >
+          Calques</button
+        ><button
+          id="sceneTab"
+          aria-controls="sceneTabCommands"
+          aria-pressed="false"
+        >
+          Personnage</button
+        ><button
+          id="toolsTab"
+          aria-controls="toolsTabCommands"
+          aria-pressed="false"
+        >
+          Outils</button
+        ><button
+          id="prefsTab"
+          aria-controls="prefsTabCommands"
+          aria-pressed="false"
+        >
+          Paramètres</button
+        ><button
+          id="helpTab"
+          aria-controls="helpTabCommands"
+          aria-pressed="false"
+        >
+          Aide
         </button>
-        <button id="selectTab" title="Sélection" data-i="lasso">
-          Sélection
-        </button>
-        <button id="layersTabButton" title="Calques" data-i="layers">
-          Calques
-        </button>
-        <button id="sceneTab" title="Scène" data-i="box">Scène</button>
-        <button id="prefsTab" title="Atelier" data-i="settings">Atelier</button>
       </div>
-      <span class="space"></span>
       <button
-        id="undo"
-        data-i="undo-2"
-        title="Annuler (Ctrl+Z)"
-        disabled
-      ></button
-      ><button
-        id="redo"
-        data-i="redo-2"
-        title="Rétablir (Ctrl+Y)"
-        disabled
-      ></button
-      ><i></i><strong id="toolName">Crayon</strong>
-      <div class="setting">
-        <label for="size">Taille</label>
-        <input id="size" type="range" min="1" max="40" value="4" /><span
-          class="measure"
-          ><input type="number" id="sizeField" aria-label="Taille" />px</span
+        id="foldRibbon"
+        title="Afficher ou masquer le ruban"
+        aria-expanded="true"
+        aria-controls="ribbon"
+        data-i="chevron-up"
+      ></button>
+      <div id="ribbon">
+        <button
+          id="undo"
+          data-i="undo-2"
+          title="Annuler (Ctrl+Z)"
+          disabled
+        ></button
+        ><button
+          id="redo"
+          data-i="redo-2"
+          title="Rétablir (Ctrl+Y)"
+          disabled
+        ></button
+        ><i></i>
+        <div
+          class="commandsRow"
+          id="fileTabCommands"
+          aria-labelledby="fileTab"
+          role="group"
+          hidden
         >
-      </div>
-      <div class="setting">
-        <label for="alpha">Opacité</label>
-        <input id="alpha" type="range" min="1" max="100" value="100" /><span
-          class="measure"
-          ><input type="number" id="alphaField" aria-label="Opacité" />%</span
+          <button id="new" title="Nouveau skin" data-i="file-plus-2">
+            Nouveau
+          </button>
+          <button
+            id="open"
+            title="Ouvrir un skin, un projet ou un PNG"
+            data-i="folder-open"
+          >
+            Ouvrir</button
+          ><input
+            id="file"
+            type="file"
+            accept=".smskin,.png,.skinproj"
+            hidden
+          />
+          <button
+            id="save"
+            title="Enregistrer le projet avec ses calques"
+            data-i="save"
+          >
+            Enregistrer
+          </button>
+          <i></i
+          ><button
+            id="game"
+            title="Exporter uniquement les quatre PNG standard"
+            data-i="gamepad-2"
+          >
+            Export pour le jeu</button
+          ><button id="export" title="Exporter en .smskin" data-i="download">
+            Exporter <span>.smskin</span>
+          </button>
+          <button
+            data-command="png"
+            data-i="image-down"
+            title="Exporter la texture active en PNG"
+          >
+            PNG
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="editTabCommands"
+          aria-labelledby="editTab"
+          role="group"
+          hidden
         >
+          <button data-command="cutArea" data-i="scissors" title="Couper">
+            Couper</button
+          ><button data-command="copyArea" data-i="copy" title="Copier">
+            Copier</button
+          ><button data-command="pasteArea" data-i="clipboard" title="Coller">
+            Coller</button
+          ><button
+            data-command="duplicateArea"
+            data-i="layers"
+            title="Dupliquer"
+          >
+            Dupliquer</button
+          ><button data-command="history" data-i="history" title="Historique">
+            Historique
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="viewTabCommands"
+          aria-labelledby="viewTab"
+          role="group"
+          hidden
+        >
+          <button data-command="solid" data-i="box" title="3D">3D</button
+          ><button data-command="split" data-i="columns-2" title="Mixte">
+            Mixte</button
+          ><button data-command="flat" data-i="grid-2x2" title="2D">2D</button
+          ><button data-command="less" data-i="minus" title="Réduire">
+            Réduire</button
+          ><button data-command="more" data-i="plus" title="Agrandir">
+            Agrandir</button
+          ><button data-command="reset" data-i="scan" title="Recentrer">
+            Recentrer</button
+          ><button
+            data-command="uv"
+            data-i="waypoints"
+            title="Tracé UV sur la texture"
+          >
+            Tracé UV sur la texture</button
+          ><button data-command="full" data-i="maximize" title="Plein écran">
+            Plein écran
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="paintTabCommands"
+          aria-labelledby="paintTab"
+          role="group"
+        >
+          <strong id="toolName">Crayon</strong>
+          <div class="setting">
+            <label for="size">Taille</label>
+            <input id="size" type="range" min="1" max="40" value="4" /><span
+              class="measure"
+              ><input
+                type="number"
+                id="sizeField"
+                aria-label="Taille"
+              />px</span
+            >
+          </div>
+          <div class="setting">
+            <label for="alpha">Opacité</label>
+            <input id="alpha" type="range" min="1" max="100" value="100" /><span
+              class="measure"
+              ><input
+                type="number"
+                id="alphaField"
+                aria-label="Opacité"
+              />%</span
+            >
+          </div>
+          <button data-command="polyline" data-i="waypoints" title="Polyligne">
+            Polyligne</button
+          ><button data-command="ellipse" data-i="circle" title="Ellipse">
+            Ellipse</button
+          ><button
+            data-command="gradientTool"
+            data-i="blend"
+            title="Dégradé linéaire"
+          >
+            Dégradé linéaire</button
+          ><button data-command="patternTool" data-i="shapes" title="Motifs">
+            Motifs
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="selectTabCommands"
+          aria-labelledby="selectTab"
+          role="group"
+          hidden
+        >
+          <button data-command="marquee" data-i="square" title="Rectangle">
+            Rectangle</button
+          ><button data-command="lasso" data-i="lasso" title="Lasso">
+            Lasso</button
+          ><button data-command="wand" data-i="wand" title="Baguette">
+            Baguette</button
+          ><button data-command="deselect" data-i="x" title="Désélectionner">
+            Désélectionner</button
+          ><button data-command="rotateArea" data-i="rotate-cw" title="↻ 90°">
+            ↻ 90°</button
+          ><button
+            data-command="flipX"
+            data-i="flip-horizontal"
+            title="Miroir X"
+          >
+            Miroir X</button
+          ><button data-command="flipY" data-i="flip-vertical" title="Miroir Y">
+            Miroir Y
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="layersTabButtonCommands"
+          aria-labelledby="layersTabButton"
+          role="group"
+          hidden
+        >
+          <button data-command="add" data-i="plus" title="Ajouter un calque">
+            Ajouter un calque</button
+          ><button data-command="duplicate" data-i="copy" title="Dupliquer">
+            Dupliquer</button
+          ><button data-command="groupLayers" data-i="layers" title="Grouper">
+            Grouper</button
+          ><button data-command="merge" data-i="blend" title="Fusionner">
+            Fusionner</button
+          ><button data-command="mask" data-i="eye" title="Modifier le masque">
+            Modifier le masque</button
+          ><button data-command="delete" data-i="trash-2" title="Supprimer">
+            Supprimer
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="sceneTabCommands"
+          aria-labelledby="sceneTab"
+          role="group"
+          hidden
+        >
+          <button data-command="helmet" data-i="hard-hat" title="Casque">
+            Casque</button
+          ><button
+            data-command="pose"
+            data-i="person-standing"
+            title="Écarter les bras"
+          >
+            Écarter les bras</button
+          ><button data-command="light" data-i="moon" title="Éclairage de nuit">
+            Éclairage de nuit</button
+          ><button data-command="playing" data-i="play" title="Lecture">
+            Lecture</button
+          ><button
+            data-command="spin"
+            data-i="rotate-cw"
+            title="Rotation automatique"
+          >
+            Rotation automatique</button
+          ><button data-command="showAll" data-i="eye" title="Tout afficher">
+            Tout afficher
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="toolsTabCommands"
+          aria-labelledby="toolsTab"
+          role="group"
+          hidden
+        >
+          <button
+            data-command="library"
+            data-i="book-open"
+            title="Bibliothèque"
+          >
+            Bibliothèque</button
+          ><button
+            data-command="pin"
+            data-i="plus"
+            title="Ajouter à la bibliothèque"
+          >
+            Ajouter à la bibliothèque</button
+          ><button data-command="versions" data-i="layers" title="Versions">
+            Versions</button
+          ><button data-command="history" data-i="history" title="Historique">
+            Historique</button
+          ><button
+            data-command="compare"
+            data-i="columns-2"
+            title="Avant / après"
+          >
+            Avant / après</button
+          ><button
+            data-command="validate"
+            data-i="check"
+            title="Vérifier le skin"
+          >
+            Vérifier le skin
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="prefsTabCommands"
+          aria-labelledby="prefsTab"
+          role="group"
+          hidden
+        >
+          <button data-command="full" data-i="maximize" title="Plein écran">
+            Plein écran</button
+          ><button
+            data-command="swap"
+            data-i="columns-2"
+            title="Inverser les panneaux"
+          >
+            Inverser les panneaux</button
+          ><button
+            data-command="restoreLayout"
+            data-i="rotate-cw"
+            title="Réinitialiser la disposition"
+          >
+            Réinitialiser la disposition</button
+          ><button id="shortcuts" data-i="settings" title="Raccourcis">
+            Raccourcis</button
+          ><button id="language" data-i="languages" title="Langue">
+            Langue
+          </button>
+        </div>
+        <div
+          class="commandsRow"
+          id="helpTabCommands"
+          aria-labelledby="helpTab"
+          role="group"
+          hidden
+        >
+          <button id="help" data-i="circle-help" title="Guide de SkinCreator">
+            Guide de SkinCreator <kbd>F1</kbd></button
+          ><button id="tutorial" data-i="book-open" title="Premiers pas">
+            Premiers pas</button
+          ><button id="keyHelp" data-i="settings" title="Raccourcis">
+            Raccourcis</button
+          ><a href="notices.txt" target="_blank" rel="noopener">Licences</a>
+        </div>
       </div>
     </nav>
     <main>
@@ -151,9 +459,15 @@
               title="Remplacer la couleur"
               data-i="replace"
             ></button>
-            <button data-tool="pattern" title="Motifs" data-i="shapes"></button>
+            <button
+              id="patternTool"
+              data-tool="pattern"
+              title="Motifs"
+              data-i="shapes"
+            ></button>
             <button data-tool="noise" title="Bruit" data-i="grid-3x3"></button>
             <button
+              id="gradientTool"
               data-tool="linear"
               title="Dégradé linéaire"
               data-i="blend"
@@ -660,6 +974,6 @@
       </div>
     </dialog>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.5.2"></script>
+    <script type="module" src="app.js?v=0.6.0"></script>
   </body>
 </html>

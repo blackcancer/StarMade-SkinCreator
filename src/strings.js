@@ -1,7 +1,17 @@
 // One row per message. French, English, German, Spanish, Russian, Japanese.
 export const languages = ["fr", "en", "de", "es", "ru", "ja"];
 export const messages = new Map(
-  `Peinture|Painting|Malen|Pintura|Рисование|ペイント
+  `Fichier|File|Datei|Archivo|Файл|ファイル
+Édition|Edit|Bearbeiten|Edición|Правка|編集
+3D|3D|3D|3D|3D|3D
+2D|2D|2D|2D|2D|2D
+↻ 90°|↻ 90°|↻ 90°|↻ 90°|↻ 90°|↻ 90°
+Personnage|Character|Figur|Personaje|Персонаж|キャラクター
+Paramètres|Settings|Einstellungen|Ajustes|Настройки|設定
+Afficher ou masquer le ruban|Show or hide ribbon|Menüband ein- oder ausblenden|Mostrar u ocultar la cinta|Показать или скрыть ленту|リボンの表示切替
+Enregistrer|Save|Speichern|Guardar|Сохранить|保存
+Premiers pas|Getting started|Erste Schritte|Primeros pasos|Первые шаги|はじめに
+Peinture|Painting|Malen|Pintura|Рисование|ペイント
 Sélection|Selection|Auswahl|Selección|Выделение|選択
 Scène|Scene|Szene|Escena|Сцена|シーン
 Atelier|Workspace|Arbeitsbereich|Espacio de trabajo|Рабочая область|作業環境
