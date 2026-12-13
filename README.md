@@ -12,7 +12,7 @@
 - **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Les onglets du navigateur partagent ce brouillon. Une alerte permet de garder sa version ou de récupérer les deux en cas de conflit. Enregistrez chaque projet ouvert avant de quitter. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.8.0
+## Atelier et outils avancés de la version 0.8.5
 
 - **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
 - Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
@@ -23,6 +23,15 @@
 Dans **Paramètres**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
 
 **Ctrl + K** recherche une commande. Utilisez l’étoile pour l’épingler et la liste numérotée pour la placer dans le menu radial ouvert avec **Q**. Depuis les outils, **Tab** masque ou réaffiche les panneaux. Le clic droit ouvre les actions locales sur une ligne de calque ou sur la texture. Avec **Paramètres**, enregistrez une disposition sous un nom et ajustez l’échelle de 80 à 150 %.
+
+### Précision et espace de travail
+
+- Dans **Paramètres → Espaces de travail**, appliquez une disposition pour la peinture 3D, le pixel art, les calques ou la présentation. Glissez un outil dans la barre verticale pour changer sa position. Le bouton de réinitialisation de la disposition rétablit aussi l’ordre d’origine.
+- Sur ordinateur, faites glisser la poignée d’un panneau vers la gauche ou la droite pour l’ancrer. La cible centrale regroupe les deux panneaux. Basculez entre les outils et les calques dans la barre du groupe. Déposez le panneau hors cible pour le laisser flotter.
+- En **Mixte**, déplacez la séparation à la souris, au toucher ou avec les flèches du clavier. Entrée ou un double-clic rétablit le partage à parts égales. Les deux vues se superposent verticalement sur petit écran.
+- Dans **Vue**, choisissez un grossissement de ×2 à ×32. **Suivi UV** centre la texture active sur la zone du modèle survolée dans la vue mixte. **Détacher la vue 3D** ouvre une fenêtre synchronisée que vous pouvez déplacer sur un autre écran. Le navigateur doit autoriser son ouverture. **Personnage** permet de verrouiller indépendamment le cadrage et la pose.
+- Dans **Peinture**, activez **Règles et guides**. Glissez le long d’une règle pour ajouter ou déplacer un guide. Pour le retirer, sortez de la texture pendant le geste. Les guides sont temporaires et propres à chaque texture. Ouvrez **Magnétisme** pour régler le pas de la grille ou viser les guides, le centre et les bords UV. Les flèches déplacent la sélection et son contenu d’un pixel lorsque le clavier ne sert pas à une autre commande.
+- La barre d’état indique le grossissement et une estimation en MiB des calques, masques et historiques des documents ouverts. Cette valeur ne mesure ni les allocations du navigateur ni celles du GPU.
 
 ### Tracer des formes en 2D et en vue mixte
 
@@ -74,7 +83,7 @@ Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le poin
 - **Historique** permet de restaurer une étape de la session. **Avant / après** compare la texture active avec celle d’une étape de votre choix. Faites glisser la séparation pour inspecter les détails.
 - **Vérifier le skin** relit l’archive et contrôle les quatre textures avant téléchargement. Chaque export .smskin passe aussi par ce contrôle. Utilisez la manette pour imposer les noms standards et omettre les fichiers annexes.
 
-Voir les [54 améliorations de cette version](reports/qol-54.md), la [recette détaillée des 40 améliorations précédentes](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
+Voir la [feuille de route vers la 1.0.0](reports/roadmap-1.0.md), les [54 améliorations de la 0.8.0](reports/qol-54.md), la [recette détaillée des 40 améliorations précédentes](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
 
 ## Environnement
 
@@ -102,7 +111,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 40 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 43 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

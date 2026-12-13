@@ -137,6 +137,16 @@ try {
       "#opacity",
     );
     await shot("flat", "Symétrie 3D|Noms des zones UV", "#mirror", "#labels");
+    await click("snapOptions");
+    await page.locator("#clearGuides").scrollIntoViewIfNeeded();
+    await shot(
+      "snapOptions",
+      "Règles et guides|Effacer les guides",
+      "#rulers",
+      "#clearGuides",
+    );
+    await click("snapOptions");
+    await click("paintTab");
     await page.selectOption("#brushShape", "custom");
     await shot("paintTab", "Forme|Hauteur", "#brushShape", "#ratio");
     await page.selectOption("#brushShape", "round");
@@ -215,6 +225,12 @@ try {
     await shot("addCorrection", "Teinte|Gamma", "#toneHue", "#gamma");
     await click("delete");
     await click("sceneTab");
+    await shot(
+      "lockCamera",
+      "Verrouiller la caméra|Verrouiller la pose",
+      "#lockCamera",
+      "#lockPose",
+    );
     await shot(
       "sceneTab",
       "Éclairage|Parties du corps",
@@ -314,6 +330,13 @@ try {
       "3D|Tracé UV sur la texture",
       '[data-command="solid"]',
       '[data-command="uv"]',
+    );
+    await page.locator("#popView").scrollIntoViewIfNeeded();
+    await shot(
+      "magnifier",
+      "Loupe|Détacher la vue 3D",
+      "label:has(#magnifier)",
+      "#popView",
     );
     await shot("reset", "Éclairage de nuit|Recentrer", "#light", "#reset");
     console.log(lang, "OK");

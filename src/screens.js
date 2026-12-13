@@ -4,8 +4,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -53,6 +53,15 @@ export const screens = {
         [16, 116, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 281,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 227, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -197,6 +206,15 @@ export const screens = {
         [24, 289, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -351,6 +369,15 @@ export const screens = {
       ],
       labels: ["3D", "Tracé UV sur la texture"],
     },
+    magnifier: {
+      width: 457,
+      height: 46,
+      marks: [
+        [5, 7, 152, 32],
+        [282, 7, 170, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
+    },
     reset: {
       width: 128,
       height: 115,
@@ -366,8 +393,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -415,6 +442,15 @@ export const screens = {
         [16, 116, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 281,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 227, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -559,6 +595,15 @@ export const screens = {
         [24, 289, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -713,6 +758,15 @@ export const screens = {
       ],
       labels: ["3D", "Tracé UV sur la texture"],
     },
+    magnifier: {
+      width: 432,
+      height: 46,
+      marks: [
+        [6, 7, 128, 32],
+        [279, 7, 147, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
+    },
     reset: {
       width: 128,
       height: 115,
@@ -728,8 +782,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -777,6 +831,15 @@ export const screens = {
         [16, 116, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 281,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 227, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -921,6 +984,15 @@ export const screens = {
         [24, 289, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -1075,6 +1147,15 @@ export const screens = {
       ],
       labels: ["3D", "Tracé UV sur la texture"],
     },
+    magnifier: {
+      width: 433,
+      height: 46,
+      marks: [
+        [5, 7, 99, 32],
+        [258, 7, 170, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
+    },
     reset: {
       width: 128,
       height: 115,
@@ -1090,8 +1171,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -1139,6 +1220,15 @@ export const screens = {
         [16, 116, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 281,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 227, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -1283,6 +1373,15 @@ export const screens = {
         [24, 289, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -1437,6 +1536,15 @@ export const screens = {
       ],
       labels: ["3D", "Tracé UV sur la texture"],
     },
+    magnifier: {
+      width: 490,
+      height: 46,
+      marks: [
+        [5, 7, 152, 32],
+        [332, 7, 153, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
+    },
     reset: {
       width: 128,
       height: 115,
@@ -1452,8 +1560,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -1501,6 +1609,15 @@ export const screens = {
         [16, 115, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 281,
+      marks: [
+        [16, 28, 13, 13],
+        [12, 227, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -1645,6 +1762,15 @@ export const screens = {
         [24, 289, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -1799,6 +1925,15 @@ export const screens = {
       ],
       labels: ["3D", "Tracé UV sur la texture"],
     },
+    magnifier: {
+      width: 457,
+      height: 46,
+      marks: [
+        [6, 7, 113, 32],
+        [288, 7, 163, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
+    },
     reset: {
       width: 128,
       height: 115,
@@ -1814,8 +1949,8 @@ export const screens = {
       width: 800,
       height: 578,
       marks: [
-        [0, 0, 400, 578],
-        [426, 115, 349, 349],
+        [0, 0, 396, 578],
+        [430, 117, 345, 345],
       ],
       labels: ["3D", "2D"],
     },
@@ -1863,6 +1998,15 @@ export const screens = {
         [16, 116, 13, 13],
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
+    },
+    snapOptions: {
+      width: 226,
+      height: 283,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 229, 201, 32],
+      ],
+      labels: ["Règles et guides", "Effacer les guides"],
     },
     paintTab: {
       width: 226,
@@ -2007,6 +2151,15 @@ export const screens = {
         [24, 297, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
+    },
+    lockCamera: {
+      width: 226,
+      height: 93,
+      marks: [
+        [16, 29, 13, 13],
+        [16, 58, 13, 13],
+      ],
+      labels: ["Verrouiller la caméra", "Verrouiller la pose"],
     },
     sceneTab: {
       width: 226,
@@ -2160,6 +2313,15 @@ export const screens = {
         [499, 7, 158, 32],
       ],
       labels: ["3D", "Tracé UV sur la texture"],
+    },
+    magnifier: {
+      width: 401,
+      height: 46,
+      marks: [
+        [5, 7, 106, 32],
+        [230, 7, 166, 32],
+      ],
+      labels: ["Loupe", "Détacher la vue 3D"],
     },
     reset: {
       width: 128,

@@ -45,7 +45,9 @@ export function sceneTools(view, cameras, download) {
       timeline.oninput();
     };
   const slot = $("cameraSlot");
-  slot.onchange = () => ($("loadCamera").disabled = !cameras.get(slot.value));
+  slot.onchange = () =>
+    ($("loadCamera").disabled =
+      $("lockCamera").checked || !cameras.get(slot.value));
   slot.onchange();
   $("saveCamera").onclick = () => {
     cameras.set(slot.value, [
@@ -97,6 +99,31 @@ export function sceneTools(view, cameras, download) {
     playing.checked = false;
     run();
     view.playClip($("pose").classList.toggle("on") ? null : animation.value);
+  };
+  function lockSeparation() {
+    $("separation").disabled = $("lockCamera").checked || $("lockPose").checked;
+  }
+  $("lockCamera").onchange = () => {
+    lockSeparation();
+    const locked = $("lockCamera").checked;
+    view.controls.enabled = !locked;
+    spin.checked = false;
+    run();
+    for (const element of document.querySelectorAll(
+      "#spin,#present,#angles button,#cube button",
+    ))
+      element.disabled = locked;
+    slot.onchange();
+  };
+  $("lockPose").onchange = () => {
+    const locked = $("lockPose").checked;
+    playing.checked = false;
+    run();
+    lockSeparation();
+    for (const element of [playing, animation, $("pose")])
+      element.disabled = locked;
+    for (const id of ["timeline", "previousFrame", "nextFrame"])
+      $(id).disabled = locked || $("pose").classList.contains("on");
   };
   const power = $("power");
   power.oninput = $("lighting").onchange = () => {

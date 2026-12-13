@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 40);
+    assert.equal(titles.length, 43);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -131,6 +131,9 @@ export async function manual(page) {
     "isanth",
     "outpost",
     "cameraSlot",
+    "snapOptions",
+    "magnifier",
+    "lockCamera",
     "separation",
     "layouts",
     "addCorrection",
@@ -138,10 +141,15 @@ export async function manual(page) {
     await keys.press("F1");
     await page.locator('#topics [data-topic="' + id + '"]').click();
     await $("try").click();
-    if (id === "layouts") {
+    if (id === "snapOptions") {
+      assert.ok(await $("snapGrid").isVisible());
+      await $("snapOptions").click();
+    } else if (id === "layouts") {
       assert.ok(await $("uiScale").isVisible());
       await $("layouts").click();
-    } else if (id === "addCorrection" || id === "separation")
+    } else if (
+      ["addCorrection", "separation", "magnifier", "lockCamera"].includes(id)
+    )
       assert.ok(await page.locator("#" + id + ":focus").count());
     else if (id === "cameraSlot")
       assert.ok(await page.locator("#cameraSlot:focus").count());

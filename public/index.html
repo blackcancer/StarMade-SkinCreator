@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.8.0" />
+    <link rel="stylesheet" href="style.css?v=0.8.5" />
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.8.0</span><i></i>
+      <span class="version">v0.8.5</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -242,6 +242,18 @@
             title="Tracé UV sur la texture"
           >
             Tracé UV sur la texture</button
+          ><label
+            >Loupe<select id="magnifier">
+              <option value="0">Désactivée</option>
+              <option value="2">×2</option>
+              <option value="4">×4</option>
+              <option value="8">×8</option>
+              <option value="16">×16</option>
+              <option value="32">×32</option>
+            </select></label
+          ><label><input type="checkbox" id="trackUV" />Suivi UV</label
+          ><button id="popView" title="Détacher la vue 3D" data-i="box">
+            Détacher la vue 3D</button
           ><button id="radialButton" data-i="circle" title="Menu radial">
             Menu radial</button
           ><button id="focusMode" data-i="scan" title="Concentration">
@@ -465,6 +477,11 @@
         </div>
       </div>
     </nav>
+    <div id="dockZones" hidden>
+      <span id="dockLeft">Gauche</span
+      ><span id="dockGroup">Grouper en onglets</span
+      ><span id="dockRight">Droite</span>
+    </div>
     <main>
       <aside id="tools">
         <button
@@ -476,6 +493,7 @@
       <aside id="studio">
         <div class="grip" id="studioGrip"></div>
         <div class="dragbar">
+          <button id="showPanel">Calques</button>
           <div id="studioMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
           <button id="studioDock" title="Rattacher le panneau">↩</button>
         </div>
@@ -701,6 +719,23 @@
           >
           <label><input type="checkbox" id="labels" />Noms des zones UV</label>
           <hr />
+          <label><input id="rulers" type="checkbox" />Règles et guides</label>
+          <details>
+            <summary id="snapOptions">Magnétisme</summary>
+            <label
+              >Grille de pixels<select id="snapGrid">
+                <option value="1">1 px</option>
+                <option value="2">2 px</option>
+                <option value="4">4 px</option>
+                <option value="8">8 px</option>
+              </select></label
+            >
+            <label><input id="snapCenter" type="checkbox" />Centre</label>
+            <label><input id="snapGuide" type="checkbox" />Guides</label>
+            <label><input id="snapUV" type="checkbox" />Bords UV</label>
+            <button id="clearGuides">Effacer les guides</button>
+          </details>
+          <hr />
           <h2>Canaux</h2>
           <label><input type="checkbox" id="dual" />Diffuse + émission</label>
           <p>Alt + clic pour prélever une couleur.</p>
@@ -889,6 +924,13 @@
         </section>
         <section id="scenePane" hidden>
           <h2>Vue</h2>
+          <label
+            ><input id="lockCamera" type="checkbox" />Verrouiller la
+            caméra</label
+          >
+          <label
+            ><input id="lockPose" type="checkbox" />Verrouiller la pose</label
+          >
           <div id="angles" class="commands"></div>
           <label><input type="checkbox" id="spin" />Rotation automatique</label>
           <label
@@ -983,6 +1025,15 @@
           <details>
             <summary id="layouts">Espaces de travail</summary>
             <label
+              >Atelier<select id="presetLayout">
+                <option value="paint">Peinture 3D</option>
+                <option value="pixel">Pixel art</option>
+                <option value="layers">Calques</option>
+                <option value="show">Présentation</option>
+              </select></label
+            >
+            <button id="applyLayout">Appliquer la disposition</button>
+            <label
               >Échelle de l’interface<select id="uiScale">
                 <option value="80">80 %</option>
                 <option value="100" selected>100 %</option>
@@ -1012,9 +1063,22 @@
       </aside>
       <section id="stage" class="solid">
         <button id="stopPresent" title="Quitter la présentation">×</button>
+        <canvas id="lens" hidden></canvas>
         <div id="views">
           <div id="world"><canvas id="model"></canvas></div>
+          <div
+            id="splitGrip"
+            tabindex="0"
+            role="separator"
+            aria-valuenow="50"
+            aria-valuemin="20"
+            aria-valuemax="80"
+            title="Séparer les vues"
+          ></div>
           <div id="paper">
+            <canvas id="rulerX" hidden></canvas
+            ><canvas id="rulerY" hidden></canvas
+            ><canvas id="rulerLines" hidden></canvas>
             <div id="sheet">
               <canvas id="atlas"></canvas><canvas id="selection"></canvas
               ><canvas id="guide"></canvas>
@@ -1096,6 +1160,7 @@
       <aside id="panel">
         <div class="grip" id="panelGrip"></div>
         <div class="dragbar">
+          <button id="showStudio">Outils</button>
           <div id="panelMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
           <button id="panelDock" title="Rattacher le panneau">↩</button>
         </div>
@@ -1199,8 +1264,10 @@
     </main>
     <footer>
       <span id="status">Initialisation</span><span class="space"></span
-      ><span id="currentTool"></span><span id="regionSize"></span
-      ><span id="coords"></span><i></i><span id="info"></span>
+      ><span id="ram" title="Mémoire estimée des projets"></span
+      ><span id="footerScale"></span><span id="currentTool"></span
+      ><span id="regionSize"></span><span id="coords"></span><i></i
+      ><span id="info"></span>
     </footer>
     <aside id="conflict" hidden role="alert">
       Un autre onglet a modifié le brouillon. Sauvegarde locale
@@ -1443,6 +1510,6 @@
     </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.8.0"></script>
+    <script type="module" src="app.js?v=0.8.5"></script>
   </body>
 </html>

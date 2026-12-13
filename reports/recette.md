@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.8.0
+# Recette du 13 décembre 2026 · SkinCreator 0.8.5
 
-La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
+Les points 1 à 12 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.8.5. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 28 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 3 095/3 095 lignes, 1 163/1 163 branches, 667/667 fonctions et 3 477/3 477 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 30 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 3 388/3 388 lignes, 1 290/1 290 branches, 717/717 fonctions et 3 802/3 802 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,13 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+
+## Ergonomie et précision · 0.8.5
+
+- Les points 1 et 6 sont testés dans `test/docking.js`. Le parcours déplace les panneaux sur les trois cibles, bascule entre les deux contenus du groupe, sépare le groupe, réordonne les outils et restaure leur ordre. Le déplacement flottant et sa persistance sont aussi contrôlés dans `test/visual.js`.
+- Les points 2 à 5, 7, 11 et 12 sont couverts par `test/precision.js`. Les contrôles portent sur les quatre dispositions, la séparation sur deux largeurs et au clavier, le zoom et la mémoire estimée, le centrage des UV, les deux verrous et la fenêtre 3D. Le test ouvre une vraie fenêtre Chromium, compare les images avant et après le changement de lumière, passe en 2D et ferme la fenêtre. Il simule aussi un refus des fenêtres contextuelles. Aucune manipulation avec deux moniteurs physiques.
+- Les points 8 et 9 sont testés dans `test/rulers.js` par des gestes de création, déplacement et suppression, par les coordonnées du pointeur selon la grille et les aimants, puis par comparaison du projet avant et après. Les guides sont temporaires. Le point 10 est testé dans `test/regions.js` avec les quatre directions et la protection du calque verrouillé.
+- L’estimation de mémoire compte les pixels RGBA des calques et masques, puis deux octets par caractère des projets et historiques encodés. Elle ne permet pas de mesurer la consommation totale du processus ni celle du GPU.
 
 ## Deux intérieurs issus des blueprints
 
@@ -34,9 +41,9 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 325 libellés, des 40 rubriques et des 94 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 240 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
-- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 240 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- Six traductions pour chacun des 344 libellés, des 43 rubriques et des 107 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 258 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 258 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
 - `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
 - `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
 - Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.

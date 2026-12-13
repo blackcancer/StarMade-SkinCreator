@@ -325,7 +325,26 @@ Diagnostic|Diagnostics|Diagnose|Diagnóstico|Диагностика|診断
 Hors UV|Outside UV|Außerhalb UV|Fuera de UV|Вне UV|UV範囲外
 Transparents|Transparent|Transparent|Transparentes|Прозрачные|透明
 Semi-transparents|Translucent|Halbtransparent|Semitransparentes|Полупрозрачные|半透明
-Émission sans diffuse|Emission without diffuse|Leuchten ohne Grundfarbe|Emisión sin difusa|Свечение без основы|拡散色のない発光`
+Émission sans diffuse|Emission without diffuse|Leuchten ohne Grundfarbe|Emisión sin difusa|Свечение без основы|拡散色のない発光
+Séparer les vues|Resize views|Ansichten aufteilen|Dividir vistas|Разделить виды|ビューの分割
+Loupe|Magnifier|Lupe|Lupa|Лупа|拡大鏡
+Suivi UV|UV tracking|UV verfolgen|Seguimiento UV|Следить за UV|UV 追従
+Verrouiller la caméra|Lock camera|Kamera sperren|Bloquear cámara|Заблокировать камеру|カメラを固定
+Verrouiller la pose|Lock pose|Pose sperren|Bloquear pose|Заблокировать позу|ポーズを固定
+Peinture 3D|3D painting|3D-Malerei|Pintura 3D|Рисование в 3D|3Dペイント
+Pixel art|Pixel art|Pixel-Art|Arte de píxeles|Пиксель-арт|ドット絵
+Appliquer la disposition|Apply layout|Anordnung anwenden|Aplicar disposición|Применить макет|レイアウトを適用
+Détacher la vue 3D|Detach 3D view|3D-Ansicht ablösen|Separar vista 3D|Отделить 3D-вид|3Dビューを切り離す
+Autorisez les fenêtres contextuelles|Allow pop-ups|Pop-ups zulassen|Permite las ventanas emergentes|Разрешите всплывающие окна|ポップアップを許可してください
+Mémoire estimée des projets|Estimated project memory|Geschätzter Projektspeicher|Memoria estimada de proyectos|Оценка памяти проектов|プロジェクトの推定メモリ
+Règles et guides|Rulers and guides|Lineale und Hilfslinien|Reglas y guías|Линейки и направляющие|定規とガイド
+Magnétisme|Snapping|Einrasten|Ajuste|Привязка|スナップ
+Grille de pixels|Pixel grid|Pixelraster|Cuadrícula de píxeles|Пиксельная сетка|ピクセルグリッド
+Centre|Center|Mitte|Centro|Центр|中心
+Guides|Guides|Hilfslinien|Guías|Направляющие|ガイド
+Bords UV|UV edges|UV-Kanten|Bordes UV|Границы UV|UV境界
+Effacer les guides|Clear guides|Hilfslinien löschen|Borrar guías|Удалить направляющие|ガイドを消去
+Grouper en onglets|Group as tabs|Als Tabs gruppieren|Agrupar en pestañas|Сгруппировать во вкладки|タブにまとめる`
     .split("\n")
     .map((line) => {
       const row = line.split("|");

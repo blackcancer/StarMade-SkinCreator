@@ -96,14 +96,42 @@ export async function sceneView(canvas, maps) {
   controls.mouseButtons.RIGHT = T.MOUSE.ROTATE;
   controls.touches.ONE = null;
   const backdrop = environment(scene, h, renderer, camera, rings);
+  let remote, mirror;
+  function detach() {
+    if (remote) {
+      remote.focus();
+      return true;
+    }
+    remote = window.open("", "_blank", "popup,width=800,height=800");
+    if (!remote) return false;
+    const doc = remote.document;
+    doc.title = "StarMade SkinCreator · 3D";
+    doc.body.style.cssText =
+      "margin:0;background:radial-gradient(#23374d,#0c131e);overflow:hidden";
+    mirror = doc.createElement("canvas");
+    mirror.style.cssText = "width:100vw;height:100vh;object-fit:contain";
+    doc.body.append(mirror);
+    remote.onresize = resize;
+    remote.onpagehide = () => {
+      remote = mirror = null;
+      resize();
+    };
+    resize();
+    return true;
+  }
   function render() {
     backdrop.clip();
     renderer.render(scene, camera);
+    if (mirror) {
+      mirror.width = canvas.width;
+      mirror.height = canvas.height;
+      mirror.getContext("2d").drawImage(canvas, 0, 0);
+    }
   }
   controls.addEventListener("change", render);
   function resize() {
-    const width = Math.max(1, canvas.clientWidth),
-      height = Math.max(1, canvas.clientHeight);
+    const width = Math.max(1, canvas.clientWidth || remote?.innerWidth || 1),
+      height = Math.max(1, canvas.clientHeight || remote?.innerHeight || 1);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height, false);
@@ -189,6 +217,7 @@ export async function sceneView(canvas, maps) {
   }
   return {
     reset,
+    detach,
     focus(area) {
       pose.focus(area, camera, controls);
     },

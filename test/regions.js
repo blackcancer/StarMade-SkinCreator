@@ -34,6 +34,11 @@ export async function regions(page) {
   const dims = async (text) =>
     assert.equal(await $("regionSize").textContent(), text);
   await rectSelect(10, 10, 20, 20);
+  for (const key of ["ArrowRight", "ArrowDown"]) await page.keyboard.press(key);
+  assert.ok(!(await inside(10, 10)) && (await inside(21, 21)));
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowUp");
+  assert.ok((await inside(10, 10)) && !(await inside(21, 21)));
   await rectSelect(80, 80, 119, 119);
   await dims("40 × 40");
   await rectSelect(100, 80, 139, 119, "Shift");
@@ -88,6 +93,8 @@ export async function regions(page) {
   await click("freeTransform");
   await click("flat");
   const locked = await state();
+  await page.keyboard.press("ArrowRight");
+  assert.deepEqual(await state(), locked);
   await click("outlineInside");
   assert.deepEqual(await state(), locked);
   await click("layersTabButton");

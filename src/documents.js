@@ -61,8 +61,19 @@ export function documents({
   let active = tabs[0],
     change;
   function sync() {
-    const { project } = read();
-    active.project = project;
+    const { project, history, future, current } = read();
+    Object.assign(active, { project, history, future, current });
+    let bytes = 0;
+    for (const { project, history, future, current } of tabs) {
+      for (const stack of project.stacks)
+        for (const layer of stack) {
+          bytes +=
+            4 * layer.canvas.width * layer.canvas.height * (layer.mask ? 2 : 1);
+        }
+      for (const entry of [current, ...history, ...future])
+        bytes += entry.length * 2;
+    }
+    $("ram").textContent = (bytes / 1048576).toFixed(1) + " MiB";
     $("documentTabs").replaceChildren(
       ...(tabs.length === 1 ? [] : tabs).map((tab) => {
         const button = document.createElement("button");

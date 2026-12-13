@@ -1,3 +1,5 @@
+import { drafting } from "./rulers.js";
+import { divider, magnifier } from "./precision.js";
 import { documents } from "./documents.js";
 import { commandTools } from "./commands.js";
 import { hidden } from "./folders.js";
@@ -680,11 +682,11 @@ const tools = [
 ];
 const resetKey = ["reset", null, "Recentrer", "r"];
 const bindings = [...tools, resetKey];
-const { shortcuts: shortcutLabels, cameras } = workspace(
-  bindings,
-  updateTools,
-  message,
-);
+const {
+  shortcuts: shortcutLabels,
+  cameras,
+  toolbar,
+} = workspace(bindings, updateTools, message);
 const openGuide = installGuide(() => [
   ...bindings.map(([, , name, key]) => [key.toUpperCase(), name]),
 
@@ -709,6 +711,7 @@ function showPane(tab) {
   const layout = document.querySelector("main");
   if (matchMedia("(max-width:800px)").matches)
     layout.classList.add("mobileStudio");
+  else if (layout.classList.contains("showingPanel")) $("showStudio").click();
   else if (layout.classList.contains("collapsed")) $("studioToggle").click();
   $("studio").scrollTop = 0;
   $("tolerance").parentElement.hidden =
@@ -854,6 +857,7 @@ for (const [id, icon, label, shortcut] of tools) {
     () => select(id),
   );
 }
+toolbar();
 action("sample", () => select("pick"));
 ribbon();
 const commands = commandTools(message);
@@ -875,6 +879,12 @@ const lab = colorLab({
     commit();
   },
 });
+divider();
+const grid = drafting();
+$("rulers").onchange = () => {
+  if (mode === "solid") switchMode("split");
+  grid.draw(index);
+};
 let zoom = 1,
   dx = 0,
   dy = 0,
@@ -900,6 +910,8 @@ function fit() {
     Math.round(
       100 * (mode === "solid" ? dist / view.controls.getDistance() : zoom),
     ) + " %";
+  grid.draw(index);
+  $("footerScale").textContent = $("scale").value;
 }
 function guide() {
   const g = $("guide");
@@ -939,11 +951,12 @@ for (const id of ["unused", "labels"])
 action("reset", () => {
   zoom = 1;
   dx = dy = 0;
-  view?.reset();
+  if (!$("lockCamera").checked) view?.reset();
   fit();
 });
 function magnify(factor, anchor = [0, 0]) {
   if (mode === "solid") {
+    if ($("lockCamera").checked) return;
     const { camera, controls } = view;
     camera.position
       .sub(controls.target)
@@ -986,12 +999,13 @@ function locate(flat, e) {
   const [part, u, v, samples] = hit,
     i = part * 2 + (index % 2),
     n = sizes[i];
-  return {
+  const point = {
     i,
     samples,
     x: clamp(Math.floor(u * n), n - 1),
     y: clamp(Math.floor(v * n), n - 1),
   };
+  return flat ? grid.snap(point, view) : point;
 }
 function pathPoints(p, last) {
   if (!p.samples) return [p];
@@ -1085,7 +1099,7 @@ action("selectPart", () => {
   if (mode === "solid") switchMode("split");
 });
 $("model").ondblclick = (e) => {
-  if (tool !== "hand") return;
+  if (tool !== "hand" || $("lockCamera").checked) return;
   const hit = locate(false, e);
   if (hit) view.focus(hit.samples[0].face.area);
 };
@@ -1124,6 +1138,7 @@ for (const id of ["model", "paper"]) {
     flat = id === "paper";
   el.onpointerleave = () => {
     clearImprint();
+    $("lens").hidden = true;
     $("cursor").hidden = true;
     $("coords").textContent = "";
   };
@@ -1233,6 +1248,19 @@ for (const id of ["model", "paper"]) {
       };
     }
     const p = locate(flat, e);
+    magnifier(p, maps, e);
+    if (
+      !flat &&
+      p &&
+      p.i === index &&
+      mode === "split" &&
+      $("trackUV").checked
+    ) {
+      const size = parseFloat($("sheet").style.width);
+      dx = (0.5 - (p.x + 0.5) / sizes[index]) * size;
+      dy = (0.5 - (p.y + 0.5) / sizes[index]) * size;
+      fit();
+    }
     const cursor = $("cursor");
     cursor.hidden = !p || p.i !== index || tool === "hand";
     if (!cursor.hidden) {
@@ -1319,7 +1347,25 @@ document.onkeydown = (e) => {
   }
   if (drag || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")
     return;
-  if (path.key(e)) return;
+  if (e.defaultPrevented || path.key(e)) return;
+  const delta = {
+    ArrowLeft: [-1, 0],
+    ArrowRight: [1, 0],
+    ArrowUp: [0, -1],
+    ArrowDown: [0, 1],
+  }[e.key];
+  if (delta && selection.get()) {
+    e.preventDefault();
+    const l = active();
+    if (!layerUI.locked([l]))
+      selection.operate("moveArea", l.canvas, {
+        dx: delta[0],
+        dy: delta[1],
+        alphaLock: l.alphaLock,
+        protection: protection(),
+      });
+    return;
+  }
   const k = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
     if (k === "k") {
@@ -1383,6 +1429,9 @@ decorate();
 try {
   view = await sceneView($("model"), maps);
   translateScene = sceneTools(view, cameras, download);
+  $("popView").onclick = () => {
+    if (!view.detach()) message(t("Autorisez les fenêtres contextuelles"));
+  };
   translateScene();
   dist = view.controls.getDistance();
   view.controls.addEventListener("change", fit);
@@ -1390,7 +1439,16 @@ try {
 } catch (error) {
   console.error(error);
   switchMode("flat");
-  for (const id of ["mirror", "guard", "unused", "labels", "sceneTab"])
+  for (const id of [
+    "mirror",
+    "guard",
+    "unused",
+    "labels",
+    "sceneTab",
+    "trackUV",
+    "popView",
+    "snapUV",
+  ])
     $(id).disabled = true;
   $("solid").disabled = $("split").disabled = $("uv").disabled = true;
   message(t("3D indisponible · édition 2D active"));

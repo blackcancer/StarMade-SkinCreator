@@ -16,6 +16,8 @@ const chapters = {
   game: "",
   editTab: "Édition",
   viewTab: "Vue",
+  magnifier: "Loupe",
+  snapOptions: "Règles et guides",
   hand: "",
   flat: "",
   paintTab: "Peinture",
@@ -41,6 +43,7 @@ const chapters = {
   separation: "Vue éclatée",
   isanth: "Soute · Isanth",
   outpost: "Salle · Trade Outpost",
+  lockCamera: "Verrouiller la caméra",
   cameraSlot: "Caméra",
   toolsTab: "Bibliothèque et historique",
   prefsTab: "Paramètres",
@@ -75,7 +78,7 @@ function label(el) {
 }
 function describe(target) {
   const control = target.closest(
-    "button, input, select, #hue, #spectrum, .dragbar>div, .grip, #layers>div",
+    "button, input, select, #splitGrip, #ram, #hue, #spectrum, .dragbar>div, .grip, #layers>div",
   );
   if (!control) return;
   const id = control.dataset.command || control.id;
@@ -249,7 +252,8 @@ export function installGuide(shortcuts) {
     $("keys").hidden = id !== "shortcuts";
     const go = $("try");
     const room = ["isanth", "outpost"].includes(id);
-    const scene = room || id === "cameraSlot" || id === "separation";
+    const scene =
+      room || id === "lockCamera" || id === "cameraSlot" || id === "separation";
     const target = scene ? $("sceneTab") : $(id);
     go.textContent = t(
       { game: "Export pour le jeu", open: "Ouvrir", reset: "Recentrer (R)" }[
@@ -260,6 +264,8 @@ export function installGuide(shortcuts) {
     go.onclick = () => {
       dialog.close();
       const pane = {
+        magnifier: "viewTab",
+        snapOptions: "paintTab",
         layouts: "prefsTab",
         areaBank: "selectTab",
         partsLibrary: "selectTab",
@@ -280,7 +286,7 @@ export function installGuide(shortcuts) {
       if (target.matches("summary")) {
         target.parentElement.open = true;
         target.scrollIntoView({ block: "center" });
-      } else if (id === "addCorrection") target.focus();
+      } else if (id === "addCorrection" || id === "magnifier") target.focus();
       else target.click();
       if (room) {
         $("solid").click();
@@ -366,7 +372,7 @@ export function installGuide(shortcuts) {
     const seen = new Set();
     for (const [key, note] of notes) {
       const el = $(key);
-      if (!el.matches("button,select,input")) continue;
+      if (!el.matches("button,select,input,#splitGrip,#ram")) continue;
       const title = label(el);
       const signature = note.chapter + " " + title;
       if (seen.has(signature)) continue;

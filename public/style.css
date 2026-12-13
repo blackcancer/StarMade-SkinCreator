@@ -3181,3 +3181,132 @@ body.focused main #stage {
 .fileAction:is(:hover, :focus-within) {
   outline: 1px solid var(--blue);
 }
+#splitGrip {
+  display: none;
+}
+.split #splitGrip {
+  display: block;
+  flex: 0 0 9px;
+  cursor: col-resize;
+  background: var(--raised);
+  border: 3px solid var(--base);
+  touch-action: none;
+}
+.split #splitGrip:is(:hover, :focus-visible, :active) {
+  background: var(--blue);
+}
+.split #world {
+  flex: 0 0 calc(var(--share, 50%) - 4.5px);
+  min-height: 0;
+}
+.split #paper {
+  flex: 1;
+  min-height: 0;
+}
+@container (max-width:550px) {
+  .split #splitGrip {
+    cursor: row-resize;
+  }
+  #stage.split #camera {
+    top: calc(var(--share, 50%) - 48px);
+  }
+}
+#lens {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  background: repeating-conic-gradient(#293341 0 25%, #202834 0 50%) 0 0/16px
+    16px;
+  outline: 1px solid var(--blue);
+  box-shadow: 0 3px 12px #000b;
+  border-radius: 6px;
+}
+#viewTabCommands label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+#ram,
+#footerScale {
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 980px) {
+  #ram,
+  #footerScale {
+    display: none;
+  }
+}
+#rulerX,
+#rulerY,
+#rulerLines {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  touch-action: none;
+}
+#rulerX,
+#rulerY {
+  background: var(--raised);
+  cursor: ew-resize;
+}
+#rulerY {
+  cursor: ns-resize;
+}
+#rulerLines {
+  z-index: 2;
+  pointer-events: none;
+}
+#dockZones {
+  position: fixed;
+  inset: 42% 3% auto;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 30;
+}
+#dockZones span {
+  background: #132a42ed;
+  border: 1px dashed var(--blue);
+  border-radius: 8px;
+  padding: 24px;
+  color: var(--text);
+  box-shadow: 0 6px 24px #0008;
+}
+#dockZones .on {
+  background: #17649f;
+  border-style: solid;
+}
+#tools button.insertTool {
+  box-shadow: inset 0 3px var(--blue);
+}
+#showStudio,
+#showPanel {
+  display: none;
+}
+@media (min-width: 801px) {
+  body main.grouped {
+    --panelSlot: 0px;
+    --studioSlot: max(250px, var(--panelWidth, 278px));
+  }
+  main.grouped #panel {
+    grid-column: 2;
+  }
+  main.grouped.swap #panel {
+    grid-column: 4;
+  }
+  main.grouped:not(.showingPanel) #panel,
+  main.grouped.showingPanel #studio {
+    display: none;
+  }
+  main.grouped .dragbar :is(#showStudio, #showPanel) {
+    display: flex;
+    background: var(--active);
+    font-size: 12px;
+    padding: 4px 8px;
+  }
+}

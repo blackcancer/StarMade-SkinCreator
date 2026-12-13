@@ -1,3 +1,6 @@
+import { docking } from "./docking.js";
+import { rulers } from "./rulers.js";
+import { precision } from "./precision.js";
 import { documents } from "./documents.js";
 import { commands } from "./commands.js";
 import { folders } from "./folders.js";
@@ -86,7 +89,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 40);
+    assert.equal(await page.locator("#topics button").count(), 43);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -390,6 +393,12 @@ try {
   console.log("model OK");
   await studio(page);
   console.log("studio OK");
+  await precision(page);
+  console.log("precision OK");
+  await rulers(page);
+  console.log("rulers OK");
+  await docking(page);
+  console.log("docking OK");
   await mapping(page);
   console.log("mapping OK");
   await gestures(page);
