@@ -67,11 +67,6 @@ export async function sceneView(canvas, maps) {
   key.position.set(3, 5, 4);
   rim.position.set(-4, 3, -4);
   scene.add(sky, key, rim);
-  const grid = new T.GridHelper(h * 8, 64, 0x5684ae, 0x43658a);
-  grid.material.transparent = true;
-  grid.material.opacity = 0.26;
-  grid.position.y = -h * 0.501;
-  scene.add(grid);
   for (const radius of [0.295, 0.32]) {
     const ring = new T.Mesh(
       new T.RingGeometry(h * radius, h * (radius + 0.0016), 100),

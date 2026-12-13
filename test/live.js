@@ -25,6 +25,10 @@ try {
   await page.waitForSelector("body.ready");
   assert.deepEqual(errors, []);
   assert.ok(await page.isVisible("#model"));
+  await page.waitForFunction(
+    () => document.querySelector("header img").naturalWidth === 490,
+  );
+  assert.equal(await page.locator("#studioTabs button").count(), 5);
   await page.screenshot({ path: ".tmp/live.png" });
   await page.selectOption("#locale", "en");
   await page.keyboard.press("F1");
@@ -97,6 +101,9 @@ try {
     const box = await page.locator("#" + id).boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= 390, id);
   }
+  await page.click("#paintTab");
+  await page.click('[data-tool="noise"]');
+  assert.ok(await page.isVisible("#material"));
   await page.locator("#tabs label").nth(1).click();
   await page.click("#head");
   assert.match(await page.textContent("#info"), /Casque/);

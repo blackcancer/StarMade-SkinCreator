@@ -5,6 +5,7 @@ export const messages = new Map(
 Sélection|Selection|Auswahl|Selección|Выделение|選択
 Scène|Scene|Szene|Escena|Сцена|シーン
 Atelier|Workspace|Arbeitsbereich|Espacio de trabajo|Рабочая область|作業環境
+Outils|Tools|Werkzeuge|Herramientas|Инструменты|ツール
 Outil|Tool|Werkzeug|Herramienta|Инструмент|ツール
 Remplacer la couleur|Replace color|Farbe ersetzen|Sustituir color|Заменить цвет|色の置換
 Tampon|Clone stamp|Kopierstempel|Clonar|Штамп|コピースタンプ

@@ -5,13 +5,15 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=0.5.2" />
   </head>
   <body>
     <header>
-      <img src="logo.svg" alt="" />
-      <h1>StarMade <b>SkinCreator</b></h1>
-      <i></i>
+      <picture
+        ><source media="(max-width: 800px)" srcset="logo.svg" />
+        <img src="skincreator.svg" alt="StarMade SkinCreator"
+      /></picture>
+      <span class="version">v0.5.2</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -44,8 +46,37 @@
       ><button id="export" title="Exporter en .smskin" data-i="download">
         Exporter <span>.smskin</span>
       </button>
+      <i></i
+      ><select id="locale" aria-label="Langue" title="Langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option></select
+      ><button id="help" data-i="circle-help">Aide</button>
     </header>
     <nav>
+      <div id="studioTabs">
+        <button
+          id="paintTab"
+          aria-pressed="true"
+          title="Peinture"
+          data-i="brush"
+          class="on"
+        >
+          Peinture
+        </button>
+        <button id="selectTab" title="Sélection" data-i="lasso">
+          Sélection
+        </button>
+        <button id="layersTabButton" title="Calques" data-i="layers">
+          Calques
+        </button>
+        <button id="sceneTab" title="Scène" data-i="box">Scène</button>
+        <button id="prefsTab" title="Atelier" data-i="settings">Atelier</button>
+      </div>
+      <span class="space"></span>
       <button
         id="undo"
         data-i="undo-2"
@@ -58,30 +89,21 @@
         title="Rétablir (Ctrl+Y)"
         disabled
       ></button
-      ><i></i> <strong id="toolName">Crayon</strong><i></i>
-      <label
-        >Taille
-        <input id="size" type="range" min="1" max="40" value="4" /><output
-          id="sizeOut"
-          >4 px</output
-        ></label
-      >
-      <label
-        >Opacité
-        <input id="alpha" type="range" min="1" max="100" value="100" /><output
-          id="alphaOut"
-          >100 %</output
-        ></label
-      >
-      <span class="space"></span
-      ><select id="locale" aria-label="Langue" title="Langue">
-        <option value="fr">Français</option>
-        <option value="en">English</option>
-        <option value="de">Deutsch</option>
-        <option value="es">Español</option>
-        <option value="ru">Русский</option>
-        <option value="ja">日本語</option></select
-      ><button id="help" data-i="circle-help">Aide</button>
+      ><i></i><strong id="toolName">Crayon</strong>
+      <div class="setting">
+        <label for="size">Taille</label>
+        <input id="size" type="range" min="1" max="40" value="4" /><span
+          class="measure"
+          ><input type="number" id="sizeField" aria-label="Taille" />px</span
+        >
+      </div>
+      <div class="setting">
+        <label for="alpha">Opacité</label>
+        <input id="alpha" type="range" min="1" max="100" value="100" /><span
+          class="measure"
+          ><input type="number" id="alphaField" aria-label="Opacité" />%</span
+        >
+      </div>
     </nav>
     <main>
       <aside id="tools">
@@ -97,18 +119,7 @@
           <div id="studioMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
           <button id="studioDock" title="Rattacher le panneau">↩</button>
         </div>
-        <div id="studioTabs">
-          <button
-            id="paintTab"
-            title="Peinture"
-            data-i="brush"
-            class="on"
-          ></button>
-          <button id="selectTab" title="Sélection" data-i="lasso"></button>
-          <button id="layersTabButton" title="Calques" data-i="layers"></button>
-          <button id="sceneTab" title="Scène" data-i="box"></button>
-          <button id="prefsTab" title="Atelier" data-i="settings"></button>
-        </div>
+
         <section id="paintPane">
           <h2>Peinture</h2>
           <select id="brushTool" aria-label="Outil">
@@ -133,6 +144,33 @@
             <option value="pick">Pipette</option>
             <option value="hand">Déplacer</option>
           </select>
+          <div id="quickTools">
+            <button data-tool="clone" title="Tampon" data-i="stamp"></button>
+            <button
+              data-tool="replace"
+              title="Remplacer la couleur"
+              data-i="replace"
+            ></button>
+            <button data-tool="pattern" title="Motifs" data-i="shapes"></button>
+            <button data-tool="noise" title="Bruit" data-i="grid-3x3"></button>
+            <button
+              data-tool="linear"
+              title="Dégradé linéaire"
+              data-i="blend"
+            ></button>
+            <button
+              data-tool="radial"
+              title="Dégradé radial"
+              data-i="circle-dot"
+            ></button>
+            <button data-tool="lighten" title="Éclaircir" data-i="sun"></button>
+            <button data-tool="darken" title="Assombrir" data-i="moon"></button>
+            <button
+              data-tool="gray"
+              title="Désaturer"
+              data-i="droplet-off"
+            ></button>
+          </div>
           <label id="textureNoise" hidden
             >Matière<select id="material">
               <option value="grain">Grain</option>
@@ -174,14 +212,16 @@
           <label
             >Seconde couleur<input type="color" id="secondary" value="#ffad3d"
           /></label>
-          <label
-            >Tolérance<input
-              id="tolerance"
-              type="number"
-              min="0"
-              max="255"
-              value="0"
-          /></label>
+          <div id="paintTolerance">
+            <label
+              >Tolérance<input
+                id="tolerance"
+                type="number"
+                min="0"
+                max="255"
+                value="0"
+            /></label>
+          </div>
           <label
             >Intensité<input
               id="strength"
@@ -232,6 +272,7 @@
             ><button id="lasso">Lasso</button><button id="wand">Baguette</button
             ><button id="deselect">Désélectionner</button>
           </div>
+          <div id="wandTolerance"></div>
           <p>La baguette utilise la tolérance de peinture.</p>
           <hr />
           <div class="commands">
@@ -422,27 +463,35 @@
         <div id="tip">Clic droit · Rotation　 /　 Molette · Zoom</div>
         <div id="message" role="status">Chargement du personnage…</div>
       </section>
+      <div id="tabs">
+        <label
+          ><input
+            type="radio"
+            name="tab"
+            id="colorsTab"
+            checked
+          />Couleur</label
+        >
+        <label><input type="radio" name="tab" id="mapsTab" />Texture</label>
+        <label><input type="radio" name="tab" id="layersTab" />Calques</label>
+        <button id="optionsTab">Outils</button>
+      </div>
       <aside id="panel">
         <div class="grip" id="panelGrip"></div>
         <div class="dragbar">
           <div id="panelMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
           <button id="panelDock" title="Rattacher le panneau">↩</button>
         </div>
-        <div id="tabs">
-          <label
-            ><input
-              type="radio"
-              name="tab"
-              id="colorsTab"
-              checked
-            />Couleur</label
-          >
-          <label><input type="radio" name="tab" id="mapsTab" />Texture</label>
-          <label><input type="radio" name="tab" id="layersTab" />Calques</label>
-        </div>
+
         <section>
           <h2>
-            Couleur
+            <button
+              class="fold"
+              aria-expanded="true"
+              title="Couleur"
+              data-i="chevron-down"
+            ></button
+            >Couleur
             <button id="sample" title="Pipette (I)" data-i="pipette"></button>
           </h2>
           <div id="spectrum"><em></em></div>
@@ -467,7 +516,13 @@
         </section>
         <section>
           <h2>
-            Texture
+            <button
+              class="fold"
+              aria-expanded="true"
+              title="Texture"
+              data-i="chevron-down"
+            ></button
+            >Texture
             <button
               id="png"
               data-i="download"
@@ -487,7 +542,13 @@
         </section>
         <section>
           <h2>
-            Calques <span class="space"></span
+            <button
+              class="fold"
+              aria-expanded="true"
+              title="Calques"
+              data-i="chevron-down"
+            ></button
+            >Calques <span class="space"></span
             ><button
               id="rename"
               title="Renommer le calque"
@@ -504,7 +565,13 @@
               type="range"
               min="0"
               max="100"
-            /><output id="opacityOut"></output>
+            /><span class="measure"
+              ><input
+                type="number"
+                id="opacityField"
+                aria-label="Opacité du calque"
+              />%</span
+            >
             <button id="up" title="Monter" data-i="chevron-up"></button
             ><button id="down" title="Descendre" data-i="chevron-down"></button
             ><button id="delete" title="Supprimer" data-i="trash-2"></button>
@@ -536,7 +603,14 @@
       <div id="comparison">
         <img id="before" alt="" /><img id="after" alt="" />
       </div>
-      <input type="range" id="wipe" aria-label="Avant / après" value="50" />
+      <input
+        type="range"
+        id="wipe"
+        min="0"
+        max="100"
+        aria-label="Avant / après"
+        value="50"
+      />
     </dialog>
     <dialog id="renameDialog">
       <form method="dialog" id="renameForm">
@@ -586,6 +660,6 @@
       </div>
     </dialog>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js"></script>
+    <script type="module" src="app.js?v=0.5.2"></script>
   </body>
 </html>

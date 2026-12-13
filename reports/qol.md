@@ -7,7 +7,7 @@ Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les 
 Le bilan de la 0.5.0 était trop large aux points 10, 33 et 39. Le bruit générique, les six motifs et l’inversion des deux panneaux couvraient une partie de ces usages. Les contrôles ci-dessous distinguent les fonctions ajoutées depuis.
 
 - **Polyligne**. details.js vérifie l’aperçu sans écriture dans le projet, le retrait du dernier sommet, la validation par Entrée et double-clic, la fermeture du contour, l’abandon, l’annulation du tracé en un geste, le refus sur un calque verrouillé et le tracé sur un masque.
-- **Vue 3D**. visual.js et live.js contrôlent la suppression de l’image de fond pointillée sur la vue du personnage. Le quadrillage au sol et la grille de précision de l’atlas sont indépendants.
+- **Vue 3D**. visual.js et live.js contrôlent la suppression de l’image de fond pointillée sur la vue du personnage. La version 0.5.2 retire aussi le quadrillage au sol qui produisait des artefacts sur WebKit. Les anneaux et la grille de précision de l’atlas restent visibles.
 - **Raccourcis**. live.js choisit la polyligne avec P et l’ellipse avec O et les dessine avant de télécharger le skin.
 
 ## Peinture

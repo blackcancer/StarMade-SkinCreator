@@ -1,3 +1,4 @@
+import { controls } from "./controls.js";
 import { details } from "./details.js";
 import { workspace } from "./workspace.js";
 import { model } from "./model.js";
@@ -352,6 +353,7 @@ try {
   await msg(/32/);
   await click("new");
   await ready();
+  await controls(page);
   await details(page);
   await advanced(page);
   await page.evaluate(() => {
@@ -379,6 +381,10 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await click("studioToggle");
   await click("sceneTab");
+  await page.locator("#tabs label").first().click();
+  assert.ok(await page.isVisible("#spectrum"));
+  await click("optionsTab");
+  assert.ok(await page.isVisible("#scenePane"));
   await click("studioToggle");
   await page.setViewportSize({ width: 1440, height: 900 });
   await click("paintTab");

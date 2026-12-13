@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="490" height="112" viewBox="0 0 490 112">
+<title>StarMade SkinCreator</title>
+
+<path fill="#91efff" d="M5 42 46 21 87 42 46 63Z"/>
+<path fill="#31d4ff" d="M5 47 44 67V110L5 90Z"/>
+<path fill="#408aff" d="M48 67 87 47V90L48 110Z"/>
+<path fill="#101823" transform="translate(12 57) skewY(27.15) scale(.74 .91)" d="M0 5 5 0H32V7H9V12H27L32 17V27L27 32H0V25H23V20H5L0 15Z"/>
+<path fill="#101823" transform="translate(54 70) skewY(-27.15) scale(.94 .93)" d="M6 0H29V7H10L8 9V23L10 25H29V32H6L0 26V6Z"/>
+<path fill="#ff9e38" stroke="#101823" stroke-width="4" d="M46 57Q45 33 60 34L91 3Q100 -2 108 12L77 46Q77 60 46 57Z"/><path stroke="#101823" stroke-width="5" d="m60 34 17 12"/>
+<path fill="#43769d" d="M314 25H480L476 29H314Z"/>
+<g transform="translate(129 18) skewX(-9) scale(.544 .54)" fill="#b3c9df" fill-rule="evenodd">
+<path d="M5 0H28V7H8V12H23L28 17V27L23 32H0V25H20V19H5L0 14V5Z"/>
+<path transform="translate(39)" d="M0 0H28V7H18V32H10V7H0Z"/>
+<path transform="translate(78)" d="M0 32 11 0H21L32 32H23L21 26H11L9 32ZM13 19H19L16 9Z"/>
+<path transform="translate(122)" d="M0 0H24L29 5V16L24 21H22L29 32H19L13 21H8V32H0ZM8 7V14H21V7Z"/>
+<path transform="translate(164)" d="M0 32V0H10L18 15 26 0H36V32H28V12L20 26H16L8 12V32Z"/>
+<path transform="translate(211)" d="M0 32 11 0H21L32 32H23L21 26H11L9 32ZM13 19H19L16 9Z"/>
+<path transform="translate(255)" d="M0 0H23L30 7V25L23 32H0ZM8 7V25H19L22 22V10L19 7Z"/>
+<path transform="translate(297)" d="M0 0H27V7H8V12H23V19H8V25H27V32H0Z"/>
+</g>
+<g transform="translate(125 49) skewX(-9) scale(1.045 1.22)" fill="#f2f8ff" fill-rule="evenodd">
+<path d="M5 0H28V7H8V12H23L28 17V27L23 32H0V25H20V19H5L0 14V5Z"/>
+<path transform="translate(33)" d="M0 0H8V12H12L21 0H31L19 15L32 32H21L12 19H8V32H0Z"/>
+<path transform="translate(69)" d="M0 0H8V32H0Z"/>
+<path transform="translate(83)" d="M0 32V0H8L22 18V0H30V32H22L8 14V32Z"/>
+<g transform="translate(14)" fill="#46c9ff">
+<path transform="translate(105)" d="M6 0H29V7H10L8 9V23L10 25H29V32H6L0 26V6Z"/>
+<path transform="translate(138)" d="M0 32V0H24L29 5V16L24 21H22L30 32H20L13 21H8V32ZM8 7V14H20L21 13V8L20 7Z"/>
+<path transform="translate(172)" d="M0 0H27V7H8V12H23V19H8V25H27V32H0Z"/>
+<path transform="translate(202)" d="M0 32 11 0H22L33 32H24L22 26H11L9 32ZM13 19H20L16.5 8Z"/>
+<path transform="translate(233)" d="M0 0H28V7H18V32H10V7H0Z"/>
+<path transform="translate(265)" d="M6 0H24L30 6V26L24 32H6L0 26V6ZM10 7 8 9V23L10 25H20L22 23V9L20 7Z"/>
+<path transform="translate(300)" d="M0 32V0H24L29 5V16L24 21H22L30 32H20L13 21H8V32ZM8 7V14H20L21 13V8L20 7Z"/>
+</g></g>
+</svg>

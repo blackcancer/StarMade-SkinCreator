@@ -1,3 +1,4 @@
+import { controls } from "./controls.js";
 import { workspace } from "./workspace.js";
 import { library } from "./library.js";
 import { sceneTools } from "./scene-tools.js";
@@ -11,6 +12,14 @@ import { polyline } from "./polyline.js";
 import { surface, clone, shapes, stroke, paths } from "./paint.js";
 import {
   createIcons,
+  Stamp,
+  Replace,
+  Shapes,
+  Grid3x3,
+  Blend,
+  CircleDot,
+  Moon,
+  DropletOff,
   SlidersHorizontal,
   Maximize,
   BookOpen,
@@ -55,6 +64,14 @@ import {
   EyeOff,
 } from "lucide";
 const icons = {
+  Stamp,
+  Replace,
+  Shapes,
+  Grid3x3,
+  Blend,
+  CircleDot,
+  Moon,
+  DropletOff,
   SlidersHorizontal,
   Maximize,
   BookOpen,
@@ -247,8 +264,8 @@ function panel() {
   $("delete").disabled = stack().length === 1;
   $("add").disabled = $("duplicate").disabled = stack().length >= 32;
   $("opacity").value = active().opacity;
-  $("opacityOut").value = active().opacity + " %";
   layerUI.sync();
+  syncControls();
   $("compare").disabled = $("history").disabled = !history.length;
   $("undo").disabled = !history.length;
   $("redo").disabled = !future.length;
@@ -383,7 +400,6 @@ action("delete", () => {
 });
 $("opacity").oninput = (e) => {
   active().opacity = +e.target.value;
-  $("opacityOut").value = active().opacity + " %";
   preview();
 };
 $("opacity").onchange = commit;
@@ -613,12 +629,23 @@ const tabs = [
 ];
 tabs.forEach((tab, i) =>
   action(tab, () => {
+    const layout = document.querySelector("main");
+    if (matchMedia("(max-width:800px)").matches)
+      layout.classList.add("mobileStudio");
+    else if (layout.classList.contains("collapsed")) $("studioToggle").click();
+    $("studio").scrollTop = 0;
+    $("tolerance").parentElement.hidden =
+      tab !== "selectTab" && !["fill", "replace", "wand"].includes(tool);
+    $(tab === "selectTab" ? "wandTolerance" : "paintTolerance").append(
+      $("tolerance").parentElement,
+    );
     if (tab === "paintTab" && selectionTools.includes(tool)) select("pen");
     for (const [j, el] of [
       ...$("studio").querySelectorAll(":scope > section"),
     ].entries()) {
       el.hidden = i !== j;
       toggle(tabs[j], i === j);
+      $(tabs[j]).setAttribute("aria-pressed", i === j);
     }
   }),
 );
@@ -666,6 +693,8 @@ action("makeEmission", () => {
   commit();
   message(t("Émission") + " ✓");
 });
+const quickTools = document.querySelectorAll("#quickTools button");
+for (const el of quickTools) el.onclick = () => select(el.dataset.tool);
 const motif = $("motif");
 for (const [i, opt] of [...motif.options].entries()) {
   const b = document.createElement("button");
@@ -702,6 +731,16 @@ function updateTools() {
   const id = tool;
   for (const name of selectionTools) toggle(name, id === name);
   $("brushTool").value = id;
+  for (const el of quickTools) {
+    el.classList.toggle("on", el.dataset.tool === id);
+    el.setAttribute("aria-pressed", el.dataset.tool === id);
+  }
+  $("secondary").parentElement.hidden = !["linear", "radial"].includes(id);
+  $("strength").parentElement.hidden = !["lighten", "darken", "noise"].includes(
+    id,
+  );
+  $("tolerance").parentElement.hidden =
+    $("selectPane").hidden && !["fill", "replace", "wand"].includes(id);
   $("textureNoise").hidden = id !== "noise";
   $("stamps").hidden = $("patterns").hidden = id !== "pattern";
   $("corners").hidden = id !== "polygon";
@@ -736,9 +775,7 @@ for (const [id, icon, label, shortcut] of tools) {
   );
 }
 action("sample", () => select("pick"));
-for (const id of ["size", "alpha"])
-  $(id).oninput = () =>
-    ($(id + "Out").value = $(id).value + (id === "size" ? " px" : " %"));
+const syncControls = controls();
 let zoom = 1,
   dx = 0,
   dy = 0,

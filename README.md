@@ -12,9 +12,14 @@
 - **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.5.1
+## Atelier et outils avancés de la version 0.5.2
 
-Sur ordinateur, les cinq onglets du panneau de gauche complètent la barre d’outils. Sur mobile, le bouton à curseurs ouvre ces onglets en bas de l’écran. Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
+- Les cinq onglets du ruban ouvrent la peinture, la sélection, les calques, la scène et l’atelier. Cliquez sur un onglet pour afficher son panneau, même après l’avoir masqué.
+- Les outils de dessin restent à gauche. Les neuf boutons de **Peinture** donnent accès aux effets, motifs et dégradés. Les réglages de couleur secondaire, d’intensité et de tolérance suivent l’outil choisi. La baguette et le remplissage partagent la même tolérance.
+- La taille de la pointe, l’opacité du pinceau et celle du calque acceptent la saisie directe. Entrée valide la valeur, Échap rétablit la précédente. Les flèches du clavier permettent de régler un curseur sélectionné.
+- Sur ordinateur, les chevrons à droite replient la couleur, la texture ou les calques. Sur petit écran, les raccourcis **Couleur**, **Texture**, **Calques** et **Outils** restent sous la vue. Choisissez un onglet en haut pour ouvrir ses commandes en bas.
+
+Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
 
 ### Tracer des formes en 2D et en vue mixte
 
@@ -52,7 +57,7 @@ Voir la [recette détaillée des 40 améliorations](reports/qol.md) et les [rés
 
 ## Environnement
 
-Node 20.20.2, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo adapté de la famille de cubes StarMade-Admin et palette issue de web/style.css. Licences des dépendances intégrées dans dist/notices.txt.
+Node 20.20.2, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
@@ -61,6 +66,8 @@ npm test
 npm run test:visual
 npm run build
 ```
+
+Pour contrôler les trois moteurs, installez aussi les navigateurs Firefox et WebKit de Playwright avec leurs dépendances Linux, puis exécutez `npm run test:engines`. Les captures de chaque moteur sont produites dans .tmp.
 
 npm start sert une prévisualisation HTTP locale sur le port 8007 si celui-ci est libre. Sur l’hôte de production, utiliser npm run test:live. Les tests instrumentés utilisent leur propre port local et ne dépendent pas du service public.
 

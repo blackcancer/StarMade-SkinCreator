@@ -88,6 +88,10 @@ export function workspace(tools, refresh, alert) {
     apply();
     save();
   };
+  $("optionsTab").onclick = () => main.classList.add("mobileStudio");
+  for (const tab of document.querySelectorAll("#tabs input")) {
+    tab.onclick = tab.onchange = () => main.classList.remove("mobileStudio");
+  }
   $("studioToggle").onclick = () => {
     if (matchMedia("(max-width:800px)").matches)
       main.classList.toggle("mobileStudio");
