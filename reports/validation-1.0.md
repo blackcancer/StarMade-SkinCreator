@@ -144,3 +144,20 @@ La commande `npm run test:witness` a validé les trois vues dans Chromium sur la
 La reconstruction locale du 13 décembre à 17 h 53 UTC diffère de la candidate servie pour `app.js` et `worker.js`. Les bibliothèques liées sont en cours de développement et les fichiers compilés de StarMade-Decoder ont changé depuis le déploiement. Aucun redéploiement effectué à partir de cette compilation.
 
 Après une première expiration de 90 secondes en attendant le chargement de la page, `node test/check-witness.js --live` a réussi sur https://initsysrev.net:8007/ avec le générateur chargé après initialisation de l’éditeur. Les trois captures, le projet et le skin sont identiques octet pour octet à ceux du test local. Les quatre textures du skin HTTPS ont également passé le contrôle OpenGL et la comparaison après réexport natif. Ces résultats portent sur Signal-12 et ne certifient pas l’équivalence de toutes les fonctions des deux compilations.
+
+## Reproduction et contrôle WebKit du 13 décembre 2026
+
+Les 437 fichiers du site publié ont été comparés par `diff -qr` à une reconstruction indépendante de la rc.3. Les sources de StarMade-Decoder (`969aff6`), StarMade-3D (`cf572ca`) et THREE.OgreMaxLoader (`5f538b6`) proviennent des révisions extraites par [le script de reproduction](../test/reproduce.sh). L’empreinte SHA-256 de la liste des chemins et empreintes de fichiers est `7a7c3f100e886741fc028396d17bc0a883a52b671b085dee686fee68fbb3d718`. La reconstruction est identique. Le contrôle a rejeté le dossier de développement de 437 fichiers dont les deux scripts différaient.
+
+WebKit 26.6 de Playwright sous Linux a réussi les deux cycles du test de bureau sur la reconstruction vérifiée et sur la compilation de développement. Après fermeture du navigateur et arrêt du serveur, la connexion au port local a été refusée. Le profil temporaire a ensuite permis de rouvrir le projet, modifier les textures, annuler, rétablir, recharger, consulter l’aide avec F1 et exporter puis relire les deux formats. Les [résultats WebKit](webkit-rc3.json) concordent en ligne et hors ligne. Le clic à coordonnées entières et le masque d’émission donnent les mêmes empreintes que [Chrome, Edge et Firefox](desktop-rc3.json). La chaîne d’identification de WebKit mentionne Safari et Macintosh, mais l’exécutable a tourné sous Linux.
+
+Le point 58 reste non qualifié sur matériel physique, indisponible pour cette campagne. Les résultats des entrées simulées sont conservés séparément. Aucun Mac ni service Safari distant configuré n’était accessible dans l’environnement de cette recette.
+
+### Recette WebDriver
+
+Le [scénario pour Safari](../test/safari.py) vérifie d’abord la plateforme et l’empreinte du site. L’exécution par défaut sous Linux s’arrête avec `Native Safari requires macOS and safaridriver`. Le parcours commun a été contrôlé avec l’option explicite Firefox 155, geckodriver 0.37.1 et Xvfb sur la reconstruction de référence. Les [empreintes du projet et de l’archive](webdriver-firefox-rc3.json) concordent en ligne et sans serveur dans cette session.
+
+Deux écarts rencontrés pendant la mise au point sont à distinguer du résultat Safari, encore inconnu.
+
+- Les quatre PNG du jeu conservent le bloc Firefox `deBG` que le format de projet retire. Pour Firefox uniquement, le test vérifie la position, la taille et la somme de contrôle du bloc, puis compare les fichiers avec ce bloc réinséré. Les deux archives complètes de la même session sont aussi comparées par SHA-256.
+- La commande WebDriver `/refresh` a abouti à une erreur de connexion sous Firefox après arrêt du serveur. La cause reste à établir. La réouverture depuis une page vierge sur une URL inédite a réussi après vérification de la fermeture du port. Le rechargement normal par `location.reload()` a également réussi en ligne et sans serveur, avec remplacement du document, contrôle du service worker hors connexion et comparaison stricte du projet restauré. Le rechargement via `/refresh` reste non validé hors connexion. Le contrôle indépendant de redémarrage complet dans Playwright reste en place.

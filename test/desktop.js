@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { PNG } from "pngjs";
-import { chromium, firefox } from "playwright";
+import { chromium, firefox, webkit } from "playwright";
 import { preview } from "vite";
 import {
   SkinDocument,
@@ -76,6 +76,7 @@ const targets = {
     /Microsoft Edge/,
   ],
   firefox: [firefox, {}, /Firefox/],
+  webkit: [webkit, { executablePath: webkit.executablePath() }, /AppleWebKit/],
 };
 
 async function run(name) {
@@ -89,7 +90,7 @@ async function run(name) {
   async function launch() {
     context = await engine.launchPersistentContext(dir, {
       ...options,
-      headless: false,
+      headless: engine === webkit,
       locale: "fr-FR",
       viewport: { width: 1440, height: 900 },
       acceptDownloads: true,
@@ -107,7 +108,7 @@ async function run(name) {
     const version = await page.textContent(".version");
     const agent = await page.evaluate(() => navigator.userAgent);
     const identity =
-      engine === firefox
+      engine === firefox || engine === webkit
         ? agent
         : await page.evaluate(async () =>
             (
@@ -315,7 +316,14 @@ async function run(name) {
       );
     }
     assert.deepEqual(runs.online, runs.offline);
-    results.push({ name, identity, version, runs });
+    results.push({
+      name,
+      identity,
+      platform: process.platform,
+      app: hash(await readFile("dist/app.js")),
+      version,
+      runs,
+    });
   } finally {
     await context?.close();
     if (!stopped) await server.close();

@@ -1,0 +1,21 @@
+{
+  "browser": "firefox",
+  "version": "155.0",
+  "platform": "linux",
+  "editor": "v1.0.0-rc.3",
+  "app": "a4a164d34b29db768fdd843e1c89b42878dc9bf06614ef065e22f5095484e8da",
+  "site": {
+    "files": 437,
+    "sha256": "7a7c3f100e886741fc028396d17bc0a883a52b671b085dee686fee68fbb3d718"
+  },
+  "checks": {
+    "online": {
+      "project": "da902af304846eebebfc8c5f7c6fe5a2d7a2dc950e35c01e7c41d2df2e93fd7c",
+      "skin": "ac07b28bc6246dc3913cb78a72cc75998a69316b5eb745efc0727aded9155198"
+    },
+    "offline": {
+      "project": "da902af304846eebebfc8c5f7c6fe5a2d7a2dc950e35c01e7c41d2df2e93fd7c",
+      "skin": "ac07b28bc6246dc3913cb78a72cc75998a69316b5eb745efc0727aded9155198"
+    }
+  }
+}

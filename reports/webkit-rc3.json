@@ -1,0 +1,47 @@
+[
+  {
+    "name": "webkit",
+    "identity": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6 Safari/605.1.15",
+    "platform": "linux",
+    "app": "a4a164d34b29db768fdd843e1c89b42878dc9bf06614ef065e22f5095484e8da",
+    "version": "v1.0.0-rc.3",
+    "runs": {
+      "online": {
+        "pixels": {
+          "mainDiffuse": "458279c5b67db9b251ee8840418ec75b6c1b4ee9fcb003acab0d98fa54d9a0a2",
+          "mainEmission": "43d7ac5ffc7c4ea553d778e8358507feac9104a309b458767892eedd0f7488e8",
+          "helmetDiffuse": "c5dda839d301fe4b90a0cbf8c5aad6a2efcfe10c9c6af4eb244d90adc787cfc4",
+          "helmetEmission": "c3912a81278fe72173b547e319610c242e48f138c75a5633e01b23e1de9edb0a"
+        },
+        "masked": "af509fdcab135d05cbaea621085cd4fb3855c67c8dfdffed5ef3931dc03a4405",
+        "point": [
+          722,
+          503
+        ],
+        "integerPoint": [
+          723,
+          503
+        ],
+        "aligned": "f939b3bad68a3e91ce0568254a201bb1a5f8de71af45546a351f64b513ab7c82"
+      },
+      "offline": {
+        "pixels": {
+          "mainDiffuse": "458279c5b67db9b251ee8840418ec75b6c1b4ee9fcb003acab0d98fa54d9a0a2",
+          "mainEmission": "43d7ac5ffc7c4ea553d778e8358507feac9104a309b458767892eedd0f7488e8",
+          "helmetDiffuse": "c5dda839d301fe4b90a0cbf8c5aad6a2efcfe10c9c6af4eb244d90adc787cfc4",
+          "helmetEmission": "c3912a81278fe72173b547e319610c242e48f138c75a5633e01b23e1de9edb0a"
+        },
+        "masked": "af509fdcab135d05cbaea621085cd4fb3855c67c8dfdffed5ef3931dc03a4405",
+        "point": [
+          722,
+          503
+        ],
+        "integerPoint": [
+          723,
+          503
+        ],
+        "aligned": "f939b3bad68a3e91ce0568254a201bb1a5f8de71af45546a351f64b513ab7c82"
+      }
+    }
+  }
+]
