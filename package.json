@@ -11,6 +11,7 @@
     "test:engines": "npm run build && node test/engines.js",
     "test:renderers": "npm run build && node test/renderers.js",
     "test:desktop": "npm run build && node test/desktop.js",
+    "test:witness": "npm run build && node test/check-witness.js",
     "test:game": "npm run test:live && bash test/game.sh && node test/interop.js",
     "test:live": "node test/live.js",
     "test:performance": "npm run build && node test/performance.js",

@@ -122,3 +122,25 @@ Sur la rc.2, deux essais Firefox ont échoué sur l’égalité stricte du proje
 Les trois navigateurs ont terminé les deux cycles, avec comparaison stricte du projet avant et après redémarrage. Les [empreintes SHA-256 et positions des clics](desktop-rc3.json) concordent en ligne et hors ligne dans chaque navigateur. Aucun profil de test conservé. Les contrôles sont automatisés sur affichage virtuel. Ils ne couvrent ni Safari ni les périphériques physiques.
 
 Le centre de l’atlas de 582 pixels de large, placé à l’abscisse 431,5, est à 722,5 pixels CSS. Chrome et Edge ont transmis cette abscisse et Firefox a transmis 722. Le clic est tombé sur la colonne 128 dans les deux premiers navigateurs et 127 dans Firefox. Le test vérifie les 16 pixels du pinceau selon les coordonnées reçues. En répétant à (723, 503), les trois navigateurs donnent la même empreinte pour la texture du corps après peinture 3D et 2D. Le masque et les autres cartes sont également identiques.
+
+## Repères visuels et essai à deux clients du 13 décembre 2026
+
+L’essai à deux clients de la rc.3 a utilisé le skin exporté lors du contrôle HTTPS. Le premier joueur a rejoint le serveur privé sur la boucle locale. Pendant le chargement du monde, le superviseur a arrêté la session à 1 343 012 Kio de mémoire disponible, sous le seuil de 1 350 000 Kio. Le client observateur n’a pas démarré. Ce résultat laisse ouverte la validation à deux joueurs du point 54.
+
+Pour la prochaine comparaison, le [skin Signal-12](../examples/Signal-12.smskin) fournit des motifs de contrôle distincts. Son empreinte SHA-256 est `1c6dab844335b38a950d3e12af9c9cefd0b2ba969591bf602ef570b14ce4aab5`. Le générateur utilise les coordonnées UV du modèle pour dessiner les quatre cartes en couleurs unies et projeter les repères sur les triangles. Le [projet](../examples/Signal-12.skinproj) permet d’inspecter chaque carte séparément.
+
+| Vue dans l’éditeur | À gauche de l’image | À droite de l’image |
+| --- | --- | --- |
+| Face | Bras orange à deux bandes, trait cyan du casque | Bras cyan à une bande, trait orange du casque |
+| Dos | Bras cyan à une bande, trait orange du casque | Bras orange à deux bandes, trait cyan du casque |
+| Dos sans casque | Même bras cyan, trait absent | Même bras orange, trait absent |
+
+Pour reprendre les points 54 et 55, sélectionner Signal-12 sur le premier client et garder le second sans copie locale du skin. Vérifier la réception des quatre PNG, puis relever les trois vues depuis le second client dans la soute de l’Isanth et dans la salle centrale de la station. Comparer également la position des chevrons lumineux sur le torse et le dos. Conserver les conditions d’éclairage et la distance de prise de vue avec les captures.
+
+### Résultats de Signal-12 dans l’éditeur et les classes du jeu
+
+La commande `npm run test:witness` a validé les trois vues dans Chromium sur la compilation locale. Un contrôle négatif séparé a soumis chaque capture aux deux autres jeux de repères. Les six substitutions ont été rejetées. Les pixels des quatre cartes correspondent aux deux exemples. Avec le JDK 24 graphique et Xvfb, PlayerSkin a créé quatre textures OpenGL distinctes, deux de 256 × 256 et deux de 128 × 128. Les quatre PNG réarchivés par StarMade sont identiques octet pour octet à ceux de l’export.
+
+La reconstruction locale du 13 décembre à 17 h 53 UTC diffère de la candidate servie pour `app.js` et `worker.js`. Les bibliothèques liées sont en cours de développement et les fichiers compilés de StarMade-Decoder ont changé depuis le déploiement. Aucun redéploiement effectué à partir de cette compilation.
+
+Après une première expiration de 90 secondes en attendant le chargement de la page, `node test/check-witness.js --live` a réussi sur https://initsysrev.net:8007/ avec le générateur chargé après initialisation de l’éditeur. Les trois captures, le projet et le skin sont identiques octet pour octet à ceux du test local. Les quatre textures du skin HTTPS ont également passé le contrôle OpenGL et la comparaison après réexport natif. Ces résultats portent sur Signal-12 et ne certifient pas l’équivalence de toutes les fonctions des deux compilations.

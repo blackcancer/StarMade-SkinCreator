@@ -182,3 +182,11 @@ Pour actualiser les illustrations après une modification de l’interface, lanc
 Exécuter `npm run test:game` avec JAVA_HOME pointant vers un JDK 24 graphique, Xvfb, xauth et les bibliothèques OpenGL logicielles. STARMADE_HOME désigne l’installation locale, par défaut /srv/StarMade. Ce test utilise la version HTTPS publiée, écrit dans .tmp et ne nécessite aucun compte de joueur.
 
 La recette extrait l’export Chromium avec FileUtil, vérifie les quatre PNG avec ImageUtil, crée les textures avec PlayerSkin.create et contrôle leurs identifiants et dimensions OpenGL. PlayerSkin.createSkinFile réécrit le skin. Le test compare les octets de chaque PNG, rouvre l’archive native dans l’éditeur et vérifie l’export standard. Le jeu et les ressources graphiques restent hors du dépôt.
+
+### Signal-12
+
+Ouvrir le [projet modifiable](examples/Signal-12.skinproj) dans l’éditeur ou sélectionner le [skin prêt à jouer](examples/Signal-12.smskin) dans StarMade. Le bras droit du personnage est orange avec deux bandes blanches. Le gauche est cyan avec une seule bande. Les deux traits du casque permettent de contrôler son orientation indépendamment du corps.
+
+Avec les mêmes prérequis que la recette native, `npm run test:witness` régénère la tenue dans Chromium sur la compilation locale, vérifie les exemples, les trois vues et les quatre textures après passage dans le jeu. Les résultats se trouvent dans `.tmp/validation/`. Les fichiers d’exemple restent inchangés.
+
+Pour vérifier directement la candidate HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
