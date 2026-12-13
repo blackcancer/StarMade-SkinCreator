@@ -430,7 +430,43 @@ Hangar|Hangar|Hangar|Hangar|Ангар|格納庫
 Couloir|Corridor|Korridor|Pasillo|Коридор|通路
 Salle des machines|Engine room|Maschinenraum|Sala de máquinas|Машинное отделение|機関室
 Extérieur spatial|Space exterior|Weltraum|Exterior espacial|Открытый космос|宇宙空間
-Alerte rouge|Red alert|Roter Alarm|Alerta roja|Красная тревога|非常警報`
+Alerte rouge|Red alert|Roter Alarm|Alerta roja|Красная тревога|非常警報
+Session enregistrée|Session saved|Sitzung gespeichert|Sesión guardada|Сеанс сохранён|セッションを保存しました
+Session non enregistrée|Session not saved|Sitzung nicht gespeichert|Sesión sin guardar|Сеанс не сохранён|セッション未保存
+Enregistrement de la session|Saving session|Sitzung wird gespeichert|Guardando sesión|Сохранение сеанса|セッションを保存中
+Uniformes et variantes|Uniforms and variants|Uniformen und Varianten|Uniformes y variantes|Форма и варианты|制服とバリエーション
+Uniforme|Uniform|Uniform|Uniforme|Форма|制服
+Pantalon|Trousers|Hose|Pantalones|Брюки|ズボン
+Galons|Rank stripes|Rangstreifen|Galones|Нашивки|階級章
+Grade|Rank|Rang|Rango|Звание|階級
+Appliquer un uniforme|Apply uniform|Uniform anwenden|Aplicar uniforme|Применить форму|制服を適用
+Variante|Variant|Variante|Variante|Вариант|バリエーション
+Créer une variante|Create variant|Variante erstellen|Crear variante|Создать вариант|バリエーションを作成
+Actualiser les variantes|Update variants|Varianten aktualisieren|Actualizar variantes|Обновить варианты|バリエーションを更新
+Variantes actualisées|Updated variants|Aktualisierte Varianten|Variantes actualizadas|Обновлено вариантов|更新数
+Conflits|Conflicts|Konflikte|Conflictos|Конфликты|競合
+Planche de présentation|Contact sheet|Kontaktbogen|Hoja de contactos|Лист коллекции|一覧シート
+Projet NPCCreator|NPCCreator project|NPCCreator-Projekt|Proyecto de NPCCreator|Проект NPCCreator|NPCCreator プロジェクト
+PNJ|NPC|NPC|PNJ|НИП|NPC
+Créer pour ce PNJ|Create for this NPC|Für diesen NPC erstellen|Crear para este PNJ|Создать для персонажа|この NPC 用に作成
+Favoris|Favourites|Favoriten|Favoritos|Избранное|お気に入り
+Favori|Favourite|Favorit|Favorito|В избранном|お気に入り
+Étiquettes|Tags|Schlagwörter|Etiquetas|Метки|タグ
+Classer|Organize|Einordnen|Clasificar|Упорядочить|整理
+Rechercher|Search|Suchen|Buscar|Поиск|検索
+Import impossible|Import failed|Import fehlgeschlagen|No se pudo importar|Ошибка импорта|読み込めません
+Exporter la bibliothèque|Export library|Bibliothek exportieren|Exportar biblioteca|Экспорт библиотеки|ライブラリを書き出す
+Importer la bibliothèque|Import library|Bibliothek importieren|Importar biblioteca|Импорт библиотеки|ライブラリを読み込む
+Gérer le stockage|Manage storage|Speicher verwalten|Gestionar almacenamiento|Управление хранилищем|ストレージ管理
+Supprimer la sélection|Delete selected|Auswahl löschen|Eliminar selección|Удалить выбранное|選択項目を削除
+Confirmer la suppression|Confirm deletion|Löschen bestätigen|Confirmar eliminación|Подтвердите удаление|削除の確認
+Éléments sélectionnés|Selected items|Ausgewählte Elemente|Elementos seleccionados|Выбранные элементы|選択した項目
+Copies de migration|Migration backups|Migrationskopien|Copias de migración|Копии перед миграцией|移行前のコピー
+Quota inconnu|Unknown quota|Speicherlimit unbekannt|Cuota desconocida|Квота неизвестна|容量不明
+Activer le mode hors ligne|Enable offline mode|Offline-Modus aktivieren|Activar modo sin conexión|Включить автономный режим|オフラインモードを有効にする
+Accès hors ligne prêt|Offline access ready|Offlinezugriff bereit|Acceso sin conexión listo|Автономный режим готов|オフラインで利用可能
+Accès hors ligne indisponible|Offline access unavailable|Offlinezugriff nicht verfügbar|Acceso sin conexión no disponible|Автономный режим недоступен|オフライン利用不可
+Onglets et récupération|Tabs and recovery|Tabs und Wiederherstellung|Pestañas y recuperación|Вкладки и восстановление|タブと復元`
     .split("\n")
     .map((line) => {
       const row = line.split("|");

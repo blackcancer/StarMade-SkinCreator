@@ -7,10 +7,18 @@
 - Choisir **3D**, **Mixte** ou **2D**. Clic gauche pour dessiner. Clic droit pour tourner le modèle ou déplacer la texture. Maj + clic droit déplace la caméra. Molette pour zoomer, R pour recentrer, H pour naviguer au toucher.
 - B crayon, E gomme, I pipette, G remplissage contigu du calque actif, L ligne, U rectangle. Les formes sont tracées dans la vue 2D. Le zoom fait apparaître la grille de pixels. Le tracé UV montre les triangles du modèle.
 - En 3D, le contact avec le casque ou le corps sélectionne la texture correspondante et conserve le canal diffus ou émissif. Certaines surfaces partagent les mêmes pixels. Masquer le casque pour peindre le visage. La pose bras écartés facilite l’accès aux flancs.
-- Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique en mémoire conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
+- Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique de chaque projet conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
 - **Fichier → Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
-- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Les onglets du navigateur partagent ce brouillon. Une alerte permet de garder sa version ou de récupérer les deux en cas de conflit. Enregistrez chaque projet ouvert avant de quitter. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
+- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Les onglets de l’éditeur, le projet actif et leurs historiques sont conservés dans IndexedDB, sous réserve de quota. Avant de fermer, attendez que l’indicateur de session confirme l’écriture. Le dernier brouillon du projet actif sert aussi de secours dans le stockage local. Les fenêtres du navigateur partagent ces données. En cas de conflit, une alerte permet de garder sa version ou de récupérer les deux. Téléchargez régulièrement vos projets pour les conserver indépendamment du navigateur.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
+
+## Collections et travail hors connexion · 0.9.9
+
+- Dans **Outils → Bibliothèque**, ouvrez le classement d’une fiche pour ajouter des étiquettes, choisir un dossier ou marquer un favori. L’export JSON regroupe les projets épinglés et les palettes, brosses et composants enregistrés. L’import ajoute les projets et renomme les préréglages en double. Les historiques et scènes restent locaux.
+- **Outils → Gérer le stockage** donne une estimation de l’espace utilisé par le site. Téléchargez les projets à garder avant de cocher les entrées à effacer et de confirmer. L’éditeur y conserve une copie du brouillon local antérieur au format v2 avant de le remplacer.
+- Dans **Outils → Uniformes et variantes**, réglez les couleurs, les galons et l’opacité, puis appliquez l’uniforme sur un calque du corps. Créez une variante et ajoutez vos détails personnels sur des calques supplémentaires. Revenez au maître pour propager les modifications aux variantes ouvertes. Une variante dont les calques hérités ont changé ou qui dépasserait 32 calques sur une texture est ignorée. Vous pouvez annuler la propagation dans chaque variante.
+- Importez un projet JSON de NPCCreator au format `npc-project` v1 et choisissez un personnage pour lui créer une variante. L’export groupé ajoute `npc-skins.json` au ZIP pour associer les identifiants aux fichiers `.smskin`. Le projet NPC d’origine reste intact. La planche PNG regroupe les onglets ouverts avec une vue du modèle ou la texture du corps en mode 2D.
+- Sur HTTPS ou localhost, choisissez **Outils → Activer le mode hors ligne**. Attendez la confirmation avant de couper le réseau. Si l’installation échoue, libérez de l’espace ou vérifiez la connexion puis réessayez. Le navigateur met en cache les ressources de l’éditeur et les illustrations du guide. Utilisez ensuite la même adresse dans le même profil. L’installation comme application dépend du navigateur. Effacer les données du site supprime les sauvegardes locales et le cache.
 
 ## Mise en scène · 0.9.5
 
@@ -114,6 +122,7 @@ npm ci --legacy-peer-deps --ignore-scripts
 npx playwright install chromium
 npm test
 npm run test:visual
+npm run test:offline
 npm run build
 ```
 
@@ -131,7 +140,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 62 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 67 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

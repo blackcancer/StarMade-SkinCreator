@@ -1,3 +1,4 @@
+import { offline, register } from "../src/offline.js";
 import { readShip } from "../src/rooms.js";
 import os, { inflateSync } from "../src/zip.js";
 import { zlibSync } from "fflate";
@@ -33,7 +34,109 @@ function paint(canvas, x, y, w, h, color) {
   c.fillRect(x, y, w, h);
 }
 
+async function checkOffline() {
+  const hooks = {},
+    stored = [],
+    removed = [];
+  let ready = false;
+  const cache = {
+    addAll: async (files) => stored.push(...files),
+    match: async (req) => (req.url.endsWith("logo") ? "cached" : null),
+  };
+  const origin = "https://local.invalid";
+  offline(
+    {
+      location: { origin },
+      clients: {
+        claim() {
+          ready = true;
+        },
+      },
+      caches: {
+        open: async () => cache,
+        keys: async () => [
+          "skincreator-shell-old",
+          "third-party",
+          "skincreator-shell-new",
+        ],
+        delete: async (key) => removed.push(key),
+      },
+      fetch: async () => "fresh",
+      addEventListener(key, handler) {
+        hooks[key] = handler;
+      },
+    },
+    Array.from({ length: 15 }, (_, i) => String(i)),
+    "new",
+  );
+  let pending;
+  const waitUntil = (task) => (pending = task);
+  hooks.install({ waitUntil });
+  await pending;
+  check(stored.length === 15, "Whole application cached");
+  hooks.activate({ waitUntil });
+  await pending;
+  check(
+    ready && removed.join() === "skincreator-shell-old",
+    "Cache rotation limited to this application",
+  );
+  for (const [method, url, expected] of [
+    ["GET", origin + "/logo", "cached"],
+    ["GET", origin + "/news", "fresh"],
+    ["POST", origin + "/logo", null],
+    ["GET", "https://else.invalid/logo", null],
+  ]) {
+    pending = null;
+    hooks.fetch({ request: { method, url }, respondWith: waitUntil });
+    check((await pending) === expected, "Request scope");
+  }
+  const button = {},
+    labels = [];
+  const display = (msg) => labels.push(msg);
+  const installing = new EventTarget();
+  installing.state = "installed";
+  await register(
+    { register: async () => ({ installing }), ready: Promise.resolve() },
+    button,
+    display,
+  );
+  const setup = button.onclick();
+  await Promise.resolve();
+  installing.dispatchEvent(new Event("statechange"));
+  installing.state = "activated";
+  installing.dispatchEvent(new Event("statechange"));
+  await setup;
+  check(labels.pop().endsWith("prêt"), "Successful activation");
+  await register(null, button, display);
+  check(button.disabled, "Service workers unavailable");
+  await register(
+    { controller: {}, register: async () => ({}), ready: Promise.resolve() },
+    button,
+    display,
+  );
+  await button.onclick();
+  check(
+    labels.length === 2 && labels.at(-1).endsWith("prêt"),
+    "Offline mode available",
+  );
+  await register(
+    {
+      register: async () => {
+        throw Error();
+      },
+    },
+    button,
+    display,
+  );
+  await button.onclick();
+  check(
+    !button.disabled && labels.at(-1).includes("indisponible"),
+    "Offline mode failure",
+  );
+}
+
 export async function verifyRaster() {
+  await checkOffline();
   let exceeds = false;
   try {
     readShip("huge.smd3", new Uint8Array(25 * 1024 * 1024), {});

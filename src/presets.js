@@ -16,6 +16,7 @@ export function collection(key, alert) {
   }
   return { items, persist };
 }
+export const banks = new Map();
 export function bank(kind, alert, read, write) {
   const { items, persist } = collection("skin-" + kind, alert);
   const list = $("saved" + kind + (kind === "Brush" ? "es" : "s")),
@@ -27,6 +28,7 @@ export function bank(kind, alert, read, write) {
     for (const key of items.keys()) list.add(new Option(key, key));
     load.disabled = remove.disabled = !list.length;
   }
+  if (kind !== "Layout") banks.set(kind, { items, sync });
   sync();
   list.onchange = () => (name.value = list.value);
   $("save" + kind).onclick = () => {

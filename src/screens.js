@@ -441,6 +441,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 175,
+      marks: [
+        [25, 63, 138, 38],
+        [322, 75, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 250,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 196, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 262,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 208, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 659,
       height: 187,
@@ -461,7 +497,7 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 462,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
@@ -521,6 +557,15 @@ export const screens = {
         [170, 7, 171, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 251,
+      height: 46,
+      marks: [
+        [5, 7, 135, 32],
+        [144, 7, 102, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 689,
@@ -1001,6 +1046,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 175,
+      marks: [
+        [25, 63, 138, 38],
+        [322, 75, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 250,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 196, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 262,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 208, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 645,
       height: 187,
@@ -1021,7 +1102,7 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 462,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
@@ -1081,6 +1162,15 @@ export const screens = {
         [138, 7, 155, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 185,
+      height: 46,
+      marks: [
+        [5, 7, 98, 32],
+        [107, 7, 72, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 570,
@@ -1561,6 +1651,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 175,
+      marks: [
+        [25, 63, 138, 38],
+        [322, 75, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 250,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 196, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 262,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 208, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 711,
       height: 187,
@@ -1581,7 +1707,7 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 462,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
@@ -1641,6 +1767,15 @@ export const screens = {
         [127, 7, 193, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 194,
+      height: 46,
+      marks: [
+        [5, 7, 109, 32],
+        [119, 7, 70, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 646,
@@ -2121,6 +2256,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 175,
+      marks: [
+        [25, 63, 138, 38],
+        [322, 75, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 250,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 196, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 262,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 208, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 678,
       height: 187,
@@ -2141,7 +2312,7 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 462,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
@@ -2201,6 +2372,15 @@ export const screens = {
         [165, 7, 171, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 243,
+      height: 46,
+      marks: [
+        [5, 7, 142, 32],
+        [151, 7, 86, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 641,
@@ -2681,6 +2861,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 175,
+      marks: [
+        [25, 63, 138, 38],
+        [322, 75, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 250,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 196, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 262,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 208, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 658,
       height: 187,
@@ -2701,7 +2917,7 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 462,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
@@ -2761,6 +2977,15 @@ export const screens = {
         [118, 7, 168, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 261,
+      height: 46,
+      marks: [
+        [5, 7, 146, 32],
+        [155, 7, 100, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 729,
@@ -3241,6 +3466,42 @@ export const screens = {
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
     },
+    library: {
+      width: 920,
+      height: 181,
+      marks: [
+        [25, 66, 138, 38],
+        [322, 78, 13, 13],
+      ],
+      labels: ["Rechercher", "Favoris"],
+    },
+    wardrobe: {
+      width: 226,
+      height: 252,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 198, 201, 32],
+      ],
+      labels: ["Grade", "Actualiser les variantes"],
+    },
+    storagePanel: {
+      width: 226,
+      height: 264,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 210, 201, 32],
+      ],
+      labels: ["Versions", "Gérer le stockage"],
+    },
+    installOffline: {
+      width: 226,
+      height: 116,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 62, 201, 32],
+      ],
+      labels: ["Gérer le stockage", "Activer le mode hors ligne"],
+    },
     auditSkin: {
       width: 432,
       height: 187,
@@ -3321,6 +3582,15 @@ export const screens = {
         [170, 7, 159, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
+    },
+    newTab: {
+      width: 193,
+      height: 46,
+      marks: [
+        [5, 7, 109, 32],
+        [118, 7, 70, 32],
+      ],
+      labels: ["Nouvel onglet", "Nouveau"],
     },
     fileTab: {
       width: 564,

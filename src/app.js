@@ -1,3 +1,6 @@
+import { appendHistory } from "./session.js";
+import { register } from "./offline.js";
+import { manager } from "./storage.js";
 import { scenes } from "./scenes.js";
 import { movies } from "./cast.js";
 import { editable, itemTools } from "./items.js";
@@ -387,7 +390,9 @@ function panel() {
   $("redo").disabled = !future.length;
   decorate();
 }
+manager(download, message);
 const schedule = library({
+  download,
   read: () => ({
     current,
     history,
@@ -418,23 +423,16 @@ function persist() {
   if (docs.conflict()) return;
   $("validation").textContent = "";
   try {
+    if (!docs.canReplace()) throw Error();
     localStorage.setItem(key, current);
+    docs.stored(current);
     report("Enregistré localement");
   } catch {
     report("Stockage plein · téléchargez le projet");
   }
 }
-// Keep at most 40 undo steps and cap their total encoded size.
 function remember() {
-  history.push(current);
-  let length = 0;
-  for (let i = history.length - 1; i >= 0; i--) {
-    length += history[i].length;
-    if (history.length - i > 40 || length > 48 * 1024 * 1024) {
-      history = history.slice(i + 1);
-      break;
-    }
-  }
+  appendHistory(history, current);
 }
 function commit() {
   const next = encode(project);
@@ -1528,13 +1526,15 @@ try {
   message(t("3D indisponible · édition 2D active"));
 }
 const docs = documents({
+  commit,
   read: () => ({ project, current, history, future, index, selected }),
   activate(tab) {
     history = tab.history;
     future = tab.future;
     index = tab.index;
+    const picked = tab.selected;
     load(tab.project);
-    selected = tab.selected;
+    selected = picked;
     panel();
   },
   download,
@@ -1551,11 +1551,20 @@ new ResizeObserver(fit).observe($("paper"));
 select("pen");
 try {
   const saved = localStorage.getItem(key);
-  load(saved ? await decode(saved) : await fresh());
+  if (!(await docs.restore(saved)))
+    load(saved ? await decode(saved) : await fresh());
+  docs.start();
+  docs.sync();
 } catch (error) {
   message(t("Brouillon illisible"));
   load(await fresh(), false);
+  docs.start();
   report("Brouillon illisible · nouveau skin");
 }
 document.body.inert = false;
+register(
+  navigator.serviceWorker,
+  $("installOffline"),
+  (text) => ($("offlineState").textContent = t(text)),
+);
 document.body.classList.add("ready");

@@ -1,3 +1,4 @@
+import { catalog } from "./catalog.js";
 import { t } from "./locale.js";
 import { decode, sizes } from "./project.js";
 import { surface } from "./paint.js";
@@ -39,13 +40,13 @@ export async function recent() {
   const rows = await storage((store) => request(store.getAll()));
   return rows.reverse().slice(0, 8);
 }
-async function render(text, index) {
+export async function render(text, index) {
   const p = await decode(text);
   const canvas = surface(sizes[index]);
   flatten(canvas, p.stacks[index]);
   return canvas;
 }
-export function library({ read, restore, alert }) {
+export function library({ read, restore, alert, download }) {
   let timer,
     gallery = 0;
   const failure = () => alert(t("Stockage indisponible"));
@@ -79,6 +80,7 @@ export function library({ read, restore, alert }) {
   }
   $("pin").onclick = () => save(true);
   const shelf = $("shelf");
+  const inventory = catalog(() => show("library"), download, failure);
   function card(entry, pos) {
     const card = document.createElement("article");
     const open = document.createElement("button");
@@ -97,6 +99,7 @@ export function library({ read, restore, alert }) {
       restore(entry.text, pos).catch(() => alert(t("Brouillon illisible")));
     };
     card.append(open);
+    if (entry.manual) inventory.register(card, entry);
     if (entry.id) {
       const remove = document.createElement("button");
       remove.className = "remove";
@@ -106,6 +109,7 @@ export function library({ read, restore, alert }) {
           await storage((store) => request(store.delete(entry.id)));
           card.remove();
           $("noItems").hidden = !!$("cards").childElementCount;
+          inventory.remove(card);
         } catch {
           shelf.close();
           failure();
@@ -116,6 +120,7 @@ export function library({ read, restore, alert }) {
     $("cards").append(card);
   }
   async function show(kind) {
+    inventory.reset(kind);
     const token = ++gallery;
     const { history, index } = read();
     $("shelfTitle").textContent = t(
@@ -143,6 +148,7 @@ export function library({ read, restore, alert }) {
         for (const entry of rows.reverse())
           if (token === gallery && entry.manual === (kind === "library"))
             card(entry, null);
+        if (kind === "library") inventory.folders();
       }
       $("noItems").hidden = !!$("cards").childElementCount;
     } catch {

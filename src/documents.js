@@ -1,3 +1,5 @@
+import { variants } from "./variants.js";
+import { session } from "./session.js";
 import { zipSync } from "fflate";
 import { fresh, decode, pack, validate, layer, sizes } from "./project.js";
 import { flatten } from "./layers.js";
@@ -54,15 +56,24 @@ export function documents({
   alert,
   view,
   selection,
+  commit,
   insert,
 }) {
+  const journal = session();
   const tabs = [{}],
     home = $("homeDialog");
   let active = tabs[0],
     change;
   function sync() {
-    const { project, history, future, current } = read();
-    Object.assign(active, { project, history, future, current });
+    const { project, history, future, current, index, selected } = read();
+    Object.assign(active, {
+      project,
+      history,
+      future,
+      current,
+      index,
+      selected,
+    });
     let bytes = 0;
     for (const { project, history, future, current } of tabs) {
       for (const stack of project.stacks)
@@ -85,6 +96,8 @@ export function documents({
     );
     $("closeTab").disabled = $("compareTabs").disabled = tabs.length < 2;
     $("auditSkin").disabled = !view;
+    $("propagate").disabled = !project.family;
+    if (!change) journal.save(tabs, active);
   }
   function switchTo(tab) {
     Object.assign(active, read());
@@ -92,7 +105,13 @@ export function documents({
     activate(tab);
   }
   function create(project) {
-    const tab = { project, history: [], future: [], index: 0, selected: 0 };
+    const tab = {
+      project,
+      history: [],
+      future: [],
+      index: 0,
+      selected: project.stacks[0].length - 1,
+    };
     tabs.push(tab);
     switchTo(tab);
   }
@@ -205,14 +224,24 @@ export function documents({
     }
   };
   $("exportAll").onclick = () => {
-    const files = {};
+    const files = {},
+      roster = [];
     tabs.forEach(({ project }, i) => {
       const data = pack(project.archive, textures(project));
       validate(data, false);
-      files[
-        i + 1 + "-" + project.name.replace(/[^\p{L}\p{N}_-]/gu, "_") + ".smskin"
-      ] = data;
+      const path =
+        i +
+        1 +
+        "-" +
+        project.name.replace(/[^\p{L}\p{N}_-]/gu, "_") +
+        ".smskin";
+      files[path] = data;
+      if (project.family?.npc) roster.push({ npc: project.family.npc, path });
     });
+    if (roster.length)
+      files["npc-skins.json"] = new TextEncoder().encode(
+        JSON.stringify(roster, null, 2),
+      );
     download(zipSync(files), "-variants.zip");
   };
   $("auditClose").onclick = () => $("auditDialog").close();
@@ -262,7 +291,29 @@ export function documents({
       insert(layer(canvas));
     },
   );
+  variants({
+    tabs,
+    read,
+    create,
+    commit,
+    download,
+    alert,
+    view,
+    textures,
+    sync,
+  });
   return {
+    async restore(text) {
+      const result = await journal.restore(text);
+      if (!result) return false;
+      tabs.splice(0, 1, ...result.projects);
+      active = tabs[result.active];
+      activate(active);
+      return true;
+    },
+    start: journal.start,
+    stored: journal.stored,
+    canReplace: journal.canReplace,
     sync,
     conflict: () => !!change,
     detach: () => {

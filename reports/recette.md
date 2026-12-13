@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.9.5
+# Recette du 13 décembre 2026 · SkinCreator 0.9.9
 
-Les points 28 à 41 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.9.5. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
+Les points 42 à 53 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.9.9. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 42 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 429/4 429 lignes, 1 710/1 710 branches, 920/920 fonctions et 4 983/4 983 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 47 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 870/4 870 lignes, 1 916/1 916 branches, 1 021/1 021 fonctions et 5 492/5 492 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,13 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+
+## Collections et reprise · 0.9.9
+
+- Points 42, 43 et 47. `test/sessions.js` vérifie la copie du brouillon sans numéro de version, la restauration de deux onglets avec annulation et rétablissement indépendants, puis la fermeture persistante. Il simule un stockage local saturé, un journal IndexedDB indisponible et un échec de copie de migration. La session enregistrée dépend du profil du navigateur.
+- Points 44 à 46. `test/shelf.js` contrôle les filtres cumulés, la persistance du classement, les échanges JSON, la validation des contenus, les doublons, le retour arrière après échec d’écriture et le nettoyage sélectif.
+- Points 48 à 52. `test/variants.js` vérifie l’uniforme, la propagation vers les variantes ouvertes, le maintien des calques ajoutés, l’annulation et les conflits. Il relit le PNG de la planche et charge les trois personnages de `StarMade-NPCCreator/examples/projects/delivery.json`. Le ZIP contient la correspondance avec le personnage commander. NPCCreator v1 ne fournit pas de champ de skin natif.
+- Point 53. `npm run test:offline` met en cache les ressources depuis un profil Chromium vierge, contrôle le manifeste et les icônes, coupe le réseau, recharge puis vérifie la 3D disponible, le décodage d’une illustration, la peinture et la relecture du fichier .smskin. La simulation d’un échec d’installation puis d’une nouvelle tentative passe dans le test instrumenté. L’installation sur appareil physique reste à tester.
 
 ## Immersion · 0.9.5
 
@@ -57,9 +64,9 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 430 libellés, des 62 rubriques et des 137 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 372 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
-- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 372 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- Six traductions pour chacun des 466 libellés, des 67 rubriques et des 145 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 402 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 402 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
 - `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
 - `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
 - Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.

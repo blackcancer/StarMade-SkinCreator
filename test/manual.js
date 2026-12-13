@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 62);
+    assert.equal(titles.length, 67);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -128,6 +128,11 @@ export async function manual(page) {
   await keys.press("F1");
   await $("close").click();
   for (const id of [
+    "newTab",
+    "wardrobe",
+    "library",
+    "storagePanel",
+    "installOffline",
     "interiors",
     "sceneBank",
     "lightSettings",
@@ -160,7 +165,16 @@ export async function manual(page) {
     await keys.press("F1");
     await page.locator('#topics [data-topic="' + id + '"]').click();
     await $("try").click();
-    if (
+    if (id === "wardrobe") {
+      assert.ok(await $("propagate").isVisible());
+      await $("wardrobe").click();
+    } else if (id === "library") {
+      await $("shelfClose").click();
+    } else if (id === "storagePanel") {
+      await $("storageClose").click();
+    } else if (["newTab", "installOffline"].includes(id))
+      assert.ok(await page.locator("#" + id + ":focus").count());
+    else if (
       ["interiors", "sceneBank", "lightSettings", "rig", "motion"].includes(id)
     ) {
       assert.ok(await $(id).evaluate((el) => el.parentElement.open));

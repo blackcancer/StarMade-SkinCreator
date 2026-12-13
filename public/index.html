@@ -4,8 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#111a27" />
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.9.5" />
+    <link rel="stylesheet" href="style.css?v=0.9.9" />
   </head>
   <body>
     <header>
@@ -13,7 +15,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.9.5</span><i></i>
+      <span class="version">v0.9.9</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -1285,6 +1287,51 @@
           <button id="compare">Avant / après</button>
           <button id="auditSkin">Diagnostic</button
           ><button id="validate">Vérifier le skin</button>
+          <details>
+            <summary id="wardrobe">Uniformes et variantes</summary>
+            <label
+              >Corps<input id="uniformBody" type="color" value="#215873"
+            /></label>
+            <label
+              >Pantalon<input id="uniformLegs" type="color" value="#263647"
+            /></label>
+            <label
+              >Galons<input id="uniformTrim" type="color" value="#faca60"
+            /></label>
+            <label
+              >Grade<input
+                id="uniformRank"
+                type="range"
+                min="0"
+                max="5"
+                value="2"
+            /></label>
+            <label
+              >Opacité<input
+                id="fabricOpacity"
+                type="range"
+                min="10"
+                max="100"
+                value="82"
+            /></label>
+            <button id="applyUniform">Appliquer un uniforme</button>
+            <button id="newVariant">Créer une variante</button>
+            <button id="propagate">Actualiser les variantes</button>
+            <button id="collectionSheet">Planche de présentation</button>
+            <input
+              type="file"
+              id="npcProject"
+              accept=".json"
+              hidden
+              aria-label="Projet NPCCreator"
+            />
+            <button id="openNPC">Projet NPCCreator</button>
+            <label>PNJ<select id="npcNames" disabled></select></label>
+            <button id="npcVariant" disabled>Créer pour ce PNJ</button>
+          </details>
+          <button id="storagePanel">Gérer le stockage</button>
+          <button id="installOffline">Activer le mode hors ligne</button
+          ><output id="offlineState" role="status"></output>
           <p id="validation" role="status"></p>
           <hr />
           <h2>Affichage</h2>
@@ -1615,7 +1662,8 @@
       </div>
     </dialog>
     <footer>
-      <span id="status">Initialisation</span><span class="space"></span
+      <span id="sessionState" role="status"></span
+      ><span id="status">Initialisation</span><span class="space"></span
       ><span id="ram" title="Mémoire estimée des projets"></span
       ><span id="footerScale"></span><span id="currentTool"></span
       ><span id="regionSize"></span><span id="coords"></span><i></i
@@ -1758,11 +1806,53 @@
         </section>
       </div>
     </dialog>
+    <dialog id="storageDialog">
+      <h2>Gérer le stockage</h2>
+      <output id="usage"></output>
+      <div id="storageRows"></div>
+      <div class="commands">
+        <button id="cleanSelected" disabled>Supprimer la sélection</button
+        ><button id="storageClose">Fermer</button>
+      </div>
+    </dialog>
+    <dialog id="cleanDialog">
+      <h2>Confirmer la suppression</h2>
+      <p>Éléments sélectionnés <output id="cleanCount"></output></p>
+      <div class="commands">
+        <button id="cancelClean">Annuler</button
+        ><button id="confirmClean">Supprimer</button>
+      </div>
+    </dialog>
+    <dialog id="cardDialog">
+      <h2>Classer</h2>
+      <label>Dossier<input id="shelfFolder" maxlength="64" /></label>
+      <label>Étiquettes<input id="shelfTags" maxlength="128" /></label>
+      <label><input type="checkbox" id="shelfStar" />Favori</label>
+      <div class="commands">
+        <button id="cancelCard">Annuler</button
+        ><button id="applyCard">Valider</button>
+      </div>
+    </dialog>
     <dialog id="shelf">
       <h2>
         <span id="shelfTitle"></span
         ><button id="shelfClose" data-i="x" title="Fermer"></button>
       </h2>
+      <div id="shelfTools">
+        <input id="findSkin" placeholder="Rechercher" />
+        <label>Dossier<select id="folderList"></select></label>
+        <label><input type="checkbox" id="onlyStars" />Favoris</label>
+        <button id="exportLibrary">Exporter la bibliothèque</button>
+        <button id="importLibrary">Importer la bibliothèque</button>
+        <input
+          type="file"
+          id="libraryFile"
+          accept=".json"
+          hidden
+          aria-label="Importer la bibliothèque"
+        />
+        <output id="shelfError"></output>
+      </div>
       <p id="noItems">Aucun élément</p>
       <div id="cards"></div>
     </dialog>
@@ -1892,6 +1982,6 @@
     </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.9.5"></script>
+    <script type="module" src="app.js?v=0.9.9"></script>
   </body>
 </html>

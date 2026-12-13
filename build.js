@@ -88,3 +88,35 @@ writeFileSync(
     )
     .join("\n\n"),
 );
+
+// Cache names follow actual asset digests, including same-version rebuilds.
+import { createHash } from "node:crypto";
+import { readdirSync, statSync } from "node:fs";
+const hash = createHash("sha256");
+const files = ["./"];
+for (const file of readdirSync(dir, { recursive: true }).sort()) {
+  if (
+    file === "worker.js" ||
+    file === "raster.js" ||
+    !statSync(dir + "/" + file).isFile()
+  )
+    continue;
+  files.push("./" + file);
+  hash.update(file).update(readFileSync(dir + "/" + file));
+}
+const source = readFileSync("src/offline.js", "utf8");
+const revision = hash.update(source).digest("hex");
+await build({
+  stdin: {
+    contents:
+      'import {offline} from "./src/offline.js";offline(self,' +
+      JSON.stringify(files) +
+      ',"' +
+      revision +
+      '")',
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  minify: true,
+  outfile: dir + "/worker.js",
+});

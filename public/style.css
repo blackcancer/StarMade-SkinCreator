@@ -3428,3 +3428,46 @@ body.focused main #stage {
 .lightColumns select {
   width: 90%;
 }
+#sessionState::before {
+  content: "◷";
+  color: #ffd172;
+}
+#sessionState[data-state="saved"]::before {
+  content: "✓";
+  color: #4cd8a8;
+}
+#sessionState[data-state="error"]::before {
+  content: "!";
+  color: #ff8490;
+}
+#shelfTools,
+#storageRows > div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+#shelfTools > * {
+  flex: 1 1 124px;
+  min-width: 0;
+}
+#storageDialog {
+  width: min(94vw, 640px);
+}
+#storageRows {
+  max-height: 55dvh;
+  overflow: auto;
+}
+#storageRows label {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+#cards .organizeCard {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: var(--blue);
+}
+#shelfError {
+  color: #ff8490;
+}

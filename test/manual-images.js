@@ -351,6 +351,32 @@ try {
       "#library",
       "#validate",
     );
+    await click("library");
+    await page.locator("#folderList option").waitFor({ state: "attached" });
+    await shot("library", "Rechercher|Favoris", "#findSkin", "#onlyStars");
+    await click("shelfClose");
+    await click("wardrobe");
+    await page.locator("#propagate").scrollIntoViewIfNeeded();
+    await shot(
+      "wardrobe",
+      "Grade|Actualiser les variantes",
+      "#uniformRank",
+      "#propagate",
+    );
+    await click("wardrobe");
+    await page.locator("#installOffline").scrollIntoViewIfNeeded();
+    await shot(
+      "storagePanel",
+      "Versions|Gérer le stockage",
+      "#versions",
+      "#storagePanel",
+    );
+    await shot(
+      "installOffline",
+      "Gérer le stockage|Activer le mode hors ligne",
+      "#storagePanel",
+      "#installOffline",
+    );
     await click("auditSkin");
     await shot(
       "auditSkin",
@@ -411,6 +437,12 @@ try {
     await click("homeClose");
     await shot("open", "Ouvrir|Enregistrer", "#open", "#save");
     await shot("game", "Export pour le jeu|Exporter", "#game", "#export");
+    await shot(
+      "newTab",
+      "Nouvel onglet|Nouveau",
+      "#newTab",
+      "#new",
+    );
     await shot("fileTab", "Fichier|Enregistrer", "#fileTab", "#save");
     await click("viewTab");
     await shot(

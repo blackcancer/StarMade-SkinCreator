@@ -82,7 +82,7 @@ try {
   await page.selectOption("#locale", "fr");
   await page.click("#helpTab");
   await page.click("#help");
-  assert.equal(await page.locator("#topics button").count(), 62);
+  assert.equal(await page.locator("#topics button").count(), 67);
   assert.ok((await page.locator("#references button").count()) >= 100);
   await page.locator("#illustration").evaluate((el) => el.decode());
   await page.screenshot({ path: ".tmp/live-guide.png" });

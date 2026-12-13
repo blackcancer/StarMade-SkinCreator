@@ -64,7 +64,12 @@ const chapters = {
   outpost: "Salle · Trade Outpost",
   lockCamera: "Verrouiller la caméra",
   cameraSlot: "Caméra",
+  newTab: "Onglets et récupération",
+  wardrobe: "Uniformes et variantes",
   toolsTab: "Bibliothèque et historique",
+  library: "Bibliothèque",
+  storagePanel: "Gérer le stockage",
+  installOffline: "Activer le mode hors ligne",
   prefsTab: "Paramètres",
   commandButton: "Commandes",
   layouts: "Espaces de travail",
@@ -309,6 +314,11 @@ export function installGuide(shortcuts) {
         snapOptions: "paintTab",
         layouts: "prefsTab",
         areaBank: "selectTab",
+        newTab: "fileTab",
+        wardrobe: "toolsTab",
+        library: "toolsTab",
+        storagePanel: "toolsTab",
+        installOffline: "toolsTab",
         partsLibrary: "selectTab",
         brushBank: "paintTab",
         addCorrection: "layersTabButton",
@@ -336,7 +346,10 @@ export function installGuide(shortcuts) {
       } else if (target.matches("summary")) {
         target.parentElement.open = true;
         target.scrollIntoView({ block: "center" });
-      } else if (id === "addCorrection" || id === "magnifier") target.focus();
+      } else if (
+        ["addCorrection", "magnifier", "newTab", "installOffline"].includes(id)
+      )
+        target.focus();
       else target.click();
       if (room) {
         $("solid").click();

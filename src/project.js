@@ -1,3 +1,4 @@
+import { validFamily } from "./variants.js";
 import { validItem } from "./items.js";
 import { tagValid } from "./organization.js";
 import { validEffects } from "./effects.js";
@@ -48,9 +49,10 @@ export async function fresh() {
   return { stacks, name: t("Mon skin"), archive: "", areas: [] };
 }
 // Stable field ordering keeps an undo/redo cycle byte-identical.
-export function encode({ stacks, name, archive, areas = [] }) {
+export function encode({ stacks, name, archive, family, areas = [] }) {
   return JSON.stringify({
     version: 2,
+    family,
     areas: areas.map(({ map, name, mask }) => ({
       map,
       name,
@@ -83,10 +85,18 @@ export function encode({ stacks, name, archive, areas = [] }) {
   });
 }
 export async function decode(text) {
-  const { name, archive, stacks, version = 1, areas = [] } = JSON.parse(text);
+  const {
+    name,
+    archive,
+    stacks,
+    family,
+    version = 1,
+    areas = [],
+  } = JSON.parse(text);
   if (![1, 2].includes(version) || !Array.isArray(areas) || areas.length > 64)
     throw new InputError(t("Projet invalide"));
   if (
+    !validFamily(family) ||
     typeof name !== "string" ||
     typeof archive !== "string" ||
     stacks.length !== 4
@@ -192,7 +202,7 @@ export async function decode(text) {
       };
     }),
   );
-  return { stacks: loaded, name, archive, areas: masks };
+  return { stacks: loaded, name, family, archive, areas: masks };
 }
 export async function openFile(file, project, index) {
   if (file.size > 24 * 1024 * 1024)

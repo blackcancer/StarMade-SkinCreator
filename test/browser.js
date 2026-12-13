@@ -1,3 +1,6 @@
+import { variants } from "./variants.js";
+import { sessions } from "./sessions.js";
+import { shelves } from "./shelf.js";
 import { savedScenes } from "./scenes.js";
 import { stageTools } from "./stage.js";
 import { cast } from "./cast.js";
@@ -97,7 +100,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 62);
+    assert.equal(await page.locator("#topics button").count(), 67);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -369,6 +372,11 @@ try {
   full.stacks[0] = Array(32).fill(full.stacks[0][0]);
   full.stacks[1] = Array(32).fill(full.stacks[1][0]);
   await upload("full.skinproj", Buffer.from(JSON.stringify(full)));
+  await click("toolsTab");
+  await click("wardrobe");
+  await click("applyUniform");
+  await msg(/32/);
+  await click("wardrobe");
   await click("selectTab");
   await click("marquee");
   await page.locator("#atlas").click();
@@ -522,6 +530,12 @@ try {
   assert.ok(await page.isHidden("#poseA"));
   assert.ok(await page.isVisible("#mapB"));
   await click("pairClose");
+  await click("toolsTab");
+  await click("wardrobe");
+  const flatSheet = page.waitForEvent("download");
+  await click("collectionSheet");
+  assert.match((await flatSheet).suggestedFilename(), /collection.png/);
+  await click("wardrobe");
   await click("prefsTab");
   await click("pin");
   await page.waitForFunction(() =>
@@ -584,6 +598,25 @@ try {
   await msg(/indisponible/);
   await click("homeClose");
   total.merge(await page.evaluate(() => window.__coverage__));
+  assert.deepEqual(errors, []);
+  for (const suite of [shelves, variants]) {
+    const fresh = await browser.newPage({
+      locale: "fr",
+      viewport: { width: 1440, height: 900 },
+    });
+    fresh.on("pageerror", (error) => errors.push(error));
+    try {
+      await fresh.goto(server.resolvedUrls.local[0]);
+      await fresh.waitForSelector("body.ready");
+      await suite(fresh);
+      total.merge(await fresh.evaluate(() => window.__coverage__));
+      console.log(suite.name, "OK");
+    } finally {
+      await fresh.close();
+    }
+  }
+  await sessions(browser, server.resolvedUrls.local[0], total);
+  console.log("sessions OK");
   assert.deepEqual(errors, []);
   report(total.toJSON());
 } finally {

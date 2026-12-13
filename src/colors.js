@@ -16,7 +16,7 @@ export const defaults = {
   gamma: 100,
 };
 const valid = (color) => /^#[0-9a-f]{6}$/i.test(color);
-function paletteOK(list) {
+export function paletteOK(list) {
   return (
     Array.isArray(list) &&
     list.length > 0 &&
