@@ -21,6 +21,13 @@ export function workspace(tools, refresh, alert) {
     main.classList.toggle("swap", !!settings.swap);
     main.classList.toggle("collapsed", !!settings.collapsed);
     for (const id of ["panel", "studio"]) {
+      const pos = settings[id + "Pos"];
+      const el = $(id);
+      el.classList.toggle("floating", !!pos);
+      if (pos) {
+        el.style.setProperty("--x", pos.x + "px");
+        el.style.setProperty("--y", pos.y + "px");
+      }
       main.style.setProperty(
         "--" + id + "Width",
         settings[id] ? settings[id] + "px" : "",
@@ -28,6 +35,29 @@ export function workspace(tools, refresh, alert) {
     }
   }
   for (const id of ["studio", "panel"]) {
+    const move = $(id + "Move"),
+      el = $(id);
+    let offset;
+    move.onpointerdown = (e) => {
+      const rect = el.getBoundingClientRect();
+      offset = { x: e.clientX - rect.x, y: e.clientY - rect.y };
+      settings[id] = rect.width;
+      move.setPointerCapture(e.pointerId);
+    };
+    move.onpointermove = (e) => {
+      if (!move.hasPointerCapture(e.pointerId)) return;
+      settings[id + "Pos"] = {
+        x: e.clientX - offset.x,
+        y: e.clientY - offset.y,
+      };
+      apply();
+    };
+    move.onlostpointercapture = save;
+    $(id + "Dock").onclick = () => {
+      delete settings[id + "Pos"];
+      apply();
+      save();
+    };
     const grip = $(id + "Grip");
     let start;
     grip.onpointerdown = (e) => {
@@ -47,6 +77,8 @@ export function workspace(tools, refresh, alert) {
     grip.onlostpointercapture = save;
   }
   $("swap").onclick = () => {
+    delete settings.studioPos;
+    delete settings.panelPos;
     settings.swap = !settings.swap;
     apply();
     save();

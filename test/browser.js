@@ -1,3 +1,4 @@
+import { details } from "./details.js";
 import { workspace } from "./workspace.js";
 import { model } from "./model.js";
 import { advanced } from "./advanced.js";
@@ -351,6 +352,7 @@ try {
   await msg(/32/);
   await click("new");
   await ready();
+  await details(page);
   await advanced(page);
   await page.evaluate(() => {
     const native = HTMLCanvasElement.prototype.toDataURL;

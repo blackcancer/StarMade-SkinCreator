@@ -65,6 +65,12 @@ export function constrain(canvas, base, { selection, protection, alphaLock }) {
   c.putImageData(result, 0, 0);
 }
 export const paths = {
+  fleet:
+    "M10 0L13 10L20 14L20 17L11 14L10 20L9 14L0 17L0 14L7 10Z M0 3L6 6L5 9L0 6Z M20 3L14 6L15 9L20 6Z",
+  guild:
+    "M10 0L19 5V15L10 20L1 15V5Z M10 3L4 7V13L10 17L16 13V7Z M10 5L14 10L10 15L6 10Z",
+  alliance:
+    "M10 0L13 6H7Z M2 6L9 11L7 19L0 12Z M18 6L11 11L13 19L20 12Z M10 7L13 9L10 11L7 9Z",
   stripe: "M0 0H6L0 6Z M0 12L12 0H20L0 20Z M6 20L20 6V14L14 20Z",
   star: "M10 0L13 7L20 8L15 13L16 20L10 16L4 20L5 13L0 8L7 7Z",
   shield: "M1 1H19V12L10 20L1 12Z M5 5V10L10 15L15 10V5Z",
@@ -99,16 +105,39 @@ function tip(o) {
   }
   return c;
 }
+// Keep the grain continuous between brush dabs and across separate strokes.
+function grain(x, y) {
+  const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+  return 2 * (v - Math.floor(v)) - 1;
+}
+function texture(x, y, material) {
+  if (material === "metal")
+    return (
+      0.58 * grain(Math.floor(x / 12), y) +
+      0.27 * grain(Math.floor(x / 4), y) +
+      0.15 * grain(x, y)
+    );
+  if (material === "fabric")
+    return (
+      0.75 * Math.cos((Math.PI * x) / 2) * Math.cos((Math.PI * y) / 2) +
+      0.25 * grain(x, y)
+    );
+  return Math.random() * 2 - 1;
+}
 function filtered(base, o) {
   const c = clone(base),
     ctx = context(c),
     img = ctx.getImageData(0, 0, c.width, c.height);
   const d = img.data;
+  const tint = parseInt(o.color.slice(1), 16);
   for (let i = 0; i < d.length; i += 4) {
+    if (o.tool === "noise" && !d[i + 3])
+      d.set([tint >> 16, (tint >> 8) & 255, tint & 255, 255], i);
     const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
     const delta =
       o.tool === "noise"
-        ? (Math.random() * 2 - 1) * o.strength
+        ? texture((i / 4) % c.width, Math.floor(i / 4 / c.width), o.material) *
+          o.strength
         : o.tool === "darken"
           ? -o.strength
           : o.strength;
@@ -121,6 +150,7 @@ function filtered(base, o) {
 export const shapes = [
   "rect",
   "line",
+  "polyline",
   "ellipse",
   "circle",
   "polygon",
@@ -147,6 +177,12 @@ function geometry(pen, start, point, o, stamp) {
     gradient.addColorStop(1, o.secondary);
     pen.fillStyle = gradient;
     pen.fillRect(0, 0, pen.canvas.width, pen.canvas.height);
+  } else if (o.tool === "polyline") {
+    let prior = start;
+    for (const vertex of o.vertices) {
+      line(prior, vertex, stamp);
+      prior = vertex;
+    }
   } else if (o.tool === "line") line(start, point, stamp);
   else if (o.tool === "rect") {
     for (const corner of [
@@ -158,13 +194,15 @@ function geometry(pen, start, point, o, stamp) {
     }
   } else {
     const sides = o.tool === "polygon" ? o.sides : Math.ceil(length * 7);
-    const rx = o.tool === "ellipse" ? dx : length,
-      ry = o.tool === "ellipse" ? dy : length;
+    const oval = o.tool === "ellipse";
+    const rx = oval ? dx / 2 : length,
+      ry = oval ? dy / 2 : length;
+    const center = oval ? { x: start.x + rx, y: start.y + ry } : start;
     function vertex(i) {
       const angle = (Math.PI * 2 * i) / sides + Math.atan2(dy, dx);
       return {
-        x: Math.round(start.x + Math.cos(angle) * rx),
-        y: Math.round(start.y + Math.sin(angle) * ry),
+        x: Math.round(center.x + Math.cos(angle) * rx),
+        y: Math.round(center.y + Math.sin(angle) * ry),
       };
     }
     for (let i = 0; i < sides; i++) line(vertex(i), vertex(i + 1), stamp);
@@ -221,7 +259,8 @@ export function stroke(canvas, o, start) {
     ctx.drawImage(base, 0, 0);
     ctx.save();
     ctx.globalAlpha = o.alpha;
-    if (o.tool === "erase") ctx.globalCompositeOperation = "destination-out";
+    if (o.tool === "erase" || o.hideMask)
+      ctx.globalCompositeOperation = "destination-out";
     ctx.drawImage(ink, 0, 0);
     ctx.restore();
     constrain(canvas, base, o);

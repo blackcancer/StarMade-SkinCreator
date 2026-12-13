@@ -25,6 +25,10 @@ try {
   await page.goto(server.resolvedUrls.local[0]);
   await page.waitForSelector("body.ready", { timeout: 30000 });
   assert.deepEqual(errors, []);
+  assert.equal(
+    await $("world").evaluate((el) => getComputedStyle(el).backgroundImage),
+    "none",
+  );
   await click("sceneTab");
   await shot("scene");
   await click("solo2");
@@ -35,6 +39,9 @@ try {
   await click("playing");
   await shot("run");
   await click("paintTab");
+  await $("brushTool").selectOption("pattern");
+  await shot("motifs");
+  await click("pen");
   await click("labels");
   await click("unused");
   await shot("annotated");
@@ -56,10 +63,19 @@ try {
   await $("key-pen").fill("k");
   await $("key-pen").press("Tab");
   await click("swap");
+  const handle = await $("studioMove").boundingBox();
+  await page.mouse.move(handle.x + 60, handle.y + 6);
+  await page.mouse.down();
+  await page.mouse.move(handle.x - 185, handle.y + 89, { steps: 4 });
+  await page.mouse.up();
+  const moved = await $("studio").boundingBox();
+  await shot("floating");
   const left = await $("panel").boundingBox();
   await page.reload();
   await page.waitForSelector("body.ready", { timeout: 30000 });
   assert.equal((await $("panel").boundingBox()).x, left.x);
+  assert.deepEqual(await $("studio").boundingBox(), moved);
+  await click("studioDock");
   await click("prefsTab");
   assert.equal(await $("key-pen").inputValue(), "k");
   await click("restoreLayout");

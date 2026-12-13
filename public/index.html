@@ -93,6 +93,10 @@
       </aside>
       <aside id="studio">
         <div class="grip" id="studioGrip"></div>
+        <div class="dragbar">
+          <div id="studioMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
+          <button id="studioDock" title="Rattacher le panneau">↩</button>
+        </div>
         <div id="studioTabs">
           <button
             id="paintTab"
@@ -120,6 +124,7 @@
             <option value="gray">Désaturer</option>
             <option value="noise">Bruit</option>
             <option value="line">Ligne</option>
+            <option value="polyline">Polyligne</option>
             <option value="rect">Rectangle</option>
             <option value="ellipse">Ellipse</option>
             <option value="circle">Cercle</option>
@@ -128,6 +133,13 @@
             <option value="pick">Pipette</option>
             <option value="hand">Déplacer</option>
           </select>
+          <label id="textureNoise" hidden
+            >Matière<select id="material">
+              <option value="grain">Grain</option>
+              <option value="metal">Métal brossé</option>
+              <option value="fabric">Textile tissé</option>
+            </select></label
+          >
           <div id="cloneOptions" hidden>
             <p>
               Choisissez la source au clic droit ou avec le bouton ci-dessous.
@@ -189,9 +201,17 @@
               <option value="wings">Ailes</option>
               <option value="insignia">Insigne</option>
               <option value="chevron">Chevrons</option>
+              <option value="fleet">Flotte</option>
+              <option value="guild">Guilde</option>
+              <option value="alliance">Alliance</option>
             </select></label
           >
           <hr />
+          <div id="stamps" hidden>
+            <div id="tiles"></div>
+            <h2>Emblèmes de faction</h2>
+            <div id="factions"></div>
+          </div>
           <h2>Surface</h2>
           <label><input type="checkbox" id="mirror" />Symétrie 3D</label>
           <label><input type="checkbox" id="guard" />Protéger hors UV</label>
@@ -350,6 +370,7 @@
             <div id="sheet">
               <canvas id="atlas"></canvas><canvas id="selection"></canvas
               ><canvas id="guide"></canvas>
+              <canvas id="pathPreview" hidden></canvas>
               <div id="pixels"></div>
               <div id="cursor" hidden></div>
             </div>
@@ -386,11 +407,27 @@
           ><output id="scale">100 %</output
           ><button id="more" data-i="plus" title="Agrandir"></button>
         </div>
+        <div id="pathActions" hidden>
+          <span
+            >Cliquez pour ajouter des points. Double-clic ou Entrée pour
+            terminer, Échap pour annuler.</span
+          >
+          <div class="row">
+            <button id="backPoint" title="Retirer le dernier point">↶</button>
+            <button id="finishPath">Valider</button
+            ><button id="closePath">Relier au départ</button
+            ><button id="cancelPath" title="Annuler">×</button>
+          </div>
+        </div>
         <div id="tip">Clic droit · Rotation　 /　 Molette · Zoom</div>
         <div id="message" role="status">Chargement du personnage…</div>
       </section>
       <aside id="panel">
         <div class="grip" id="panelGrip"></div>
+        <div class="dragbar">
+          <div id="panelMove" title="Déplacer le panneau">⠿ ⠿ ⠿</div>
+          <button id="panelDock" title="Rattacher le panneau">↩</button>
+        </div>
         <div id="tabs">
           <label
             ><input

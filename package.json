@@ -2,7 +2,7 @@
   "name": "starmade-skincreator",
   "private": true,
   "type": "module",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "scripts": {
     "build": "node build.js",
     "start": "npm run build && vite preview --host 127.0.0.1 --port 8007 --strictPort",

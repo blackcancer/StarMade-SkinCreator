@@ -7,7 +7,8 @@ import { selectionEditor, selectionPath, extract } from "./selection.js";
 import { layerControls, flatten } from "./layers.js";
 import { installLocale, installGuide, t, InputError } from "./locale.js";
 import { sceneView } from "./view.js";
-import { surface, clone, shapes, stroke } from "./paint.js";
+import { polyline } from "./polyline.js";
+import { surface, clone, shapes, stroke, paths } from "./paint.js";
 import {
   createIcons,
   SlidersHorizontal,
@@ -47,6 +48,8 @@ import {
   PaintBucket,
   Slash,
   Square,
+  Circle,
+  Pentagon,
   Hand,
   Eye,
   EyeOff,
@@ -89,6 +92,8 @@ const icons = {
   PaintBucket,
   Slash,
   Square,
+  Circle,
+  Pentagon,
   Hand,
   Eye,
   EyeOff,
@@ -138,6 +143,7 @@ installLocale(() => {
   updateHint();
   shortcutLabels();
   translateScene?.();
+  motif.onchange();
   guide();
   showColor();
 });
@@ -190,6 +196,7 @@ function preview() {
   view?.refresh();
 }
 function panel() {
+  path.reset();
   for (const [id, on] of Object.entries({
     main: index < 2,
     head: index >= 2,
@@ -580,6 +587,10 @@ const tools = [
   ["fill", "paint-bucket", "Remplissage", "g"],
   ["pick", "pipette", "Pipette", "i"],
   ["line", "slash", "Ligne", "l"],
+  ["polyline", "waypoints", "Polyligne", "p"],
+  ["ellipse", "circle", "Ellipse", "o"],
+  ["circle", "circle", "Cercle", "c"],
+  ["polygon", "pentagon", "Polygone", "y"],
   ["rect", "square", "Rectangle", "u"],
   ["hand", "hand", "Déplacer", "h"],
 ];
@@ -655,6 +666,30 @@ action("makeEmission", () => {
   commit();
   message(t("Émission") + " ✓");
 });
+const motif = $("motif");
+for (const [i, opt] of [...motif.options].entries()) {
+  const b = document.createElement("button");
+  b.id = "stamp-" + opt.value;
+  const tile = surface(40),
+    pen = ctx(tile);
+  pen.scale(2, 2);
+  pen.fillStyle = "#a9d8ff";
+  pen.fill(new Path2D(paths[opt.value]), "evenodd");
+  b.append(tile, opt.cloneNode(true).firstChild);
+  b.onclick = () => {
+    motif.value = opt.value;
+    motif.onchange();
+  };
+  $(i < 6 ? "tiles" : "factions").append(b);
+}
+motif.onchange = () => {
+  for (const opt of motif.options) {
+    const b = $("stamp-" + opt.value);
+    b.lastChild.textContent = opt.textContent;
+    toggle(b.id, opt.selected);
+  }
+};
+motif.onchange();
 $("brushTool").onchange = () => select($("brushTool").value);
 $("brushShape").onchange = () =>
   ($("customTip").hidden = $("brushShape").value !== "custom");
@@ -667,7 +702,8 @@ function updateTools() {
   const id = tool;
   for (const name of selectionTools) toggle(name, id === name);
   $("brushTool").value = id;
-  $("patterns").hidden = id !== "pattern";
+  $("textureNoise").hidden = id !== "noise";
+  $("stamps").hidden = $("patterns").hidden = id !== "pattern";
   $("corners").hidden = id !== "polygon";
   $("cloneOptions").hidden = id !== "clone";
   $("toolName").textContent =
@@ -680,6 +716,7 @@ function updateTools() {
 }
 const flatOnly = (id) => shapes.includes(id) || selectionTools.includes(id);
 function select(id) {
+  path.reset();
   tool = id;
   updateTools();
   view?.hand(id === "hand");
@@ -738,6 +775,7 @@ function guide() {
   if (view) view.uv[index >> 1].guide(ctx(g), wire, shade, names);
 }
 function switchMode(id) {
+  path.reset();
   mode = id;
   for (const m of ["solid", "split", "flat"]) toggle(m, id === m);
   $("stage").className = id;
@@ -846,13 +884,21 @@ function options() {
     hardness: number("hardness"),
     sides: number("sides"),
     strength: number("strength"),
-    motif: $("motif").value,
+    material: $("material").value,
+    motif: motif.value,
     selection: selection.get(),
     protection: protection(),
     source,
   };
 }
-function startPaint(p) {
+const path = polyline(options, (vertices) => {
+  const first = vertices[0];
+  const draw = startPaint(first, vertices);
+  if (!draw) return;
+  draw([first]);
+  commit();
+});
+function startPaint(p, vertices) {
   const l = active(),
     destinations = [l];
   if ($("dual").checked && !layerUI.masking())
@@ -864,8 +910,10 @@ function startPaint(p) {
   }
   const brushes = destinations.map((target) => {
     const o = options();
+    o.vertices = vertices;
     if (layerUI.masking()) {
-      o.tool = tool === "erase" ? "pen" : "erase";
+      if (shapes.includes(tool)) o.hideMask = true;
+      else o.tool = tool === "erase" ? "pen" : "erase";
       return stroke(l.mask, o, p);
     }
     o.alphaLock = target.alphaLock;
@@ -912,6 +960,10 @@ for (const id of ["model", "paper"]) {
       const [r, g, b] = ctx(maps[index]).getImageData(p.x, p.y, 1, 1).data;
       color("#" + (0x1000000 + r * 65536 + g * 256 + b).toString(16).slice(1));
       if (!e.altKey) select("pen");
+      return;
+    }
+    if (tool === "polyline") {
+      path.add(p);
       return;
     }
     if (tool === "wand") {
@@ -961,6 +1013,7 @@ for (const id of ["model", "paper"]) {
       });
     }
     $("coords").textContent = p ? "X " + p.x + "　Y " + p.y : "";
+    if (flat && p) path.hover(p);
     if (!drag) return;
     if (drag.area) {
       if (p) selection.set(drag.area(p));
@@ -1007,6 +1060,7 @@ document.onkeydown = (e) => {
   }
   if (drag || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")
     return;
+  if (path.key(e)) return;
   const k = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
     if (["z", "y", "s"].includes(k)) {

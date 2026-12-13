@@ -13,6 +13,20 @@ Dégradé radial|Radial gradient|Radialer Verlauf|Degradado radial|Радиал�
 Éclaircir|Lighten|Aufhellen|Aclarar|Осветлить|明るく
 Assombrir|Darken|Abdunkeln|Oscurecer|Затемнить|暗く
 Désaturer|Desaturate|Entsättigen|Desaturar|Обесцветить|彩度を下げる
+Polyligne|Polyline|Linienzug|Polilínea|Ломаная|折れ線
+Relier au départ|Close path|Pfad schließen|Cerrar trazado|Замкнуть|閉じる
+Retirer le dernier point|Remove last point|Letzten Punkt entfernen|Quitar último punto|Убрать последнюю точку|最後の点を削除
+Cliquez pour ajouter des points. Double-clic ou Entrée pour terminer, Échap pour annuler.|Click to add points. Double-click or press Enter to finish, Escape to cancel.|Punkte mit Klick setzen. Doppelklick oder Eingabe zum Abschließen, Esc zum Abbrechen.|Añade puntos con clics. Doble clic o Intro para terminar, Esc para cancelar.|Щелчок добавляет точку. Двойной щелчок или Enter завершает, Esc отменяет.|クリックで点を追加。ダブルクリックまたは Enter で確定、Esc で取り消します。
+Matière|Material|Material|Material|Материал|素材
+Grain|Grain|Körnung|Grano|Зерно|粒子
+Métal brossé|Brushed metal|Gebürstetes Metall|Metal cepillado|Шлифованный металл|ヘアライン金属
+Textile tissé|Woven fabric|Gewebe|Tejido|Ткань|織物
+Emblèmes de faction|Faction emblems|Fraktionswappen|Emblemas de facción|Эмблемы фракций|勢力の紋章
+Flotte|Fleet|Flotte|Flota|Флот|艦隊
+Guilde|Guild|Gilde|Gremio|Гильдия|ギルド
+Alliance|Alliance|Allianz|Alianza|Альянс|同盟
+Déplacer le panneau|Move panel|Leiste verschieben|Mover panel|Перетащить панель|パネルを移動
+Rattacher le panneau|Dock panel|Leiste andocken|Acoplar panel|Закрепить панель|パネルを固定
 Bruit|Noise|Rauschen|Ruido|Шум|ノイズ
 Ellipse|Ellipse|Ellipse|Elipse|Эллипс|楕円
 Cercle|Circle|Kreis|Círculo|Круг|円

@@ -230,10 +230,6 @@ aside {
   touch-action: none;
   cursor: crosshair;
 }
-#world {
-  background-image: radial-gradient(#91c6fa1b 0.8px, transparent 1px);
-  background-size: 24px 24px;
-}
 #paper {
   background: #0e141e;
   align-items: center;
@@ -328,7 +324,7 @@ aside {
   border-left: 1px solid var(--line);
 }
 #panel section {
-  padding: 12px 18px 17px;
+  padding: 7px 18px 9px;
   border-bottom: 1px solid var(--line);
 }
 h2 {
@@ -1146,21 +1142,7 @@ kbd {
   white-space: nowrap;
   max-width: 124px;
 }
-@media (min-width: 801px) {
-  main {
-    grid-template-columns: 56px var(--studioWidth, 226px) minmax(0, 1fr) var(
-        --panelWidth,
-        278px
-      );
-  }
-}
 @media (max-width: 1100px) and (min-width: 801px) {
-  main {
-    grid-template-columns: 48px var(--studioWidth, 190px) minmax(0, 1fr) var(
-        --panelWidth,
-        238px
-      );
-  }
   #studio {
     padding: 9px;
   }
@@ -1347,12 +1329,6 @@ kbd {
   }
 }
 @media (min-width: 801px) {
-  main.swap {
-    grid-template-columns: 56px var(--panelWidth, 278px) minmax(0, 1fr) var(
-        --studioWidth,
-        226px
-      );
-  }
   main.swap #panel {
     grid-row: 1;
     grid-column: 2;
@@ -1361,10 +1337,6 @@ kbd {
     grid-row: 1;
     grid-column: 4;
   }
-  main.swap #stage {
-    grid-row: 1;
-    grid-column: 3;
-  }
   main.swap #panelGrip {
     margin-left: auto;
   }
@@ -1372,14 +1344,8 @@ kbd {
     margin-left: 0;
     transform: translateX(-11px);
   }
-  main.collapsed {
-    grid-template-columns: 56px 1fr var(--panelWidth, 278px);
-  }
   main.collapsed #studio {
     display: none;
-  }
-  main.swap.collapsed {
-    grid-template-columns: 56px var(--panelWidth, 278px) 1fr;
   }
 }
 @media (min-width: 801px) and (max-width: 1100px) {
@@ -1408,5 +1374,219 @@ kbd {
     background: var(--panel);
     z-index: 2;
     padding: 6px;
+  }
+}
+#tools button {
+  flex-shrink: 0;
+}
+#ellipse svg {
+  transform: scaleY(0.66);
+}
+#pathPreview {
+  pointer-events: none;
+}
+#pathActions {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: max-content;
+  max-width: 96%;
+  padding: 8px;
+  border: 1px solid #3c5973;
+  border-radius: 8px;
+  background: #121c2bf5;
+  box-shadow: 0 6px 20px #0005;
+  text-align: center;
+}
+#pathActions span {
+  display: block;
+  color: #bcd3ec;
+  font-size: 12px;
+  max-width: 340px;
+  margin: 0 auto 6px;
+}
+#pathActions .row {
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+#pathActions button {
+  background: #203349;
+  font-size: 12px;
+  white-space: normal;
+  height: auto;
+  padding: 7px;
+}
+#pathActions #finishPath {
+  background: #2376bd;
+}
+#tiles,
+#factions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+#studio #stamps button {
+  flex-direction: column;
+  font-size: 10px;
+  gap: 3px;
+  padding-inline: 1px;
+}
+#stamps canvas {
+  width: 26px;
+  height: 26px;
+}
+.dragbar {
+  display: none;
+}
+@media (min-width: 801px) {
+  .dragbar {
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-items: center;
+    z-index: 2;
+    background: #121923;
+    justify-content: center;
+  }
+  #studio .dragbar {
+    top: -10px;
+    margin-top: -8px;
+    margin-bottom: 6px;
+  }
+  .dragbar div {
+    flex: 1;
+    cursor: grab;
+    color: #6b849d;
+    font-size: 13px;
+    text-align: center;
+    padding: 3px;
+    touch-action: none;
+    user-select: none;
+  }
+  .dragbar div:hover {
+    color: #abd7ff;
+    background: #192739;
+  }
+  .dragbar div:active {
+    cursor: grabbing;
+  }
+  .dragbar button {
+    height: 24px;
+    color: var(--blue);
+  }
+  aside:not(.floating) > .dragbar button {
+    display: none;
+  }
+  main {
+    --rail: 56px;
+    --studioSlot: var(--studioWidth, 226px);
+    --panelSlot: var(--panelWidth, 278px);
+    position: relative;
+  }
+  main:has(#studio.floating),
+  main.collapsed {
+    --studioSlot: 0px;
+  }
+  main:has(#panel.floating) {
+    --panelSlot: 0px;
+  }
+  body main:not(.swap) {
+    grid-template-columns: var(--rail) var(--studioSlot) minmax(0, 1fr) var(
+        --panelSlot
+      );
+  }
+  body main.swap {
+    grid-template-columns: var(--rail) var(--panelSlot) minmax(0, 1fr) var(
+        --studioSlot
+      );
+  }
+  main #stage {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  main #studio {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  main #panel {
+    grid-column: 4;
+    grid-row: 1;
+  }
+  main #studio.floating,
+  main #panel.floating {
+    grid-area: auto;
+    position: fixed;
+    z-index: 6;
+    width: var(--width);
+    height: min(68dvh, 620px);
+    left: clamp(0px, var(--x), 100vw - var(--width));
+    top: clamp(0px, var(--y), 100dvh - min(68dvh, 620px));
+    border: 1px solid #395574;
+    border-radius: 10px;
+    box-shadow: 0 12px 36px #0008;
+  }
+  #studio.floating {
+    --width: var(--studioWidth);
+  }
+  #panel.floating {
+    --width: var(--panelWidth);
+  }
+  main #studio.floating:focus-within,
+  main #panel.floating:focus-within {
+    z-index: 7;
+  }
+  .floating .grip {
+    margin-bottom: calc(-1 * (min(68dvh, 620px) - 2px));
+  }
+  #studio.floating .grip {
+    margin-bottom: calc(-1 * (min(68dvh, 620px) - 22px));
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) {
+  main {
+    --rail: 48px;
+    --studioSlot: var(--studioWidth, 190px);
+    --panelSlot: var(--panelWidth, 238px);
+  }
+}
+@media (max-height: 820px) {
+  #tools {
+    padding-block: 5px;
+    gap: 2px;
+  }
+  #tools button {
+    height: 32px;
+  }
+  #tools hr {
+    margin-block: 2px;
+  }
+}
+@media (max-width: 800px) {
+  #pathActions span {
+    display: none;
+  }
+  #pathActions {
+    padding: 4px;
+  }
+}
+
+#stage:has(#pathActions:not([hidden])) #tip {
+  display: none;
+}
+#pathActions {
+  pointer-events: none;
+}
+#pathActions button {
+  pointer-events: auto;
+}
+@media (max-width: 800px) {
+  #stage:has(#pathActions:not([hidden])) #zoom {
+    display: none;
+  }
+  #pathActions {
+    bottom: 2px;
   }
 }

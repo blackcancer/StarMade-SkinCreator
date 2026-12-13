@@ -35,6 +35,12 @@ try {
   await page.click("#help");
   await page.screenshot({ path: ".tmp/live-guide.png" });
   await page.click("#close");
+  assert.equal(
+    await page
+      .locator("#world")
+      .evaluate((el) => getComputedStyle(el).backgroundImage),
+    "none",
+  );
   await page.click("#sceneTab");
   await page.click("#solo1");
   assert.equal(await page.locator("#parts3d [aria-pressed=true]").count(), 1);
@@ -48,6 +54,26 @@ try {
   await page.click("#uv");
   await page.click("#atlas");
   await page.screenshot({ path: ".tmp/live-split.png" });
+  await page.click("#flat");
+  await page.keyboard.press("p");
+  assert.equal(await page.inputValue("#brushTool"), "polyline");
+  const box = await page.locator("#atlas").boundingBox();
+  const xy = (u, v) => [box.x + box.width * u, box.y + box.height * v];
+  for (const [x, y] of [
+    [0.35, 0.35],
+    [0.5, 0.4],
+    [0.65, 0.35],
+  ])
+    await page.mouse.click(...xy(x, y));
+  await page.screenshot({ path: ".tmp/live-polyline.png" });
+  await page.click("#finishPath");
+  await page.keyboard.press("o");
+  assert.equal(await page.inputValue("#brushTool"), "ellipse");
+  await page.mouse.move(...xy(0.4, 0.55));
+  await page.mouse.down();
+  await page.mouse.move(...xy(0.6, 0.65), { steps: 5 });
+  await page.mouse.up();
+  await page.click("#pen");
   await page.click("#prefsTab");
   await page.click("#validate");
   assert.match(await page.textContent("#validation"), /256/);

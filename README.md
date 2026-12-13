@@ -12,15 +12,21 @@
 - **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.5.0
+## Atelier et outils avancés de la version 0.5.1
 
-Sur ordinateur, les cinq onglets du panneau de gauche complètent la barre d’outils. Sur mobile, le bouton à curseurs ouvre ces onglets en bas de l’écran. Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les sept touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. Le navigateur mémorise ces réglages.
+Sur ordinateur, les cinq onglets du panneau de gauche complètent la barre d’outils. Sur mobile, le bouton à curseurs ouvre ces onglets en bas de l’écran. Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
+
+### Tracer des formes en 2D et en vue mixte
+
+- **Polyligne (P)**. Placez les sommets par clics successifs. Le segment suivant suit le pointeur. Retour arrière retire le dernier point. Validez avec Entrée, le bouton Valider ou un double-clic. **Relier au départ** ferme le contour à partir de trois sommets. Échap abandonne le tracé. Validez avant de changer d’outil ou de vue. Une seule annulation retire le tracé complet.
+- **Ellipse (O)**. Faites glisser le pointeur entre deux coins opposés du rectangle dans lequel inscrire l’ellipse. Les outils **Cercle (C)** et **Polygone (Y)** ont également leur bouton dans la barre verticale.
+- En mode 3D, choisir un de ces outils ouvre la vue mixte. Dessinez sur la texture pour voir la forme sur le modèle. La vue 3D conserve le repère au sol et le fond pointillé a été retiré.
 
 ### Peinture
 
 - **Forme** propose une pointe carrée, ronde ou personnalisée avec dureté et hauteur réglables. La symétrie 3D réfléchit chaque point dans la pose de référence du personnage. Le pinceau suit les bords communs des triangles aux coutures. Sur les surfaces superposées ou les îlots sans bord commun, vérifiez le résultat sur l’atlas.
 - Le remplissage s’étend aux pixels voisins dans la tolérance choisie. **Remplacer la couleur** atteint aussi les zones séparées du calque actif. La tolérance est l’écart maximal par composante, transparence comprise. Avec **Tampon**, choisissez une source dans ce calque au clic droit ou avec **Définir la source**, puis dessinez ailleurs.
-- Les dégradés linéaire et radial utilisent les deux couleurs. Délimitez d’abord une sélection pour limiter leur étendue. Tracez un cercle, une ellipse ou un polygone depuis son centre. Le curseur d’intensité règle le bruit, l’éclaircissement et l’assombrissement. La désaturation convertit la zone en niveaux de gris. Les six motifs s’utilisent comme des tampons.
+- Les dégradés linéaire et radial utilisent les deux couleurs. Délimitez d’abord une sélection pour limiter leur étendue. Tracez un cercle ou un polygone régulier depuis son centre. Le curseur d’intensité règle le bruit, l’éclaircissement et l’assombrissement. La désaturation convertit la zone en niveaux de gris. Dans **Bruit**, choisissez Grain, Métal brossé ou Textile tissé. Sur les pixels transparents, la couleur de dessin sert de base. La galerie **Motifs** propose six tampons et trois emblèmes originaux de faction, Flotte, Guilde et Alliance.
 - **Voir les pixels inutilisés** assombrit les pixels dont le centre tombe hors des triangles UV. **Protéger hors UV** limite les coups de pinceau à la surface du modèle. Les noms des zones servent de repères et restent séparés de l’image exportée.
 - **Diffuse + émission** applique le même geste au calque actif et au calque supérieur de l’autre canal du corps ou du casque. Un calque masqué ou verrouillé bloque le geste. Pour créer une lumière à partir du dessin, sélectionnez une zone puis utilisez **Créer une émission**. La couleur diffuse visible est copiée sur un nouveau calque émissif.
 

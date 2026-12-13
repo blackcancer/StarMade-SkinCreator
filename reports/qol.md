@@ -1,6 +1,14 @@
-# Recette des 40 améliorations · SkinCreator 0.5.0
+# Recette des 40 améliorations · SkinCreator 0.5.1
 
 Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les contrôles de pixels sur canvas. Le [rapport par fichier](coverage.json) complète les assertions fonctionnelles. Les tests de rendu utilisent SwiftShader. Les noms de scripts renvoient à [test/](../test/).
+
+## Vérifications complémentaires en 0.5.1
+
+Le bilan de la 0.5.0 était trop large aux points 10, 33 et 39. Le bruit générique, les six motifs et l’inversion des deux panneaux couvraient une partie de ces usages. Les contrôles ci-dessous distinguent les fonctions ajoutées depuis.
+
+- **Polyligne**. details.js vérifie l’aperçu sans écriture dans le projet, le retrait du dernier sommet, la validation par Entrée et double-clic, la fermeture du contour, l’abandon, l’annulation du tracé en un geste, le refus sur un calque verrouillé et le tracé sur un masque.
+- **Vue 3D**. visual.js et live.js contrôlent la suppression de l’image de fond pointillée sur la vue du personnage. Le quadrillage au sol et la grille de précision de l’atlas sont indépendants.
+- **Raccourcis**. live.js choisit la polyligne avec P et l’ellipse avec O et les dessine avant de télécharger le skin.
 
 ## Peinture
 
@@ -14,8 +22,8 @@ Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les 
 | 6 | Dégradés | advanced.js compare les extrémités d’un tracé linéaire et d’un tracé radial. |
 | 7 | Éclaircir, assombrir, désaturer | advanced.js relève la couleur avant et après chaque outil. |
 | 8 | Tampon | advanced.js vérifie l’avertissement sans source, les deux modes de prélèvement, puis la couleur à destination. |
-| 9 | Cercle, ellipse et polygone | advanced.js trace chaque forme, vérifie la modification du calque et annule le geste. |
-| 10 | Bruit | advanced.js contrôle la modification d’une surface de 5 × 5 pixels. |
+| 9 | Cercle, ellipse et polygone | advanced.js trace chaque forme, vérifie la modification du calque et annule le geste. details.js vérifie les quatre extrémités d’une ellipse de 80 × 40 pixels et son centre intact. |
+| 10 | Bruit et matières | advanced.js contrôle le grain sur 5 × 5 pixels. details.js peint sur un calque vide et vérifie que le métal brossé et le textile donnent deux textures distinctes et non uniformes. |
 
 ## Modèle et scène
 
@@ -53,7 +61,7 @@ Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les 
 | 30 | Protection UV | model.js clique dans un angle inutilisé de la texture et vérifie que le nombre de pixels peints reste constant. |
 | 31 | Génération d’émission | advanced.js vérifie l’ajout de calques à partir des deux canaux. browser.js teste le plafond de 32 calques. |
 | 32 | Peinture double | advanced.js peint depuis le canal diffus et compare le PNG émissif avant et après le geste. live.js applique le mode double au modèle et à l’atlas. |
-| 33 | Motifs | advanced.js applique séparément les six motifs et compare les données du calque à chaque passage. |
+| 33 | Motifs et emblèmes | advanced.js applique les six motifs. details.js choisit les trois emblèmes dans la galerie, vérifie le choix et la modification du calque. visual.js produit motifs.png. |
 | 34 | Validation | raster.js rejette une mauvaise taille et un nom non standard en mode jeu. browser.js vérifie les annexes, le mode standard et un export invalide. |
 
 ## Atelier
@@ -64,7 +72,7 @@ Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les 
 | 36 | Versions automatiques | workspace.js insère 32 versions, déclenche une sauvegarde et vérifie la conservation de 30 entrées, la disparition de la plus ancienne et la restauration. |
 | 37 | Historique | workspace.js revient à une vignette précédente et vérifie les noms après deux rétablissements successifs. browser.js dépasse 40 modifications. |
 | 38 | Avant / après | workspace.js choisit une autre étape et contrôle la limite de découpe au réglage de 30 %. |
-| 39 | Panneaux | workspace.js mesure les deux largeurs, inverse, masque, restaure et bascule en plein écran. visual.js vérifie la disposition après rechargement. |
+| 39 | Panneaux | workspace.js mesure les deux largeurs, inverse, masque, restaure et bascule en plein écran. details.js déplace et rattache chaque panneau. visual.js compare la position et la taille du panneau flottant avant et après rechargement. |
 | 40 | Raccourcis | workspace.js essaie un doublon, active le crayon avec Q, contrôle le recentrage personnalisé dans F1 et réinitialise. visual.js vérifie la persistance. |
 
 La commande `npm run test:visual` reconstruit le site puis parcourt les cinq onglets en six langues à 1 024 et 390 px de large. Les captures locales sont produites dans .tmp. La [recette générale et native](recette.md) précise les conditions et les limites des essais.

@@ -64,7 +64,9 @@ export function installGuide(shortcuts) {
   function show(index) {
     const [target, title, body] = topics[index];
     $("heading").textContent = title[locale];
-    $("instructions").textContent = body[locale];
+    $("instructions").textContent = body[locale]
+      .replace("(P)", "(" + $("key-polyline").value.toUpperCase() + ")")
+      .replace("(O)", "(" + $("key-ellipse").value.toUpperCase() + ")");
     const go = $("try");
     go.textContent = t(
       { game: "Export pour le jeu", open: "Ouvrir", reset: "Recentrer (R)" }[

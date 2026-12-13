@@ -1,19 +1,19 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.5.0
+# Recette du 13 décembre 2026 · SkinCreator 0.5.1
 
 La [matrice de recette](qol.md) relie les 40 évolutions à leurs contrôles.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les quatorze modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 1 629/1 629 lignes, 591/591 branches, 348/348 fonctions et 1 836/1 836 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les quinze modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 1 743/1 743 lignes, 639/639 branches, 369/369 fonctions et 1 965/1 965 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
 - Deux démarrages sans WebGL simulés pour vérifier le repli 2D. Les deux erreurs de création de contexte sont attendues dans la console. Brouillon illisible et quota de stockage simulés.
-- Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
+- Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 204 libellés et des neuf rubriques. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Six traductions pour chacun des 218 libellés et des neuf rubriques. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
 - Ouverture par F1, recherche par titre et contenu, recherche sans accent, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.
 - Comparaison de l’export avec pièces annexes et de l’export pour le jeu sur une archive contenant une entrée supplémentaire.
 
