@@ -266,7 +266,66 @@ Image suivante|Next frame|Nächstes Bild|Fotograma siguiente|Следующий 
 Position de lecture|Playback position|Wiedergabeposition|Posición de reproducción|Позиция воспроизведения|再生位置
 Sélectionner les UV|Select UVs|UVs auswählen|Seleccionar UV|Выбрать UV|UVを選択
 Vue éclatée|Exploded view|Explosionsansicht|Vista explosionada|Разнесённый вид|分解表示
-Opacité 3D|3D opacity|3D-Deckkraft|Opacidad 3D|Непрозрачность 3D|3Dの不透明度`
+Opacité 3D|3D opacity|3D-Deckkraft|Opacidad 3D|Непрозрачность 3D|3Dの不透明度
+Courbe de Bézier|Bézier curve|Bézierkurve|Curva de Bézier|Кривая Безье|ベジェ曲線
+Stabilisation|Stabilization|Stabilisierung|Estabilización|Стабилизация|手ぶれ補正
+Pression du stylet|Pen pressure|Stiftdruck|Presión del lápiz|Нажим пера|筆圧
+Désactivée|Off|Aus|Desactivada|Выкл.|オフ
+Taille et opacité|Size and opacity|Größe und Deckkraft|Tamaño y opacidad|Размер и непрозрачность|サイズと不透明度
+Départ, deux points de contrôle, arrivée. Entrée pour valider.|Start, two control points, end. Enter to apply.|Start, zwei Kontrollpunkte, Ende. Eingabe zum Bestätigen.|Inicio, dos puntos de control, final. Intro para aplicar.|Начало, две контрольные точки, конец. Enter для подтверждения.|始点、制御点2つ、終点の順に指定し、Enterで確定。
+Texte|Text|Text|Texto|Текст|テキスト
+Tampon PNG|PNG stamp|PNG-Stempel|Sello PNG|Штамп PNG|PNGスタンプ
+Tampon PNG invalide|Invalid PNG stamp|Ungültiger PNG-Stempel|Sello PNG no válido|Недопустимый штамп PNG|無効なPNGスタンプ
+Police|Font|Schriftart|Fuente|Шрифт|フォント
+Gras|Bold|Fett|Negrita|Жирный|太字
+Brosses enregistrées|Saved brushes|Gespeicherte Pinsel|Pinceles guardados|Сохранённые кисти|保存済みブラシ
+Nom de la brosse|Brush name|Pinselname|Nombre del pincel|Название кисти|ブラシ名
+Palettes|Palettes|Paletten|Paletas|Палитры|パレット
+Couleurs récentes|Recent colors|Letzte Farben|Colores recientes|Недавние цвета|最近の色
+Harmonies|Harmonies|Harmonien|Armonías|Гармонии|配色
+Nuances|Shades|Abstufungen|Matices|Оттенки|色調
+Nom de palette|Palette name|Palettenname|Nombre de paleta|Имя палитры|パレット名
+Extraire les couleurs|Extract colors|Farben extrahieren|Extraer colores|Извлечь цвета|色を抽出
+Appliquer la palette|Apply palette|Palette anwenden|Aplicar paleta|Применить палитру|パレットを適用
+Importer une palette|Import palette|Palette importieren|Importar paleta|Импорт палитры|パレットを読み込む
+Palette invalide|Invalid palette|Ungültige Palette|Paleta no válida|Неверная палитра|無効なパレット
+Calque de réglage|Adjustment layer|Einstellungsebene|Capa de ajuste|Корректирующий слой|調整レイヤー
+Saturation|Saturation|Sättigung|Saturación|Насыщенность|彩度
+Contraste|Contrast|Kontrast|Contraste|Контраст|コントラスト
+Gamma|Gamma|Gamma|Gamma|Гамма|ガンマ
+Réinitialiser|Reset|Zurücksetzen|Restablecer|Сбросить|リセット
+Ajouter une couleur|Add color|Farbe hinzufügen|Añadir color|Добавить цвет|色を追加
+Dossier|Folder|Ordner|Carpeta|Папка|フォルダー
+Commandes|Commands|Befehle|Comandos|Команды|コマンド
+Rechercher une commande|Find a command|Befehl suchen|Buscar comando|Найти команду|コマンドを検索
+Épingler|Pin|Anheften|Fijar|Закрепить|ピン留め
+Menu radial|Radial menu|Kreismenü|Menú radial|Круговое меню|ラジアルメニュー
+Espaces de travail|Workspaces|Arbeitsbereiche|Espacios de trabajo|Рабочие пространства|ワークスペース
+Nom de la disposition|Layout name|Layoutname|Nombre de diseño|Название раскладки|レイアウト名
+Échelle de l’interface|Interface scale|Oberflächenskalierung|Escala de interfaz|Масштаб интерфейса|UI倍率
+Concentration|Focus mode|Fokusmodus|Modo concentración|Режим фокуса|集中モード
+Accueil|Home|Startseite|Inicio|Главная|ホーム
+Projets récents|Recent projects|Letzte Projekte|Proyectos recientes|Недавние проекты|最近のプロジェクト
+Nouvel onglet|New tab|Neuer Tab|Nueva pestaña|Новая вкладка|新しいタブ
+Fermer l’onglet|Close tab|Tab schließen|Cerrar pestaña|Закрыть вкладку|タブを閉じる
+Enregistrez le projet avant de fermer cet onglet.|Save the project before closing this tab.|Speichere das Projekt vor dem Schließen des Tabs.|Guarda el proyecto antes de cerrar esta pestaña.|Сохраните проект перед закрытием вкладки.|このタブを閉じる前にプロジェクトを保存してください。
+Modèle de départ|Template|Vorlage|Plantilla|Шаблон|テンプレート
+Textures transparentes|Transparent textures|Transparente Texturen|Texturas transparentes|Прозрачные текстуры|透明テクスチャ
+Créer dans un onglet|Create in a tab|In Tab erstellen|Crear en pestaña|Создать во вкладке|タブで作成
+Comparer les projets|Compare projects|Projekte vergleichen|Comparar proyectos|Сравнить проекты|プロジェクト比較
+Écrire le projet sur disque|Write project to disk|Projekt auf Datenträger schreiben|Guardar proyecto en disco|Записать проект на диск|ディスクに保存
+Projet enregistré|Project saved|Projekt gespeichert|Proyecto guardado|Проект сохранён|保存しました
+Un autre onglet a modifié le brouillon. Sauvegarde locale suspendue.|Another tab changed the draft. Local saving paused.|Ein anderer Tab hat den Entwurf geändert. Lokales Speichern pausiert.|Otra pestaña cambió el borrador. Guardado local en pausa.|Другая вкладка изменила черновик. Сохранение приостановлено.|別のタブで下書きが変更され、保存を一時停止しました。
+Garder les deux|Keep both|Beide behalten|Conservar ambos|Сохранить оба|両方保持
+Conserver ma version|Keep my version|Meine Version behalten|Conservar mi versión|Оставить мою версию|自分の版を保持
+Exporter les variantes|Export variants|Varianten exportieren|Exportar variantes|Экспорт вариантов|バリエーションを書き出す
+Composants|Components|Komponenten|Componentes|Компоненты|パーツ
+Nom du composant|Component name|Komponentenname|Nombre del componente|Имя компонента|パーツ名
+Diagnostic|Diagnostics|Diagnose|Diagnóstico|Диагностика|診断
+Hors UV|Outside UV|Außerhalb UV|Fuera de UV|Вне UV|UV範囲外
+Transparents|Transparent|Transparent|Transparentes|Прозрачные|透明
+Semi-transparents|Translucent|Halbtransparent|Semitransparentes|Полупрозрачные|半透明
+Émission sans diffuse|Emission without diffuse|Leuchten ohne Grundfarbe|Emisión sin difusa|Свечение без основы|拡散色のない発光`
     .split("\n")
     .map((line) => {
       const row = line.split("|");

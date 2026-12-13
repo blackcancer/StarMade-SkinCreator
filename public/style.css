@@ -2421,7 +2421,8 @@ nav #studioTabs button:focus-visible {
     height: 19px;
   }
   #ribbon #fileTabCommands button {
-    flex: 1;
+    flex: 1 0 36px;
+    min-width: 36px;
     width: auto;
   }
   #ribbon #fileTabCommands i {
@@ -2841,4 +2842,342 @@ body.presenting #stopPresent {
 }
 body.presenting #views {
   pointer-events: none;
+}
+#stampPreview[src] {
+  max-width: 100%;
+  max-height: 88px;
+  image-rendering: pixelated;
+}
+#paintPane details {
+  margin: 6px 0;
+}
+#paintPane summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+#stampFile,
+#brushName,
+#lettering {
+  width: 100%;
+  min-width: 0;
+}
+#colorLab {
+  max-width: 96vw;
+  width: min(670px, 96vw);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 16px;
+}
+#colorHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.labColumns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(252px, 100%), 1fr));
+  gap: 18px;
+}
+.labColumns section,
+.labColumns input,
+.labColumns select,
+.channels label {
+  min-width: 0;
+  max-width: 100%;
+}
+.labColumns h3 {
+  margin: 12px 0 5px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+.labColumns section > button,
+.labColumns section > select,
+#paletteName {
+  width: 100%;
+  margin: 4px 0;
+}
+#colorLab label {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+#labColor {
+  width: 52px;
+  height: 30px;
+  border-radius: 4px;
+}
+#labHex {
+  flex: 1;
+}
+.channels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.channels input {
+  width: 100%;
+  display: block;
+}
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  gap: 3px;
+  margin: 6px 0;
+  max-height: 145px;
+  overflow: auto;
+}
+.swatches button {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px solid #ffffff44;
+}
+.swatches button:hover {
+  outline: 2px solid white;
+  outline-offset: -2px;
+}
+#corrections {
+  margin: 6px 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+#corrections span {
+  float: right;
+}
+#corrections input {
+  width: 100%;
+}
+#folderTree {
+  overflow: auto;
+  max-height: 250px;
+}
+#folderTree details {
+  margin-left: 7px;
+  padding-left: 4px;
+  border-left: 1px solid var(--line);
+}
+#folderTree summary {
+  white-space: nowrap;
+  cursor: pointer;
+}
+#folderTree input {
+  width: calc(100% - 52px);
+  min-width: 60px;
+}
+#folderTree summary button {
+  width: 28px;
+  padding: 0;
+}
+#folderTree details > button {
+  text-align: left;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pinned {
+  display: flex;
+  gap: 3px;
+  max-width: 22vw;
+  overflow: auto;
+}
+#pinned:empty {
+  display: none;
+}
+#pinned button {
+  flex: none;
+  white-space: nowrap;
+  max-width: 165px;
+  overflow: hidden;
+}
+body.focused main > aside,
+body.focused #tabs {
+  display: none !important;
+}
+body.focused main #stage {
+  grid-area: 1/1/-1/-1;
+}
+#commandDialog {
+  width: min(520px, 96vw);
+  padding: 14px;
+}
+#commandQuery {
+  width: 100%;
+  min-width: 0;
+}
+#commandList {
+  max-height: 58dvh;
+  overflow: auto;
+  padding-right: 3px;
+  margin-top: 8px;
+}
+#commandList > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54px 36px;
+  gap: 5px;
+  margin: 3px;
+}
+#commandList button:first-child,
+#contextList button {
+  justify-content: flex-start;
+  text-align: left;
+  height: auto;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#radial {
+  width: min(385px, 98vw, 90dvh);
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 50%;
+  background: #101a29ee;
+}
+#radial button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 26%;
+  height: 19%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.12;
+  padding: 3px;
+}
+#contextList {
+  margin: 0;
+  padding: 5px;
+  max-width: min(235px, 94vw);
+}
+#contextList button {
+  width: 100%;
+  margin: 2px 0;
+}
+#layoutName {
+  max-width: 100%;
+}
+#documentTabs {
+  display: flex;
+  gap: 4px;
+  overflow: auto;
+  min-width: 0;
+  max-width: 35vw;
+}
+#documentTabs:not(:has(:nth-child(2))) {
+  display: none;
+}
+#documentTabs button {
+  flex: none;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  font-size: 12px;
+}
+#conflict {
+  position: fixed;
+  z-index: 9000;
+  bottom: 28px;
+  left: 5vw;
+  width: min(460px, 90vw);
+  border: 1px solid #ffc96c;
+  background: var(--panel);
+  padding: 15px;
+  box-shadow: 0 6px 20px #000a;
+}
+#homeDialog,
+#auditDialog,
+#pair,
+#closeDocument {
+  max-width: 94vw;
+  max-height: 92dvh;
+  overflow: auto;
+  padding: 16px;
+}
+#homeDialog {
+  width: 620px;
+}
+#homeDialog > img {
+  display: block;
+  width: min(75%, 360px);
+  margin: 18px auto;
+}
+#homeDialog h2,
+#auditDialog h2,
+#pair h2 {
+  justify-content: space-between;
+}
+#recentProjects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 7px;
+  max-height: 40dvh;
+  overflow: auto;
+}
+#recentProjects button {
+  height: auto;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#recentProjects img {
+  width: 90px;
+}
+#pair {
+  width: min(90vw, 740px);
+}
+.pairGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  align-items: center;
+}
+.pairGrid img {
+  width: 100%;
+  height: 34dvh;
+  object-fit: contain;
+  background: #0a1322;
+}
+.pairGrid [alt="UV"] {
+  image-rendering: pixelated;
+}
+#firstName {
+  overflow-wrap: anywhere;
+}
+#auditDialog :is(td, th) {
+  border: 1px solid var(--line);
+  padding: 6px;
+  text-align: center;
+}
+#partName {
+  max-width: 100%;
+}
+/* Keep file pickers keyboard accessible with the editor's translated labels. */
+#stampOptions .fileAction,
+#colorLab .fileAction {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 9px;
+  margin: 4px 0;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text);
+  overflow: hidden;
+}
+.fileAction input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.fileAction:is(:hover, :focus-within) {
+  outline: 1px solid var(--blue);
 }

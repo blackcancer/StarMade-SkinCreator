@@ -1,6 +1,6 @@
 # StarMade SkinCreator
 
-[Éditeur en ligne](https://initsysrev.net:8007/) · Interface française. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
+[Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
 ## Dessiner
 
@@ -9,18 +9,20 @@
 - En 3D, le contact avec le casque ou le corps sélectionne la texture correspondante et conserve le canal diffus ou émissif. Certaines surfaces partagent les mêmes pixels. Masquer le casque pour peindre le visage. La pose bras écartés facilite l’accès aux flancs.
 - Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique en mémoire conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
 - **Fichier → Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
-- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
+- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Les onglets du navigateur partagent ce brouillon. Une alerte permet de garder sa version ou de récupérer les deux en cas de conflit. Enregistrez chaque projet ouvert avant de quitter. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.7.0
+## Atelier et outils avancés de la version 0.8.0
 
 - **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
 - Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
-- Les outils de dessin restent à gauche. Les neuf boutons de **Peinture** donnent accès aux effets, motifs et dégradés. Les réglages de couleur secondaire, d’intensité et de tolérance suivent l’outil choisi. La baguette et le remplissage partagent la même tolérance.
+- Les outils de dessin restent à gauche. Les boutons de **Peinture** donnent accès aux effets, motifs et dégradés. Les réglages de couleur secondaire, d’intensité et de tolérance suivent l’outil choisi. La baguette et le remplissage partagent la même tolérance.
 - La taille de la pointe, l’opacité du pinceau et celle du calque acceptent la saisie directe. Entrée valide la valeur, Échap rétablit la précédente. Les flèches du clavier permettent de régler un curseur sélectionné.
 - Sur ordinateur, les chevrons à droite replient la couleur, la texture ou les calques. Sur petit écran, les raccourcis **Couleur**, **Texture**, **Calques** et **Outils** restent sous la vue. Choisissez un onglet en haut pour ouvrir ses commandes en bas.
 
 Dans **Paramètres**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
+
+**Ctrl + K** recherche une commande. Utilisez l’étoile pour l’épingler et la liste numérotée pour la placer dans le menu radial ouvert avec **Q**. Depuis les outils, **Tab** masque ou réaffiche les panneaux. Le clic droit ouvre les actions locales sur une ligne de calque ou sur la texture. Avec **Paramètres**, enregistrez une disposition sous un nom et ajustez l’échelle de 80 à 150 %.
 
 ### Tracer des formes en 2D et en vue mixte
 
@@ -28,7 +30,12 @@ Dans **Paramètres**, inversez les panneaux, passez en plein écran ou personnal
 - **Ellipse (O)**. Faites glisser le pointeur entre deux coins opposés du rectangle dans lequel inscrire l’ellipse. Les outils **Cercle (C)** et **Polygone (Y)** ont également leur bouton dans la barre verticale.
 - En mode 3D, choisir un de ces outils ouvre la vue mixte. Dessinez sur la texture pour voir la forme sur le modèle. La vue 3D conserve le repère au sol et le fond pointillé a été retiré.
 
+- Maintenez **Maj** pour contraindre le tracé et **Alt** pour partir du centre. Pour une courbe de Bézier, posez le départ, les deux points de contrôle et l’arrivée.
+
 ### Peinture
+
+- Maintenez **E** pour gommer temporairement ou **Espace** pour déplacer la vue. Réglez la stabilisation du trait et l’action de la pression du stylet sur la taille et l’opacité. Enregistrez vos brosses, importez un tampon PNG ou composez un texte à poser sur le personnage.
+- Ouvrez **Palettes** pour retrouver les couleurs récentes, saisir des valeurs RVB, HSV ou HSL, composer des harmonies, extraire des couleurs depuis le skin ou échanger des palettes JSON. Le remplacement de palette et les corrections de gamma utilisent des calques de réglage. Vous pouvez les masquer pour retrouver les couleurs d’origine.
 
 - **Forme** propose une pointe carrée, ronde ou personnalisée avec dureté et hauteur réglables. La symétrie 3D réfléchit chaque point dans la pose de référence du personnage. Le pinceau suit les bords communs des triangles aux coutures. Sur les surfaces superposées ou les îlots sans bord commun, vérifiez le résultat sur l’atlas.
 - Le remplissage s’étend aux pixels voisins dans la tolérance choisie. **Remplacer la couleur** atteint aussi les zones séparées du calque actif. La tolérance est l’écart maximal par composante, transparence comprise. Avec **Tampon**, choisissez une source dans ce calque au clic droit ou avec **Définir la source**, puis dessinez ailleurs.
@@ -42,6 +49,8 @@ Dans la vue à plat, délimitez un rectangle ou un lasso, ou cliquez avec la bag
 
 Glissez les lignes pour réordonner les calques. Cochez les lignes à associer au calque actif avant de grouper ou fusionner. Les groupes numérotés ont une visibilité commune et un seul niveau. La fusion rend les calques choisis sur fond transparent et place le résultat à la position du plus haut. Vérifiez le rendu lorsque des calques non sélectionnés se trouvent entre eux ou qu’un mode de fusion dépend du fond.
 
+Regroupez plusieurs calques cochés dans un dossier. Les dossiers peuvent être imbriqués, repliés ou masqués. La bibliothèque de composants permet de réutiliser une sélection sur un autre skin.
+
 Le verrou du calque protège le dessin. Le verrou alpha conserve la transparence. Choisissez un mode de fusion ou utilisez **Modifier le masque** sur une sélection. Sans sélection, le masque commence entièrement visible. Le crayon masque les pixels, la gomme les révèle. Cliquez à nouveau pour quitter le masque. Les données de calques, groupes et masques sont conservées dans le projet .skinproj.
 
 Maj ajoute une zone et Alt la soustrait. Ctrl+A sélectionne tout, Ctrl+I inverse la sélection et Ctrl+D la retire. Réglez la marge pour agrandir, réduire ou tracer un contour. En transformation libre, tirez un coin pour redimensionner ou la poignée supérieure pour tourner. Maj conserve les proportions ou impose des pas de 15°. Échap annule le geste. Le projet v2 conserve jusqu’à 64 sélections nommées réparties sur les quatre textures et importe aussi les projets sans version. Alt + clic sur un œil isole le calque et rétablit les visibilités précédentes au second clic.
@@ -54,15 +63,18 @@ Dans **Personnage → Éclairage**, essayez la soute de l’Isanth ou la salle d
 
 La barre de lecture avance par pas de 1/30 s. Trois emplacements locaux conservent les cadrages. **Présentation** lance une rotation sans panneaux, Échap restaure la vue. Le PNG transparent de 2 048 × 2 048 conserve l’éclairage et la pose en masquant le décor.
 
-Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des trois éclairages et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
+Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des cinq environnements et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
 
 ### Sauvegarde et vérification
+
+- Dans **Fichier**, ouvrez l’accueil pour choisir un modèle ou retrouver un projet récent. Ouvrez plusieurs variantes dans les onglets de l’éditeur pour comparer les textures et les rendus depuis la même caméra. L’export groupé produit un ZIP contenant un .smskin par onglet.
+- La commande d’écriture directe réutilise le fichier choisi pendant la session si le navigateur le permet. Sinon, elle télécharge le .skinproj. Dans **Outils**, le diagnostic détaille les pixels inutilisés, les transparences et les émissions sans couleur diffuse. Il nécessite WebGL.
 
 - **Ajouter à la bibliothèque** conserve une copie nommée du projet avec miniature. **Versions** conserve séparément les 30 derniers enregistrements automatiques du site dans ce profil de navigateur, après 750 ms de pause. Ces deux collections utilisent IndexedDB et dépendent du quota disponible. Effacer les données du site les supprime. Téléchargez régulièrement votre .skinproj.
 - **Historique** permet de restaurer une étape de la session. **Avant / après** compare la texture active avec celle d’une étape de votre choix. Faites glisser la séparation pour inspecter les détails.
 - **Vérifier le skin** relit l’archive et contrôle les quatre textures avant téléchargement. Chaque export .smskin passe aussi par ce contrôle. Utilisez la manette pour imposer les noms standards et omettre les fichiers annexes.
 
-Voir la [recette détaillée des 40 améliorations](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
+Voir les [54 améliorations de cette version](reports/qol-54.md), la [recette détaillée des 40 améliorations précédentes](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
 
 ## Environnement
 
@@ -90,7 +102,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 30 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 40 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

@@ -63,6 +63,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 485,
+      marks: [
+        [12, 28, 201, 30],
+        [104, 431, 109, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -83,46 +101,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 338,
+      height: 372,
       marks: [
         [12, 28, 201, 32],
-        [153, 290, 60, 26],
+        [153, 324, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 356,
+      height: 390,
       marks: [
         [12, 28, 201, 32],
-        [12, 301, 201, 32],
+        [12, 335, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 339,
+      height: 373,
       marks: [
         [12, 28, 201, 32],
-        [163, 290, 50, 27],
+        [163, 324, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 303,
+      height: 337,
       marks: [
         [12, 28, 201, 32],
-        [104, 249, 109, 32],
+        [104, 283, 109, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 588,
+      height: 622,
       marks: [
         [12, 28, 201, 32],
-        [12, 506, 201, 60],
+        [12, 540, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -144,14 +162,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 243,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 191, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 193,
+      marks: [
+        [12, 29, 201, 30],
+        [12, 141, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 481,
+      height: 491,
       marks: [
         [98, 28, 115, 32],
-        [115, 414, 98, 45],
+        [115, 424, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 339,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 289, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -161,6 +206,15 @@ export const screens = {
         [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 184,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 134, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -191,12 +245,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 659,
+      height: 187,
+      marks: [
+        [19, 95, 73, 36],
+        [19, 132, 73, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -209,12 +272,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 462,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [88, 28, 125, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 371,
@@ -224,6 +305,15 @@ export const screens = {
         [284, 7, 82, 32],
       ],
       labels: ["Annuler", "Coller"],
+    },
+    home: {
+      width: 620,
+      height: 424,
+      marks: [
+        [148, 163, 186, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
     },
     open: {
       width: 215,
@@ -244,11 +334,11 @@ export const screens = {
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 416,
+      width: 689,
       height: 82,
       marks: [
         [5, 0, 73, 36],
-        [295, 43, 116, 32],
+        [568, 43, 116, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },
@@ -335,6 +425,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 485,
+      marks: [
+        [12, 28, 201, 30],
+        [90, 431, 123, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -355,46 +463,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 338,
+      height: 372,
       marks: [
         [12, 28, 201, 32],
-        [153, 290, 60, 26],
+        [153, 324, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 356,
+      height: 390,
       marks: [
         [12, 28, 201, 32],
-        [12, 301, 201, 32],
+        [12, 335, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 339,
+      height: 373,
       marks: [
         [12, 28, 201, 32],
-        [163, 290, 50, 27],
+        [163, 324, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 303,
+      height: 337,
       marks: [
         [12, 28, 201, 32],
-        [93, 249, 120, 32],
+        [93, 283, 120, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 588,
+      height: 622,
       marks: [
         [12, 28, 201, 32],
-        [12, 506, 201, 60],
+        [12, 540, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -416,14 +524,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 229,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 177, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 193,
+      marks: [
+        [12, 29, 201, 30],
+        [12, 141, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 481,
+      height: 491,
       marks: [
         [133, 28, 80, 32],
-        [115, 414, 98, 45],
+        [115, 424, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 339,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 289, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -433,6 +568,15 @@ export const screens = {
         [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 184,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 134, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -463,12 +607,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 645,
+      height: 187,
+      marks: [
+        [19, 95, 73, 36],
+        [19, 132, 73, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -481,12 +634,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 462,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 335,
@@ -497,11 +668,20 @@ export const screens = {
       ],
       labels: ["Annuler", "Coller"],
     },
+    home: {
+      width: 620,
+      height: 424,
+      marks: [
+        [89, 163, 171, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
+    },
     open: {
       width: 170,
       height: 46,
       marks: [
-        [5, 7, 79, 32],
+        [6, 7, 79, 32],
         [88, 7, 76, 32],
       ],
       labels: ["Ouvrir", "Enregistrer"],
@@ -516,11 +696,11 @@ export const screens = {
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 342,
+      width: 570,
       height: 82,
       marks: [
         [5, 0, 53, 36],
-        [260, 43, 76, 32],
+        [488, 43, 76, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },
@@ -607,6 +787,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 492,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 438, 133, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -627,46 +825,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 345,
+      height: 379,
       marks: [
         [12, 28, 201, 32],
-        [153, 297, 60, 26],
+        [153, 331, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 363,
+      height: 397,
       marks: [
         [12, 28, 201, 32],
-        [12, 308, 201, 32],
+        [12, 342, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 346,
+      height: 380,
       marks: [
         [12, 28, 201, 32],
-        [163, 297, 50, 27],
+        [163, 331, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 310,
+      height: 344,
       marks: [
         [12, 28, 201, 32],
-        [80, 256, 133, 32],
+        [80, 290, 133, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 595,
+      height: 629,
       marks: [
         [12, 28, 201, 32],
-        [12, 513, 201, 60],
+        [12, 547, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -688,14 +886,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 230,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 177, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 192,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 140, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 463,
+      height: 473,
       marks: [
         [80, 28, 133, 32],
-        [115, 395, 98, 45],
+        [115, 405, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 339,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 289, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -705,6 +930,15 @@ export const screens = {
         [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 184,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 134, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -735,12 +969,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 711,
+      height: 187,
+      marks: [
+        [19, 95, 64, 36],
+        [19, 132, 64, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -753,12 +996,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 462,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [154, 28, 59, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 449,
@@ -769,12 +1030,21 @@ export const screens = {
       ],
       labels: ["Annuler", "Coller"],
     },
+    home: {
+      width: 620,
+      height: 424,
+      marks: [
+        [78, 163, 181, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
+    },
     open: {
       width: 212,
       height: 46,
       marks: [
         [6, 7, 88, 32],
-        [98, 7, 109, 32],
+        [97, 7, 109, 32],
       ],
       labels: ["Ouvrir", "Enregistrer"],
     },
@@ -782,17 +1052,17 @@ export const screens = {
       width: 326,
       height: 46,
       marks: [
-        [6, 7, 118, 32],
+        [5, 7, 118, 32],
         [127, 7, 193, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 381,
+      width: 646,
       height: 82,
       marks: [
         [5, 0, 65, 36],
-        [267, 43, 109, 32],
+        [531, 43, 109, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },
@@ -879,6 +1149,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 485,
+      marks: [
+        [12, 28, 201, 30],
+        [92, 431, 121, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -899,46 +1187,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 338,
+      height: 372,
       marks: [
         [12, 28, 201, 32],
-        [153, 290, 60, 26],
+        [153, 324, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 356,
+      height: 390,
       marks: [
         [12, 28, 201, 32],
-        [12, 301, 201, 32],
+        [12, 335, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 339,
+      height: 373,
       marks: [
         [12, 28, 201, 32],
-        [163, 290, 50, 27],
+        [163, 324, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 303,
+      height: 337,
       marks: [
         [12, 28, 201, 32],
-        [90, 249, 123, 32],
+        [90, 283, 123, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 588,
+      height: 622,
       marks: [
         [12, 28, 201, 32],
-        [12, 506, 201, 60],
+        [12, 540, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -960,14 +1248,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 230,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 177, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 192,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 140, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 468,
+      height: 478,
       marks: [
         [110, 28, 103, 32],
-        [115, 414, 98, 32],
+        [115, 424, 98, 32],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 339,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 289, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -977,6 +1292,15 @@ export const screens = {
         [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 184,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 134, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -1007,12 +1331,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 678,
+      height: 187,
+      marks: [
+        [19, 95, 73, 36],
+        [19, 132, 73, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -1025,12 +1358,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 462,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [81, 28, 132, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 364,
@@ -1041,11 +1392,20 @@ export const screens = {
       ],
       labels: ["Annuler", "Coller"],
     },
+    home: {
+      width: 620,
+      height: 551,
+      marks: [
+        [81, 163, 186, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
+    },
     open: {
-      width: 188,
+      width: 187,
       height: 46,
       marks: [
-        [6, 7, 75, 32],
+        [5, 7, 75, 32],
         [85, 7, 97, 32],
       ],
       labels: ["Ouvrir", "Enregistrer"],
@@ -1054,17 +1414,17 @@ export const screens = {
       width: 341,
       height: 46,
       marks: [
-        [5, 7, 156, 32],
+        [6, 7, 156, 32],
         [165, 7, 171, 32],
       ],
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 373,
+      width: 641,
       height: 82,
       marks: [
         [5, 0, 79, 36],
-        [270, 43, 97, 32],
+        [539, 43, 97, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },
@@ -1151,6 +1511,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 504,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 450, 133, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -1171,46 +1549,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 357,
+      height: 391,
       marks: [
         [12, 28, 201, 32],
-        [153, 309, 60, 26],
+        [153, 343, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 374,
+      height: 408,
       marks: [
         [12, 28, 201, 32],
-        [12, 320, 201, 32],
+        [12, 354, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 358,
+      height: 392,
       marks: [
         [12, 28, 201, 32],
-        [163, 309, 50, 27],
+        [163, 343, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 322,
+      height: 356,
       marks: [
         [12, 28, 201, 32],
-        [81, 268, 132, 32],
+        [81, 302, 132, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 607,
+      height: 641,
       marks: [
         [12, 28, 201, 32],
-        [12, 525, 201, 60],
+        [12, 559, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -1232,14 +1610,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 243,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 191, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 193,
+      marks: [
+        [12, 29, 201, 30],
+        [12, 141, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 481,
+      height: 491,
       marks: [
         [103, 28, 110, 32],
-        [115, 414, 98, 45],
+        [115, 424, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 339,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 289, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -1249,6 +1654,15 @@ export const screens = {
         [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 184,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 134, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -1279,12 +1693,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 658,
+      height: 187,
+      marks: [
+        [19, 95, 88, 36],
+        [19, 132, 88, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -1297,12 +1720,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 462,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [95, 28, 118, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 454,
@@ -1312,6 +1753,15 @@ export const screens = {
         [342, 7, 107, 32],
       ],
       labels: ["Annuler", "Coller"],
+    },
+    home: {
+      width: 620,
+      height: 551,
+      marks: [
+        [84, 163, 188, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
     },
     open: {
       width: 235,
@@ -1332,11 +1782,11 @@ export const screens = {
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 435,
+      width: 729,
       height: 82,
       marks: [
         [5, 0, 67, 36],
-        [313, 43, 117, 32],
+        [607, 43, 117, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },
@@ -1423,6 +1873,24 @@ export const screens = {
       ],
       labels: ["Forme", "Hauteur"],
     },
+    brushBank: {
+      width: 226,
+      height: 494,
+      marks: [
+        [12, 28, 201, 30],
+        [85, 440, 128, 32],
+      ],
+      labels: ["Nom de la brosse", "Pression du stylet"],
+    },
+    openColors: {
+      width: 670,
+      height: 481,
+      marks: [
+        [97, 55, 229, 38],
+        [344, 417, 309, 34],
+      ],
+      labels: ["Code hexadécimal", "Appliquer la palette"],
+    },
     ellipse: {
       width: 282,
       height: 298,
@@ -1443,46 +1911,46 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 345,
+      height: 381,
       marks: [
         [12, 28, 201, 32],
-        [153, 297, 60, 26],
+        [153, 333, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
     cloneTool: {
       width: 226,
-      height: 363,
+      height: 399,
       marks: [
         [12, 28, 201, 32],
-        [12, 308, 201, 32],
+        [12, 344, 201, 32],
       ],
       labels: ["Outil", "Définir la source"],
     },
     gradientTool: {
       width: 226,
-      height: 346,
+      height: 382,
       marks: [
         [12, 28, 201, 32],
-        [163, 297, 50, 27],
+        [163, 333, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
     noiseTool: {
       width: 226,
-      height: 310,
+      height: 346,
       marks: [
         [12, 28, 201, 32],
-        [97, 256, 116, 32],
+        [97, 292, 116, 32],
       ],
       labels: ["Outil", "Matière"],
     },
     patternTool: {
       width: 226,
-      height: 597,
+      height: 633,
       marks: [
         [12, 28, 201, 32],
-        [12, 515, 201, 60],
+        [12, 551, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
     },
@@ -1504,14 +1972,41 @@ export const screens = {
       ],
       labels: ["Miroir X", "Déplacer"],
     },
+    areaBank: {
+      width: 226,
+      height: 231,
+      marks: [
+        [12, 28, 98, 32],
+        [12, 179, 201, 30],
+      ],
+      labels: ["Dilater", "Nom de la sélection"],
+    },
+    partsLibrary: {
+      width: 226,
+      height: 192,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 140, 98, 32],
+      ],
+      labels: ["Nom du composant", "Charger"],
+    },
     layersTabButton: {
       width: 226,
-      height: 472,
+      height: 482,
       marks: [
         [109, 28, 104, 32],
-        [115, 418, 98, 32],
+        [115, 428, 98, 32],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    addCorrection: {
+      width: 226,
+      height: 347,
+      marks: [
+        [24, 29, 178, 28],
+        [24, 297, 178, 28],
+      ],
+      labels: ["Teinte", "Gamma"],
     },
     sceneTab: {
       width: 226,
@@ -1521,6 +2016,15 @@ export const screens = {
         [12, 338, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    separation: {
+      width: 226,
+      height: 188,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 138, 201, 28],
+      ],
+      labels: ["Sélectionner les UV", "Opacité 3D"],
     },
     isanth: {
       width: 980,
@@ -1551,12 +2055,21 @@ export const screens = {
     },
     toolsTab: {
       width: 226,
-      height: 222,
+      height: 256,
       marks: [
         [12, 28, 201, 32],
-        [12, 168, 201, 32],
+        [12, 202, 201, 32],
       ],
       labels: ["Bibliothèque", "Vérifier le skin"],
+    },
+    auditSkin: {
+      width: 432,
+      height: 187,
+      marks: [
+        [19, 95, 84, 36],
+        [19, 132, 84, 36],
+      ],
+      labels: ["Corps", "Casque"],
     },
     prefsTab: {
       width: 226,
@@ -1569,12 +2082,30 @@ export const screens = {
     },
     shortcuts: {
       width: 226,
-      height: 478,
+      height: 456,
       marks: [
         [176, 28, 37, 24],
         [12, 424, 201, 32],
       ],
       labels: ["Crayon", "Réinitialiser les touches"],
+    },
+    layouts: {
+      width: 226,
+      height: 243,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 189, 98, 32],
+      ],
+      labels: ["Échelle de l’interface", "Charger"],
+    },
+    commandButton: {
+      width: 500,
+      height: 713,
+      marks: [
+        [15, 15, 434, 38],
+        [443, 138, 36, 34],
+      ],
+      labels: ["Rechercher une commande", "Épingler"],
     },
     editTab: {
       width: 387,
@@ -1584,6 +2115,15 @@ export const screens = {
         [286, 7, 96, 32],
       ],
       labels: ["Annuler", "Coller"],
+    },
+    home: {
+      width: 620,
+      height: 551,
+      marks: [
+        [109, 163, 123, 32],
+        [313, 195, 291, 34],
+      ],
+      labels: ["Modèle de départ", "Versions"],
     },
     open: {
       width: 154,
@@ -1604,11 +2144,11 @@ export const screens = {
       labels: ["Export pour le jeu", "Exporter"],
     },
     fileTab: {
-      width: 324,
+      width: 564,
       height: 82,
       marks: [
         [5, 0, 83, 36],
-        [249, 43, 70, 32],
+        [489, 43, 70, 32],
       ],
       labels: ["Fichier", "Enregistrer"],
     },

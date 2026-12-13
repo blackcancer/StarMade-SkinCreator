@@ -1,3 +1,5 @@
+import { folders, hidden } from "./folders.js";
+import { adjust } from "./colors.js";
 import { clone, context, surface } from "./paint.js";
 import { extract } from "./selection.js";
 import { layer } from "./project.js";
@@ -8,7 +10,11 @@ export function flatten(out, layers) {
   c.clearRect(0, 0, out.width, out.height);
   c.save();
   for (const l of layers) {
-    if (l.visible && !l.groupHidden) {
+    if (l.visible && !hidden(l)) {
+      if (l.adjust) {
+        adjust(out, l);
+        continue;
+      }
       c.globalAlpha = l.opacity / 100;
       c.globalCompositeOperation = l.blend || "source-over";
       c.drawImage(l.mask ? extract(l.canvas, l.mask) : l.canvas, 0, 0);
@@ -28,10 +34,9 @@ export function layerControls({
   let masking = null,
     source;
   const checked = new Set();
-  const members = () => stack().filter((l) => l.group === active().group);
   const targets = () => stack().filter((l) => l === active() || checked.has(l));
   function locked(layers) {
-    if (layers.some((l) => l.locked)) {
+    if (layers.some((l) => l.locked || (l.adjust && l !== masking))) {
       alert(t("Calque verrouillé"));
       return true;
     }
@@ -67,27 +72,7 @@ export function layerControls({
     masking = null;
     commit();
   };
-  $("groupLayers").onclick = () => {
-    const group = 1 + Math.max(...stack().map((l) => l.group || 0));
-    for (const l of targets()) {
-      l.group = group;
-      l.groupHidden = false;
-    }
-    checked.clear();
-    commit();
-  };
-  $("groupEye").onclick = () => {
-    const hidden = !active().groupHidden;
-    for (const l of members()) l.groupHidden = hidden;
-    commit();
-  };
-  $("ungroup").onclick = () => {
-    for (const l of members()) {
-      delete l.group;
-      delete l.groupHidden;
-    }
-    commit();
-  };
+  const tree = folders(stack, active, targets, checked, pick, commit);
   $("merge").onclick = () => {
     const layers = targets();
     if (locked(layers)) return;
@@ -117,14 +102,14 @@ export function layerControls({
       $(id).disabled = !!l.locked;
     $("delete").disabled = !!l.locked || stack().length === 1;
     $("removeMask").disabled = l.locked || !l.mask;
-    $("groupEye").disabled = $("ungroup").disabled = !l.group;
+    tree();
     $("merge").disabled = $("groupLayers").disabled = targets().length < 2;
+    $("blend").disabled = !!(l.adjust || l.locked);
     $("blend").value = l.blend || "source-over";
     for (const [id, on] of Object.entries({
       lockLayer: l.locked,
       lockAlpha: l.alphaLock,
       mask: masking,
-      groupEye: l.groupHidden,
     }))
       $(id).classList.toggle("on", !!on);
     $("maskTip").hidden = !masking;
@@ -147,6 +132,7 @@ export function layerControls({
       row.prepend(check);
       const flags = document.createElement("small");
       flags.textContent = [
+        l.folders?.map((f) => f.id).join("/"),
         l.group && "G" + l.group,
         l.locked && "🔒",
         l.alphaLock && "α",

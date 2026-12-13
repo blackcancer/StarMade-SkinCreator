@@ -4,6 +4,8 @@ export function polyline(options, apply) {
   const preview = $("pathPreview"),
     bar = $("pathActions");
   let points = [];
+  const curve = () => options().tool === "bezier";
+  const ready = () => points.length >= (curve() ? 4 : 2);
   function render(vertices) {
     preview.width = preview.height = $("atlas").width;
     const first = vertices[0];
@@ -11,7 +13,9 @@ export function polyline(options, apply) {
   }
   function sync() {
     preview.hidden = bar.hidden = !points.length;
-    $("finishPath").disabled = points.length < 2;
+    $("curveHelp").hidden = !curve();
+    $("curveHelp").nextElementSibling.hidden = $("closePath").hidden = curve();
+    $("finishPath").disabled = !ready();
     $("closePath").disabled = points.length < 3;
     if (points.length) render(points);
   }
@@ -20,7 +24,7 @@ export function polyline(options, apply) {
     sync();
   }
   function finish(close) {
-    if (points.length < 2) return;
+    if (!ready()) return;
     apply(close ? [...points, points[0]] : points);
     reset();
   }
@@ -36,11 +40,12 @@ export function polyline(options, apply) {
   return {
     reset,
     add(p) {
+      if (points.length === 4 && curve()) points.pop();
       points.push(p);
       sync();
     },
     hover(p) {
-      if (points.length) render([...points, p]);
+      if (points.length && !(curve() && ready())) render([...points, p]);
     },
     key(e) {
       if (!points.length) return false;

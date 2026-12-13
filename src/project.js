@@ -1,3 +1,5 @@
+import { validFolders } from "./folders.js";
+import { validAdjustment } from "./colors.js";
 import { t, InputError } from "./locale.js";
 import {
   SkinDocument,
@@ -61,6 +63,8 @@ export function encode({ stacks, name, archive, areas = [] }) {
         locked: l.locked,
         alphaLock: l.alphaLock,
         blend: l.blend,
+        folders: l.folders,
+        adjust: l.adjust,
         group: l.group,
         groupHidden: l.groupHidden,
       })),
@@ -96,9 +100,13 @@ export async function decode(text) {
             alphaLock,
             blend,
             group,
+            folders,
+            adjust,
             groupHidden,
           }) => {
             if (
+              !validFolders(folders) ||
+              !validAdjustment(adjust) ||
               typeof visible !== "boolean" ||
               !Number.isInteger(opacity) ||
               opacity < 0 ||
@@ -129,6 +137,8 @@ export async function decode(text) {
               alphaLock,
               blend,
               group,
+              folders,
+              adjust,
               groupHidden,
             };
           },

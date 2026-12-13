@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.7.0
+# Recette du 13 décembre 2026 · SkinCreator 0.8.0
 
-La [matrice de recette](qol.md) relie les 40 évolutions à leurs contrôles.
+La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les vingt modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 1 969/1 969 lignes, 730/730 branches, 424/424 fonctions et 2 236/2 236 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 28 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 3 095/3 095 lignes, 1 163/1 163 branches, 667/667 fonctions et 3 477/3 477 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,16 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+
+## Deux intérieurs issus des blueprints
+
+Le build avec StarMade-3D extrait 1 156 blocs et 13 éclairages dans la soute de l’Isanth Type-PNR-25-B, puis 960 blocs et 17 éclairages dans la salle commerciale centrale de Trade Outpost. Le point de pose de la station se trouve près du comptoir, à côté du puits central. Le moteur conserve six sources lumineuses par salle. La géométrie des accessoires, les matériaux et les ombres restent approximatifs.
+
+Le test de géométrie contrôle les UV, le sol sous les pieds, les sources blanches et les teintes des éclairages. Le test du modèle compare les scènes de jour et de nuit, le retour au studio et la conservation du document. La recette HTTPS mesure la luminosité d’une zone du torse dans chaque intérieur à 100 % et à 10 %.
+
+## Dessin, documents et stockage
+
+Les tests de pression injectent des événements de stylet. L’écriture directe utilise un sélecteur et un flux de test, avec vérification du téléchargement de secours. Une deuxième fenêtre écrit dans le stockage local pour contrôler l’alerte de conflit. Les essais incluent la reprise des anciens projets, les dossiers imbriqués et la relecture des archives de variantes. Les tests de suppression ciblent la copie manuelle dans IndexedDB pour distinguer cette opération de la rotation des sauvegardes.
 
 ## Ergonomie et navigateurs
 
@@ -24,9 +34,9 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 240 libellés, des 27 rubriques et des 62 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 162 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
-- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 162 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- Six traductions pour chacun des 325 libellés, des 40 rubriques et des 94 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 240 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 240 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
 - `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
 - `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
 - Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.

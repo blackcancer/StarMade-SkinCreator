@@ -1,3 +1,9 @@
+import { documents } from "./documents.js";
+import { commands } from "./commands.js";
+import { folders } from "./folders.js";
+import { colors } from "./colors.js";
+import { brushes } from "./brushes.js";
+import { gestures } from "./gestures.js";
 import { mapping } from "./mapping.js";
 import { interiors } from "./interiors.js";
 import { studio } from "./studio.js";
@@ -61,6 +67,7 @@ try {
   const state = () => page.evaluate(() => localStorage.getItem("skin-v1"));
   const initial = await state();
   await manual(page);
+  console.log("manual OK");
   await page.selectOption("#locale", "de");
   assert.equal(await page.textContent("#head").then((s) => s.trim()), "Helm");
   assert.equal(await state(), initial);
@@ -79,7 +86,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 30);
+    assert.equal(await page.locator("#topics button").count(), 40);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -367,8 +374,11 @@ try {
   await click("new");
   await ready();
   await controls(page);
+  console.log("controls OK");
   await details(page);
+  console.log("details OK");
   await advanced(page);
+  console.log("advanced OK");
   await page.evaluate(() => {
     const native = HTMLCanvasElement.prototype.toDataURL;
     HTMLCanvasElement.prototype.toDataURL = () => "bad";
@@ -377,10 +387,27 @@ try {
   });
   await msg(/Format invalide/);
   await model(page);
+  console.log("model OK");
   await studio(page);
+  console.log("studio OK");
   await mapping(page);
+  console.log("mapping OK");
+  await gestures(page);
+  console.log("gestures OK");
+  await brushes(page);
+  console.log("brushes OK");
+  await colors(page);
+  console.log("colors OK");
+  await folders(page);
+  console.log("folders OK");
+  await commands(page);
+  console.log("commands OK");
+  await documents(page);
+  console.log("documents OK");
   await workspace(page);
+  console.log("workspace OK");
   await regions(page);
+  console.log("regions OK");
   assert.equal(
     await page.evaluate(async () =>
       (await import("/raster.js")).verifyRaster(),
@@ -421,6 +448,13 @@ try {
   assert.equal(await page.inputValue("#name"), "Test 41");
   assert.ok(await page.isDisabled("#solid"));
   assert.equal(await page.inputValue("#locale"), "de");
+  await click("fileTab");
+  await click("newTab");
+  await ready();
+  await click("compareTabs");
+  assert.ok(await page.isHidden("#poseA"));
+  assert.ok(await page.isVisible("#mapB"));
+  await click("pairClose");
   await click("prefsTab");
   await click("pin");
   await page.waitForFunction(() =>
@@ -431,6 +465,7 @@ try {
   await page.addInitScript(() => {
     const read = Storage.prototype.getItem;
     Storage.prototype.getItem = function (key) {
+      if (key === "skin-Brush") return "corrupt";
       if (key === "skin-palette" || key === "skin-layout") return "broken";
       if (key === "starmade-skincreator.locale") throw Error("blocked");
       return read.call(this, key);
@@ -451,6 +486,11 @@ try {
   await value("hex", "#ac12da");
   await click("addColor");
   await msg(/Palette/);
+  await page.evaluate(() => {
+    document.querySelector("#brushName").value = "Test";
+    document.querySelector("#saveBrush").click();
+  });
+  await msg(/indisponible/);
   await value("name", "Test quota");
   assert.match(await page.textContent("#status"), /plein/);
   await click("prefsTab");
@@ -469,6 +509,13 @@ try {
   await click("versions");
   await page.waitForSelector("#shelf", { state: "hidden" });
   await msg(/indisponible/);
+  await click("fileTab");
+  await click("home");
+  await page.waitForFunction(() =>
+    document.querySelector("#message").textContent.includes("indisponible"),
+  );
+  await msg(/indisponible/);
+  await click("homeClose");
   total.merge(await page.evaluate(() => window.__coverage__));
   assert.deepEqual(errors, []);
   report(total.toJSON());

@@ -1,3 +1,4 @@
+import { bank } from "./presets.js";
 import { t } from "./locale.js";
 const $ = (id) => document.getElementById(id);
 const main = document.querySelector("main");
@@ -17,7 +18,32 @@ export function workspace(tools, refresh, alert) {
       alert(t("Stockage indisponible"));
     }
   }
+  bank(
+    "Layout",
+    alert,
+    () => {
+      const { keys, cameras, ...layout } = settings;
+      return structuredClone(layout);
+    },
+    (layout) => {
+      settings = {
+        ...structuredClone(layout),
+        keys: settings.keys,
+        cameras: settings.cameras,
+      };
+      apply();
+      save();
+    },
+  );
+  $("uiScale").onchange = () => {
+    settings.scale = $("uiScale").value;
+    apply();
+    save();
+  };
   function apply() {
+    $("uiScale").value = settings.scale || "100";
+    document.body.style.zoom = $("uiScale").value / 100;
+    document.body.style.height = 10000 / $("uiScale").value + "dvh";
     main.classList.toggle("swap", !!settings.swap);
     main.classList.toggle("collapsed", !!settings.collapsed);
     for (const id of ["panel", "studio"]) {

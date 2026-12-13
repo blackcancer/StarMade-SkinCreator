@@ -261,6 +261,27 @@ export async function sceneView(canvas, maps) {
       camera.position.fromArray(direction).normalize().multiplyScalar(distance);
       controls.update();
     },
+    capture(images) {
+      const old = textures.map((tex) => tex.image);
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+      const size = 640 / renderer.getPixelRatio();
+      renderer.setSize(size, size, false);
+      function swap(list) {
+        textures.forEach((tex, i) => {
+          tex.image = list[i];
+          tex.needsUpdate = true;
+        });
+        render();
+      }
+      try {
+        swap(images);
+        return canvas.toDataURL();
+      } finally {
+        swap(old);
+        resize();
+      }
+    },
     thumbnail() {
       const small = document.createElement("canvas");
       small.width = small.height = 128;

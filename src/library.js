@@ -35,6 +35,10 @@ async function storage(operation) {
     db.close();
   }
 }
+export async function recent() {
+  const rows = await storage((store) => request(store.getAll()));
+  return rows.reverse().slice(0, 8);
+}
 async function render(text, index) {
   const p = await decode(text);
   const canvas = surface(sizes[index]);

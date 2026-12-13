@@ -50,7 +50,7 @@ export async function regions(page) {
   await dims("64 × 44");
   await click("shrinkArea");
   await dims("60 × 40");
-  await page.locator("#selectPane summary").click();
+  await page.locator("#selectPane #areaBank").click();
   await click("saveArea");
   assert.ok(
     await $("areaName").evaluate((el) => el === document.activeElement),

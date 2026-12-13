@@ -99,9 +99,23 @@ export async function workspace(page) {
   await page.locator("#cards .restore").first().click();
   await page.waitForFunction(() => !document.body.inert);
   assert.equal(await page.inputValue("#name"), name);
-  await page.evaluate(() => {
+  await page.evaluate(async () => {
+    // Recovery pruning also calls delete. Abort only the manual card transaction.
+    const manualId = await new Promise((resolve, reject) => {
+      const req = indexedDB.open("skincreator");
+      req.onerror = reject;
+      req.onsuccess = () => {
+        const db = req.result;
+        const rows = db.transaction("skins").objectStore("skins").getAll();
+        rows.onsuccess = () =>
+          resolve(rows.result.find((entry) => entry.manual).id);
+        rows.onerror = reject;
+        db.close();
+      };
+    });
     const original = IDBObjectStore.prototype.delete;
     IDBObjectStore.prototype.delete = function (key) {
+      if (key !== manualId) return original.call(this, key);
       IDBObjectStore.prototype.delete = original;
       const r = original.call(this, key);
       this.transaction.abort();
@@ -110,6 +124,7 @@ export async function workspace(page) {
   });
   await click("library");
   await page.locator("#cards .remove").first().click();
+  await $("shelf").waitFor({ state: "hidden" });
   await page.waitForFunction(() =>
     document.querySelector("#message").textContent.includes("indisponible"),
   );

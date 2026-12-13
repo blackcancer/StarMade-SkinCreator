@@ -10,6 +10,7 @@ const normalize = (text) =>
 const index = () => languages.indexOf($("locale").value);
 const chapters = {
   split: "",
+  home: "Accueil",
   fileTab: "Fichier",
   open: "",
   game: "",
@@ -19,6 +20,8 @@ const chapters = {
   flat: "",
   paintTab: "Peinture",
   pick: "Palette et pipette",
+  openColors: "Palettes",
+  brushBank: "Brosses enregistrées",
   fill: "",
   ellipse: "Formes géométriques",
   polyline: "Polyligne",
@@ -28,15 +31,22 @@ const chapters = {
   patternTool: "Motifs",
   selectTab: "Sélection",
   lasso: "Transformation",
+  areaBank: "Sélections nommées",
+  partsLibrary: "Composants",
   pen: "",
   layersTabButton: "Groupes, masques et fusion",
+  addCorrection: "Calque de réglage",
   emit: "",
   sceneTab: "Personnage",
+  separation: "Vue éclatée",
   isanth: "Soute · Isanth",
   outpost: "Salle · Trade Outpost",
   cameraSlot: "Caméra",
   toolsTab: "Bibliothèque et historique",
   prefsTab: "Paramètres",
+  commandButton: "Commandes",
+  layouts: "Espaces de travail",
+  auditSkin: "Diagnostic",
   shortcuts: "Raccourcis",
   reset: "",
 };
@@ -52,7 +62,14 @@ function label(el) {
       .filter((node) => node.nodeType === Node.TEXT_NODE)
       .map((node) => node.textContent)
       .join(" ");
-  return (el.title || el.getAttribute("aria-label") || text || el.textContent)
+  return (
+    el.title ||
+    el.dataset.tipLabel ||
+    el.getAttribute("aria-label") ||
+    el.placeholder ||
+    text ||
+    el.textContent
+  )
     .trim()
     .replace(/\s+/gu, " ");
 }
@@ -232,7 +249,7 @@ export function installGuide(shortcuts) {
     $("keys").hidden = id !== "shortcuts";
     const go = $("try");
     const room = ["isanth", "outpost"].includes(id);
-    const scene = room || id === "cameraSlot";
+    const scene = room || id === "cameraSlot" || id === "separation";
     const target = scene ? $("sceneTab") : $(id);
     go.textContent = t(
       { game: "Export pour le jeu", open: "Ouvrir", reset: "Recentrer (R)" }[
@@ -243,6 +260,12 @@ export function installGuide(shortcuts) {
     go.onclick = () => {
       dialog.close();
       const pane = {
+        layouts: "prefsTab",
+        areaBank: "selectTab",
+        partsLibrary: "selectTab",
+        brushBank: "paintTab",
+        addCorrection: "layersTabButton",
+        auditSkin: "toolsTab",
         shortcuts: "prefsTab",
         lasso: "selectTab",
         fill: "paintTab",
@@ -254,13 +277,17 @@ export function installGuide(shortcuts) {
         ellipse: "paintTab",
       }[id];
       if (pane) $(pane).click();
-      target.click();
+      if (target.matches("summary")) {
+        target.parentElement.open = true;
+        target.scrollIntoView({ block: "center" });
+      } else if (id === "addCorrection") target.focus();
+      else target.click();
       if (room) {
         $("solid").click();
         $("reset").click();
         $("lighting").value = id;
         $("lighting").onchange();
-      } else if (id === "cameraSlot") $("cameraSlot").focus();
+      } else if (scene) $(id).focus();
     };
     $("manualReader").scrollTop = 0;
   }

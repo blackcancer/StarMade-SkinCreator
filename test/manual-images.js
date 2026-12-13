@@ -36,7 +36,9 @@ try {
             if (!rect.width || !rect.height) throw Error(selector);
             return rect;
           });
-          const panel = document.querySelector(selectors[0]).closest("aside");
+          const panel = document
+            .querySelector(selectors[0])
+            .closest("aside,dialog");
           const bounds = panel?.getBoundingClientRect();
           const stage = document
             .getElementById("stage")
@@ -71,15 +73,27 @@ try {
             Math.ceil(Math.max(...rects.map((r) => r.bottom))) + 22,
           );
           const clip =
-            selectors[0] === "#model" ||
-            (selectors[0] === "#light" && id !== "reset")
+            panel?.tagName === "DIALOG"
               ? {
-                  x: stage.x,
-                  y: stage.y,
-                  width: stage.width,
-                  height: stage.height,
+                  x: bounds.x,
+                  y: bounds.y,
+                  width: bounds.width,
+                  height: bounds.height,
                 }
-              : { x: left, y: top, width: right - left, height: bottom - top };
+              : selectors[0] === "#model" ||
+                  (selectors[0] === "#light" && id !== "reset")
+                ? {
+                    x: stage.x,
+                    y: stage.y,
+                    width: stage.width,
+                    height: stage.height,
+                  }
+                : {
+                    x: left,
+                    y: top,
+                    width: right - left,
+                    height: bottom - top,
+                  };
           return {
             clip,
             marks: rects.map((r) =>
@@ -89,10 +103,13 @@ try {
         },
         { selectors, id },
       );
-      await page.screenshot({ path: dir + "/" + id + ".png", clip });
+      const png = await page.screenshot({
+        path: dir + "/" + id + ".png",
+        clip,
+      });
       screens[lang][id] = {
-        width: clip.width,
-        height: clip.height,
+        width: png.readUInt32BE(16),
+        height: png.readUInt32BE(20),
         marks,
         labels: labels.split("|"),
       };
@@ -123,6 +140,23 @@ try {
     await page.selectOption("#brushShape", "custom");
     await shot("paintTab", "Forme|Hauteur", "#brushShape", "#ratio");
     await page.selectOption("#brushShape", "round");
+    await click("brushBank");
+    await shot(
+      "brushBank",
+      "Nom de la brosse|Pression du stylet",
+      "#brushName",
+      "#pressure",
+    );
+    await click("brushBank");
+    await click("openColors");
+    await click("extractColors");
+    await shot(
+      "openColors",
+      "Code hexadécimal|Appliquer la palette",
+      "#labHex",
+      "#mapColors",
+    );
+    await click("labClose");
     await shot("ellipse", "Ligne|Rectangle", "#line", "#rect");
     await click("flat");
     await click("polyline");
@@ -158,14 +192,41 @@ try {
     await click("selectTab");
     await shot("selectTab", "Rectangle|Tolérance", "#marquee", "#tolerance");
     await shot("lasso", "Miroir X|Déplacer", "#flipX", "#moveArea");
+    await click("areaBank");
+    await shot(
+      "areaBank",
+      "Dilater|Nom de la sélection",
+      "#expandArea",
+      "#areaName",
+    );
+    await click("areaBank");
+    await click("partsLibrary");
+    await page.locator("#removePart").scrollIntoViewIfNeeded();
+    await shot(
+      "partsLibrary",
+      "Nom du composant|Charger",
+      "#partName",
+      "#loadPart",
+    );
+    await click("partsLibrary");
     await click("layersTabButton");
     await shot("layersTabButton", "Fusion|Fusionner", "#blend", "#merge");
+    await click("addCorrection");
+    await shot("addCorrection", "Teinte|Gamma", "#toneHue", "#gamma");
+    await click("delete");
     await click("sceneTab");
     await shot(
       "sceneTab",
       "Éclairage|Parties du corps",
       "#lighting",
       "#parts3d",
+    );
+    await page.locator("#ghost").scrollIntoViewIfNeeded();
+    await shot(
+      "separation",
+      "Sélectionner les UV|Opacité 3D",
+      "#selectPart",
+      "#ghost",
     );
     for (const id of ["isanth", "outpost"]) {
       await page.selectOption("#lighting", id);
@@ -186,6 +247,14 @@ try {
       "#library",
       "#validate",
     );
+    await click("auditSkin");
+    await shot(
+      "auditSkin",
+      "Corps|Casque",
+      "#auditRows tr:first-child td:first-child",
+      "#auditRows tr:last-child td:first-child",
+    );
+    await click("auditClose");
     await click("prefsTab");
     await shot(
       "prefsTab",
@@ -193,12 +262,32 @@ try {
       "#full",
       "#restoreLayout",
     );
+    await page
+      .locator("#resetKeys")
+      .evaluate((el) => el.scrollIntoView({ block: "end" }));
     await shot(
       "shortcuts",
       "Crayon|Réinitialiser les touches",
       "#key-pen",
       "#resetKeys",
     );
+    await click("layouts");
+    await page.locator("#removeLayout").scrollIntoViewIfNeeded();
+    await shot(
+      "layouts",
+      "Échelle de l’interface|Charger",
+      "#uiScale",
+      "#loadLayout",
+    );
+    await click("layouts");
+    await click("commandButton");
+    await shot(
+      "commandButton",
+      "Rechercher une commande|Épingler",
+      "#commandQuery",
+      "#commandList>div:nth-child(3)>button:last-child",
+    );
+    await click("closeCommands");
     await click("editTab");
     await shot(
       "editTab",
@@ -207,6 +296,15 @@ try {
       '[data-command="pasteArea"]',
     );
     await click("fileTab");
+    await click("home");
+    await page.waitForSelector("#recentProjects button");
+    await shot(
+      "home",
+      "Modèle de départ|Versions",
+      "#template",
+      "#homeRecovery",
+    );
+    await click("homeClose");
     await shot("open", "Ouvrir|Enregistrer", "#open", "#save");
     await shot("game", "Export pour le jeu|Exporter", "#game", "#export");
     await shot("fileTab", "Fichier|Enregistrer", "#fileTab", "#save");

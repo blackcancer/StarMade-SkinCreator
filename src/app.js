@@ -1,3 +1,8 @@
+import { documents } from "./documents.js";
+import { commandTools } from "./commands.js";
+import { hidden } from "./folders.js";
+import { colorLab } from "./colors.js";
+import { brushes } from "./presets.js";
 import { regionTools, combine } from "./regions.js";
 import { region } from "./paint.js";
 import { installGuide } from "./manual.js";
@@ -323,6 +328,9 @@ function panel() {
   $("add").disabled = $("duplicate").disabled = stack().length >= 32;
   $("opacity").value = active().opacity;
   layerUI.sync();
+  lab.update($("add").disabled);
+  docs.sync();
+  commands.pins();
   syncControls();
   $("compare").disabled = $("history").disabled = !history.length;
   $("undo").disabled = !history.length;
@@ -357,6 +365,7 @@ const schedule = library({
 });
 function persist() {
   schedule();
+  if (docs.conflict()) return;
   $("validation").textContent = "";
   try {
     localStorage.setItem(key, current);
@@ -506,6 +515,7 @@ async function replace(file) {
       remember();
       future = [];
       index = 0;
+      docs.detach();
       load(p);
     }
   } catch (error) {
@@ -810,6 +820,8 @@ function updateTools() {
   $("textureNoise").hidden = id !== "noise";
   $("stamps").hidden = $("patterns").hidden = id !== "pattern";
   $("corners").hidden = id !== "polygon";
+  $("stampOptions").hidden = id !== "stamp";
+  $("typeOptions").hidden = id !== "text";
   $("cloneOptions").hidden = id !== "clone";
   $("toolName").textContent =
     $("brushTool").selectedOptions[0]?.textContent || $(id).textContent;
@@ -844,7 +856,25 @@ for (const [id, icon, label, shortcut] of tools) {
 }
 action("sample", () => select("pick"));
 ribbon();
+const commands = commandTools(message);
 const syncControls = controls();
+brushes(message, select);
+const lab = colorLab({
+  color,
+  alert: message,
+  current: () => maps[index],
+  download,
+  active,
+  preview,
+  commit,
+  add: (adjust) => {
+    const item = layer(surface(sizes[index]));
+    item.adjust = adjust;
+    item.label = t(adjust.palette ? "Palettes" : "Calque de réglage");
+    stack().splice(++selected, 0, item);
+    commit();
+  },
+});
 let zoom = 1,
   dx = 0,
   dy = 0,
@@ -976,10 +1006,26 @@ function pathPoints(p, last) {
     };
   });
 }
-let drag, source;
+let drag, source, temporaryTool;
+function gesturePoints(p, last, e) {
+  const points = pathPoints(p, last);
+  for (const q of points) {
+    if (e.pointerType === "pen" && e.pressure > 0) q.force = e.pressure;
+    if (["rect", "ellipse", "line"].includes(tool)) {
+      q.shift = e.shiftKey;
+      q.center = e.altKey;
+    }
+  }
+  return points;
+}
 function options() {
   return {
     tool,
+    image: $("stampPreview"),
+    text: $("lettering").value,
+    font: $("typeface").value,
+    bold: $("boldText").checked,
+    pressure: $("pressure").value,
     size: number("size"),
     alpha: number("alpha") / 100,
     color: $("color").value,
@@ -1010,10 +1056,11 @@ function startPaint(p, vertices) {
   if ($("dual").checked && !layerUI.masking())
     destinations.push(project.stacks[index ^ 1].at(-1));
   if (layerUI.locked(destinations)) return;
-  if (destinations.some((d) => !d.visible || d.groupHidden)) {
+  if (destinations.some((d) => !d.visible || hidden(d))) {
     message(t("Calque masqué"));
     return;
   }
+  lab.use($("color").value);
   const brushes = destinations.map((target) => {
     const o = options();
     o.vertices = vertices;
@@ -1060,7 +1107,7 @@ function hover(p, flat) {
     o.selection = null;
     o.protection = null;
   }
-  if (!["pen", "pattern"].includes(tool)) {
+  if (!["pen", "pattern", "text", "stamp"].includes(tool)) {
     o.tool = "pen";
     o.color = "#5efcff";
   }
@@ -1083,6 +1130,7 @@ for (const id of ["model", "paper"]) {
   el.oncontextmenu = (e) => e.preventDefault();
   el.onpointerdown = (e) => {
     if (drag) return;
+    if (temporaryTool) temporaryTool.used = true;
     clearImprint();
     if (
       tool === "clone" &&
@@ -1094,7 +1142,7 @@ for (const id of ["model", "paper"]) {
     }
     if (e.button !== 0 || tool === "hand") {
       if (flat) {
-        drag = { pan: true };
+        drag = { pan: true, x: e.clientX, y: e.clientY };
         el.setPointerCapture(e.pointerId);
       }
       return;
@@ -1106,13 +1154,18 @@ for (const id of ["model", "paper"]) {
     const p = locate(flat, e);
     if (!p) return;
     if (p.i !== index) choose(p.i);
-    if (tool === "pick" || (e.altKey && !selectionTools.includes(tool))) {
+    if (
+      tool === "pick" ||
+      (e.altKey &&
+        !selectionTools.includes(tool) &&
+        !["rect", "ellipse", "line"].includes(tool))
+    ) {
       const [r, g, b] = ctx(maps[index]).getImageData(p.x, p.y, 1, 1).data;
       color("#" + (0x1000000 + r * 65536 + g * 256 + b).toString(16).slice(1));
       if (!e.altKey) select("pen");
       return;
     }
-    if (tool === "polyline") {
+    if (tool === "polyline" || tool === "bezier") {
       path.add(p);
       return;
     }
@@ -1133,18 +1186,32 @@ for (const id of ["model", "paper"]) {
       selection.set(drag.area(p));
       return;
     }
+    if (tool === "stamp" && !$("stampPreview").naturalWidth) {
+      message(t("Tampon PNG"));
+      return;
+    }
+    if (tool === "text" && !$("lettering").value) {
+      $("lettering").focus();
+      return;
+    }
     if (tool === "clone" && !source) {
       message(t("Définir la source"));
       return;
     }
     const draw = startPaint(p);
     if (!draw) return;
-    draw(pathPoints(p, null));
-    if (tool === "fill" || tool === "replace") {
+    draw(gesturePoints(p, null, e));
+    if (["fill", "replace", "stamp", "text"].includes(tool)) {
       commit();
       return;
     }
-    drag = { draw, last: p, x: e.clientX, y: e.clientY };
+    drag = {
+      draw,
+      last: p,
+      x: e.clientX,
+      y: e.clientY,
+      lag: shapes.includes(tool) ? 0 : number("stabilize") / 100,
+    };
     el.setPointerCapture(e.pointerId);
     preview();
   };
@@ -1156,6 +1223,15 @@ for (const id of ["model", "paper"]) {
       return;
     }
     if (!flat && e.buttons === 2) return;
+    if (drag?.lag && e.buttons) {
+      const blend = (v, last) => v + (last - v) * drag.lag;
+      e = {
+        clientX: blend(e.clientX, drag.x),
+        clientY: blend(e.clientY, drag.y),
+        pointerType: e.pointerType,
+        pressure: e.pressure,
+      };
+    }
     const p = locate(flat, e);
     const cursor = $("cursor");
     cursor.hidden = !p || p.i !== index || tool === "hand";
@@ -1205,12 +1281,21 @@ for (const id of ["model", "paper"]) {
       const last = drag.last;
       hit.join =
         flat || (last && Math.hypot(last.x - hit.x, last.y - hit.y) < 12);
-      drag.draw(pathPoints(hit, last));
+      drag.draw(gesturePoints(hit, last, e));
       drag.last = hit;
     }
     drag.x = e.clientX;
     drag.y = e.clientY;
     preview();
+  };
+  el.onpointerup = (e) => {
+    if (drag?.lag) el.onpointermove(e);
+    if (
+      drag?.pan &&
+      e.button === 2 &&
+      Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 4
+    )
+      commands.texture(e.clientX, e.clientY, selection.get());
   };
   el.onlostpointercapture = () => {
     if (drag?.draw) commit();
@@ -1237,6 +1322,11 @@ document.onkeydown = (e) => {
   if (path.key(e)) return;
   const k = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
+    if (k === "k") {
+      e.preventDefault();
+      $("commandButton").click();
+      return;
+    }
     const areaCommand = {
       a: "areaAll",
       i: "invertArea",
@@ -1254,8 +1344,39 @@ document.onkeydown = (e) => {
     }
     return;
   }
+  if (k === " " || k === tools.find((row) => row[0] === "erase")[3]) {
+    e.preventDefault();
+    if (!temporaryTool) {
+      temporaryTool = { key: k, previous: tool, start: performance.now() };
+      select(k === " " ? "hand" : "erase");
+    }
+    return;
+  }
+  if (
+    k === "tab" &&
+    (!e.target.closest("button") || e.target.closest("#tools"))
+  ) {
+    e.preventDefault();
+    $("focusMode").click();
+    return;
+  }
+  if (k === "q" && !bindings.some((row) => row[3] === k))
+    $("radialButton").click();
   if (k === resetKey[3]) $("reset").click();
   for (const [id, , , shortcut] of tools) if (shortcut === k) select(id);
+};
+function releaseTool() {
+  const held = temporaryTool;
+  temporaryTool = null;
+  if (
+    held &&
+    (held.key === " " || held.used || performance.now() - held.start > 300)
+  )
+    select(held.previous);
+}
+window.addEventListener("blur", releaseTool);
+document.onkeyup = (e) => {
+  if (e.key.toLowerCase() === temporaryTool?.key) releaseTool();
 };
 document.body.inert = true;
 decorate();
@@ -1274,6 +1395,26 @@ try {
   $("solid").disabled = $("split").disabled = $("uv").disabled = true;
   message(t("3D indisponible · édition 2D active"));
 }
+const docs = documents({
+  read: () => ({ project, current, history, future, index, selected }),
+  activate(tab) {
+    history = tab.history;
+    future = tab.future;
+    index = tab.index;
+    load(tab.project);
+    selected = tab.selected;
+    panel();
+  },
+  download,
+  alert: message,
+  view,
+  selection,
+  insert(item) {
+    if (stack().length >= 32) return message(t("Maximum 32 calques"));
+    stack().splice(++selected, 0, item);
+    commit();
+  },
+});
 new ResizeObserver(fit).observe($("paper"));
 select("pen");
 try {

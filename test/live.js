@@ -1,3 +1,5 @@
+import { screens } from "../src/screens.js";
+import { PNG } from "pngjs";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
 import { readFile, mkdir } from "node:fs/promises";
@@ -31,6 +33,40 @@ try {
   assert.equal(await page.locator("#studioTabs button").count(), 10);
   assert.equal(await page.locator("header button").count(), 0);
   await page.screenshot({ path: ".tmp/live.png" });
+  for (const [lang, pages] of Object.entries(screens)) {
+    for (const name of Object.keys(pages)) {
+      const path = "manual/" + lang + "/" + name + ".png";
+      const result = await page.request.get(new URL(path, page.url()).href);
+      assert.equal(result.status(), 200);
+      assert.match(result.headers()["content-type"], /^image\/png/);
+      assert.ok(
+        (await result.body()).equals(await readFile("dist/" + path)),
+        path,
+      );
+    }
+  }
+  await page.click("#sceneTab");
+  await page.mouse.move(0, 0);
+  const model = page.locator("#model");
+  const torso = async () => {
+    const { width, height, data } = PNG.sync.read(await model.screenshot());
+    let sum = 0;
+    for (let y = Math.floor(height * 0.42); y < height * 0.5; y++)
+      for (let x = Math.floor(width * 0.48); x < width * 0.52; x++) {
+        const i = (y * width + x) * 4;
+        sum += data[i] + data[i + 1] + data[i + 2];
+      }
+    return sum;
+  };
+  for (const room of ["isanth", "outpost"]) {
+    await page.selectOption("#lighting", room);
+    await model.screenshot({ path: ".tmp/live-" + room + ".png" });
+    const lit = await torso();
+    await page.fill("#power", "10");
+    assert.ok(lit > (await torso()), room + " torso responds to lighting");
+    await page.fill("#power", "100");
+  }
+  await page.selectOption("#lighting", "studio");
   await page.click("#fileTab");
   await page.waitForSelector("#open");
   await page.screenshot({ path: ".tmp/live-file.png" });
@@ -46,7 +82,7 @@ try {
   await page.selectOption("#locale", "fr");
   await page.click("#helpTab");
   await page.click("#help");
-  assert.equal(await page.locator("#topics button").count(), 30);
+  assert.equal(await page.locator("#topics button").count(), 40);
   assert.ok((await page.locator("#references button").count()) >= 100);
   await page.locator("#illustration").evaluate((el) => el.decode());
   await page.screenshot({ path: ".tmp/live-guide.png" });

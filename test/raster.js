@@ -1,3 +1,4 @@
+import { defaults, validAdjustment } from "../src/colors.js";
 import { zipSync, unzipSync } from "fflate";
 import { Vector2, Vector3, Line3 } from "three";
 import { bounds, selectionEditor } from "../src/selection.js";
@@ -36,6 +37,102 @@ export async function verifyRaster() {
     color: "#ff0000",
     alpha: 1,
   };
+  {
+    const from = { x: 14, y: 14 },
+      to = { x: 20, y: 16, shift: true, center: true };
+    const square = surface(n);
+    stroke(square, { ...opt, tool: "rect" }, from)([to]);
+    check(
+      pixel(square, 8, 8)[3] &&
+        pixel(square, 20, 20)[3] &&
+        !pixel(square, 14, 14)[3],
+      "Alt + Shift rectangle",
+    );
+    const reverse = surface(n);
+    stroke(
+      reverse,
+      { ...opt, tool: "rect" },
+      from,
+    )([{ x: 12, y: 8, shift: true }]);
+    check(
+      pixel(reverse, 8, 8)[3] &&
+        pixel(reverse, 14, 14)[3] &&
+        !pixel(reverse, 12, 10)[3],
+      "Square drawn toward upper left",
+    );
+    const print = surface(n);
+    stroke(
+      print,
+      { ...opt, tool: "stamp", image: new Image(), size: 12 },
+      from,
+    )([from]);
+    check(
+      !context(print).getImageData(0, 0, n, n).data.some(Boolean),
+      "Unloaded stamp leaves the texture untouched",
+    );
+    stroke(
+      print,
+      {
+        ...opt,
+        tool: "text",
+        text: "A",
+        font: "sans-serif",
+        bold: false,
+        size: 16,
+      },
+      from,
+    )([from]);
+    check(
+      context(print)
+        .getImageData(0, 0, n, n)
+        .data.some((v, i) => i % 4 === 3 && v > 0),
+      "Regular lettering paints the texture",
+    );
+    for (const [x, y, px, py] of [
+      [22, 15, 22, 14],
+      [18, 10, 18, 10],
+      [14, 20, 14, 20],
+    ]) {
+      const c = surface(n);
+      stroke(c, { ...opt, tool: "line" }, from)([{ x, y, shift: true }]);
+      check(pixel(c, px, py)[3], "45 degree line");
+    }
+    const ellipse = surface(n);
+    stroke(
+      ellipse,
+      { ...opt, tool: "ellipse" },
+      from,
+    )([{ x: 20, y: 17, center: true }]);
+    check(
+      pixel(ellipse, 8, 14)[3] && pixel(ellipse, 14, 11)[3],
+      "Centered oval",
+    );
+    const curve = surface(n);
+    stroke(
+      curve,
+      {
+        ...opt,
+        tool: "bezier",
+        vertices: [
+          { x: 2, y: 22 },
+          { x: 2, y: 2 },
+          { x: 22, y: 2 },
+          { x: 22, y: 22 },
+        ],
+      },
+      from,
+    )([from]);
+    check(pixel(curve, 12, 7)[3] && !pixel(curve, 12, 22)[3], "Cubic midpoint");
+    for (const pressure of ["size", "alpha", "both"]) {
+      const c = surface(n);
+      stroke(c, { ...opt, size: 8, pressure }, from)([{ ...from, force: 0.5 }]);
+      check(
+        pixel(c, 14, 14)[3] === (pressure === "size" ? 255 : 128),
+        "Stylus alpha",
+      );
+      check(!!pixel(c, 10, 14)[3] === (pressure === "alpha"), "Stylus radius");
+    }
+  }
   const point = { x: 2, y: 8 };
   const thin = surface(n);
   stroke(
@@ -124,6 +221,33 @@ export async function verifyRaster() {
   top.groupHidden = true;
   flatten(out, [base, top]);
   check(pixel(out, 0, 0)[2] === 128, "Group visibility");
+  const mod = {
+    ...top,
+    groupHidden: false,
+    adjust: { ...defaults, brightness: 0.0, gamma: 200 },
+  };
+  flatten(out, [base, mod]);
+  check(
+    pixel(out, 4, 4)[0] === 181 && pixel(out, 20, 20)[0] === 128,
+    "Masked gamma",
+  );
+  mod.adjust = { palette: ["#ff0000", "#000000"] };
+  flatten(out, [base, mod]);
+  check(
+    pixel(out, 4, 4)[0] === 255 && pixel(out, 4, 4)[1] === 0,
+    "Nearest palette entry",
+  );
+  flatten(out, [mod]);
+  check(pixel(out, 4, 4)[3] === 0, "Transparent adjustment");
+  for (const a of [
+    null,
+    {},
+    { ...defaults, gamma: 0 },
+    { ...defaults, gamma: 900 },
+    { palette: [] },
+    { palette: Array(257).fill("#123456") },
+  ])
+    check(!validAdjustment(a), "Reject invalid filter");
   const alpha = clone(canvas);
   context(alpha).clearRect(0, 0, n, n);
   constrain(alpha, canvas, { alphaLock: true });
@@ -153,6 +277,13 @@ export async function verifyRaster() {
   };
   const saved = encode(doc);
   check(encode(await decode(saved)) === saved, "Project round trip");
+  for (const adjust of [defaults, { palette: ["#123456"] }]) {
+    const value = encode({
+      ...doc,
+      stacks: [[{ ...first, adjust }], ...doc.stacks.slice(1)],
+    });
+    check(encode(await decode(value)) === value, "Filter round trip");
+  }
   const legacy = JSON.parse(saved);
   delete legacy.version;
   delete legacy.areas;

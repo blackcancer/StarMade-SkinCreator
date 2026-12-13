@@ -85,7 +85,25 @@ function tip(o) {
     p = context(c),
     r = o.size / 2;
   p.fillStyle = o.color;
-  if (o.tool === "pattern") {
+  if (o.tool === "text") {
+    const font = (o.bold ? "bold " : "") + o.size + "px " + o.font;
+    p.font = font;
+    c.width = Math.max(
+      1,
+      Math.min(1024, Math.ceil(p.measureText(o.text).width) + 2),
+    );
+    p.font = font;
+    p.fillStyle = o.color;
+    p.textBaseline = "middle";
+    p.fillText(o.text, 1, r, c.width - 2);
+  } else if (o.tool === "stamp") {
+    const scale =
+      o.size / Math.max(1, o.image.naturalWidth, o.image.naturalHeight);
+    const w = scale * o.image.naturalWidth,
+      h = scale * o.image.naturalHeight;
+    p.imageSmoothingEnabled = false;
+    if (w) p.drawImage(o.image, r - w / 2, r - h / 2, w, h);
+  } else if (o.tool === "pattern") {
     p.scale(o.size / 20, o.size / 20);
     p.fill(new Path2D(paths[o.motif]), "evenodd");
   } else if (o.shape === "square") p.fillRect(0, 0, o.size, o.size);
@@ -151,6 +169,7 @@ export const shapes = [
   "rect",
   "line",
   "polyline",
+  "bezier",
   "ellipse",
   "circle",
   "polygon",
@@ -158,6 +177,28 @@ export const shapes = [
   "radial",
 ];
 function geometry(pen, start, point, o, stamp) {
+  if (point.shift) {
+    const x = point.x - start.x,
+      y = point.y - start.y;
+    if (o.tool === "line") {
+      const a = (Math.round(Math.atan2(y, x) / (Math.PI / 4)) * Math.PI) / 4;
+      const len = Math.hypot(x, y);
+      point = {
+        ...point,
+        x: start.x + Math.round(len * Math.cos(a)),
+        y: start.y + Math.round(len * Math.sin(a)),
+      };
+    } else {
+      const side = Math.max(Math.abs(x), Math.abs(y));
+      point = {
+        ...point,
+        x: start.x + (x < 0 ? -side : side),
+        y: start.y + (y < 0 ? -side : side),
+      };
+    }
+  }
+  if (point.center)
+    start = { x: 2 * start.x - point.x, y: 2 * start.y - point.y };
   const dx = point.x - start.x,
     dy = point.y - start.y;
   const length = Math.max(1, Math.hypot(dx, dy));
@@ -177,7 +218,30 @@ function geometry(pen, start, point, o, stamp) {
     gradient.addColorStop(1, o.secondary);
     pen.fillStyle = gradient;
     pen.fillRect(0, 0, pen.canvas.width, pen.canvas.height);
-  } else if (o.tool === "polyline") {
+  } else if (o.tool === "bezier" && o.vertices.length === 4) {
+    const [a, b, c, d] = o.vertices;
+    const steps =
+      Math.ceil(
+        Math.hypot(b.x - a.x, b.y - a.y) +
+          Math.hypot(c.x - b.x, c.y - b.y) +
+          Math.hypot(d.x - c.x, d.y - c.y),
+      ) + 1;
+    let prev = a;
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps,
+        u = 1 - t;
+      const at = (k) =>
+        Math.round(
+          u ** 3 * a[k] +
+            3 * u * u * t * b[k] +
+            3 * u * t * t * c[k] +
+            t ** 3 * d[k],
+        );
+      const next = { x: at("x"), y: at("y") };
+      line(prev, next, stamp);
+      prev = next;
+    }
+  } else if (o.tool === "polyline" || o.tool === "bezier") {
     let prior = start;
     for (const vertex of o.vertices) {
       line(prior, vertex, stamp);
@@ -216,13 +280,14 @@ export function stroke(canvas, o, start) {
     mask = surface(n),
     ctx = context(canvas),
     pen = context(mask),
-    brush = tip(o);
+    defaultBrush = tip(o);
+  let brush = defaultBrush;
   const effect = ["gray", "noise", "lighten", "darken"].includes(o.tool)
     ? filtered(base, o)
     : null;
-  const r = Math.floor(o.size / 2);
+  let r = Math.floor(o.size / 2);
   function stamp(x, y) {
-    pen.drawImage(brush, x - r, y - r);
+    pen.drawImage(brush, x - Math.floor(brush.width / 2), y - r);
   }
   function paint(point) {
     const path = region(base, point, o.tolerance, o.tool === "replace");
@@ -235,6 +300,14 @@ export function stroke(canvas, o, start) {
   const prev = [];
   return (points) => {
     for (const [slot, point] of points.entries()) {
+      if (point.force !== undefined) {
+        const scale = ["size", "both"].includes(o.pressure) ? point.force : 1;
+        pen.globalAlpha = ["alpha", "both"].includes(o.pressure)
+          ? point.force
+          : 1;
+        brush = tip({ ...o, size: Math.max(1, Math.round(o.size * scale)) });
+        r = Math.floor(brush.height / 2);
+      }
       if (shapes.includes(o.tool)) {
         pen.clearRect(0, 0, n, n);
         geometry(pen, start, point, o, stamp);
