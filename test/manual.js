@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 50);
+    assert.equal(titles.length, 62);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -128,6 +128,18 @@ export async function manual(page) {
   await keys.press("F1");
   await $("close").click();
   for (const id of [
+    "interiors",
+    "sceneBank",
+    "lightSettings",
+    "explore",
+    "rig",
+    "motion",
+    "cockpit",
+    "hangar",
+    "corridor",
+    "engine",
+    "space",
+    "alert",
     "matrix",
     "addStop",
     "placeItem",
@@ -148,7 +160,15 @@ export async function manual(page) {
     await keys.press("F1");
     await page.locator('#topics [data-topic="' + id + '"]').click();
     await $("try").click();
-    if (["matrix", "addStop", "placeItem"].includes(id)) {
+    if (
+      ["interiors", "sceneBank", "lightSettings", "rig", "motion"].includes(id)
+    ) {
+      assert.ok(await $(id).evaluate((el) => el.parentElement.open));
+      await $(id).click();
+    } else if (id === "explore") {
+      assert.ok(await $("tour").isVisible());
+      await $("tourClose").click();
+    } else if (["matrix", "addStop", "placeItem"].includes(id)) {
       assert.ok(await $(id).isVisible());
       assert.equal(
         await $("brushTool").inputValue(),

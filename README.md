@@ -12,6 +12,16 @@
 - **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Les onglets du navigateur partagent ce brouillon. Une alerte permet de garder sa version ou de récupérer les deux en cas de conflit. Enregistrez chaque projet ouvert avant de quitter. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
+## Mise en scène · 0.9.5
+
+1. Dans **Personnage → Éclairage**, sélectionnez la soute d’Isanth, Trade Outpost, un des six décors composés avec les blocs du jeu ou un éclairage de studio. **Réglages de lumière** permet de comparer deux rendus de la même pose. Réglez l’exposition et l’émission du skin. Dans les décors, ajustez le halo, la décroissance de la lumière et les ombres dynamiques de la lampe la plus proche.
+2. Dans **Décor et placement**, ouvrez un fichier `.sment` ou `.smd3` de 24 Mio maximum. Le navigateur décode les régions de la structure principale. Il ignore les entités attachées et les types de blocs inconnus. Les plans sont limités à 2 097 152 positions décodées et 120 000 blocs retenus. Le rendu utilise un extrait de 17 × 7 × 19 blocs autour du personnage et des textures réduites pour les plans importés.
+3. Choisissez une des 100 premières suggestions ou saisissez les coordonnées X, Y, Z du sol. Un bloc cubique opaque avec deux cases libres au-dessus est requis. Les zones couvertes près des lampes sont prioritaires. Le réglage **Orientation** fait tourner le décor autour du modèle.
+4. **Caméra libre** ouvre une vue indépendante. Glissez pour tourner, utilisez les flèches pour naviguer et les touches de page pour monter ou descendre. **Première personne** place la caméra à hauteur de tête. La caméra traverse les parois. Échap revient au cadrage de peinture.
+5. Les raccourcis **Repos**, **Marche** et **Course** enchaînent les animations du modèle. **Pose et personnages** permet de tourner les articulations sur trois axes et de figer jusqu’à six copies de la pose et du skin. Décalez ces copies en centimètres. La reprise de la lecture efface les rotations manuelles du personnage actif.
+6. **Scènes enregistrées** conserve dans IndexedDB le décor, le blueprint importé si utilisé, les réglages de lumière, la caméra, la pose et les copies. Le rechargement les applique au skin actif et respecte les verrous. Le fichier `.skinproj` conserve le dessin séparément. Pensez à sauvegarder ce fichier avant d’effacer les données du navigateur.
+7. Pour exporter la vue animée, lancez la lecture ou la rotation, ouvrez **Vidéo WebM** et choisissez une durée de 1 à 30 secondes. L’enregistrement utilise la définition de la vue et requiert la prise en charge de WebM par le navigateur.
+
 ## Édition graphique · 0.9.0
 
 - Dans **Peinture**, ouvrez **Éditeur de brosse** pour régler la taille, la dureté et la hauteur sur un trait témoin. Avec **Bruit**, choisissez la matière ou les marques d’usure. **Tramage** répartit les deux couleurs selon la matrice et la densité choisies.
@@ -82,7 +92,7 @@ Dans **Personnage → Éclairage**, essayez la soute de l’Isanth ou la salle d
 
 La barre de lecture avance par pas de 1/30 s. Trois emplacements locaux conservent les cadrages. **Présentation** lance une rotation sans panneaux, Échap restaure la vue. Le PNG transparent de 2 048 × 2 048 conserve l’éclairage et la pose en masquant le décor.
 
-Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des cinq environnements et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
+Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des onze environnements et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
 
 ### Sauvegarde et vérification
 
@@ -121,7 +131,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 50 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 62 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

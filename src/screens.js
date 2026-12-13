@@ -281,12 +281,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 606,
+      height: 442,
       marks: [
         [80, 28, 133, 32],
-        [12, 332, 201, 252],
+        [12, 388, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 288,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 253, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [87, 28, 126, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -296,6 +341,60 @@ export const screens = {
         [12, 134, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -314,6 +413,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,
@@ -733,12 +841,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 606,
+      height: 442,
       marks: [
         [80, 28, 133, 32],
-        [12, 332, 201, 252],
+        [12, 388, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 288,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 253, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -748,6 +901,60 @@ export const screens = {
         [12, 134, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -766,6 +973,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,
@@ -1185,12 +1401,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 606,
+      height: 442,
       marks: [
         [80, 28, 133, 32],
-        [12, 332, 201, 252],
+        [12, 388, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 288,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 253, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -1200,6 +1461,60 @@ export const screens = {
         [12, 134, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -1218,6 +1533,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,
@@ -1637,12 +1961,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 606,
+      height: 442,
       marks: [
         [87, 28, 126, 32],
-        [12, 332, 201, 252],
+        [12, 388, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 288,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 253, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [89, 28, 124, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -1652,6 +2021,60 @@ export const screens = {
         [12, 134, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -1670,6 +2093,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,
@@ -2089,12 +2521,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 606,
+      height: 442,
       marks: [
         [80, 28, 133, 32],
-        [12, 332, 201, 252],
+        [12, 388, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 288,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 253, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -2104,6 +2581,60 @@ export const screens = {
         [12, 134, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -2122,6 +2653,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,
@@ -2541,12 +3081,57 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 612,
+      height: 452,
       marks: [
         [80, 28, 133, 32],
-        [12, 338, 201, 252],
+        [12, 398, 201, 32],
       ],
-      labels: ["Éclairage", "Parties du corps"],
+      labels: ["Éclairage", "Animation"],
+    },
+    interiors: {
+      width: 226,
+      height: 123,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 69, 201, 32],
+      ],
+      labels: ["Orientation", "Importer un blueprint"],
+    },
+    sceneBank: {
+      width: 226,
+      height: 118,
+      marks: [
+        [12, 28, 201, 30],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Nom de la scène", "Enregistrer la scène"],
+    },
+    lightSettings: {
+      width: 226,
+      height: 294,
+      marks: [
+        [12, 28, 201, 28],
+        [16, 259, 13, 13],
+      ],
+      labels: ["Exposition", "Ombres dynamiques"],
+    },
+    rig: {
+      width: 226,
+      height: 372,
+      marks: [
+        [80, 28, 133, 32],
+        [12, 318, 201, 32],
+      ],
+      labels: ["Articulation", "Ajouter une copie figée"],
+    },
+    motion: {
+      width: 226,
+      height: 125,
+      marks: [
+        [12, 28, 201, 28],
+        [12, 71, 98, 32],
+      ],
+      labels: ["Durée (s)", "Enregistrer"],
     },
     separation: {
       width: 226,
@@ -2556,6 +3141,60 @@ export const screens = {
         [12, 138, 201, 28],
       ],
       labels: ["Sélectionner les UV", "Opacité 3D"],
+    },
+    cockpit: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    hangar: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    corridor: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    engine: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    space: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    alert: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
     },
     isanth: {
       width: 980,
@@ -2574,6 +3213,15 @@ export const screens = {
         [927, 119, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    explore: {
+      width: 500,
+      height: 689,
+      marks: [
+        [29, 502, 13, 13],
+        [253, 519, 223, 34],
+      ],
+      labels: ["Première personne", "Avancer"],
     },
     cameraSlot: {
       width: 226,

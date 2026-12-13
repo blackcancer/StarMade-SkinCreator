@@ -389,7 +389,48 @@ Modifier l’objet|Edit object|Objekt bearbeiten|Editar objeto|Изменить 
 Pixelliser|Rasterize|Rastern|Rasterizar|Растрировать|ラスタライズ
 Largeur|Width|Breite|Ancho|Ширина|幅
 Angle|Angle|Winkel|Ángulo|Угол|角度
-Objet|Object|Objekt|Objeto|Объект|オブジェクト`
+Objet|Object|Objekt|Objeto|Объект|オブジェクト
+Blueprint personnel|Custom blueprint|Eigener Bauplan|Plano personal|Свой чертёж|自作設計図
+Décor et placement|Environment and placement|Umgebung und Position|Entorno y posición|Окружение и размещение|環境と配置
+Orientation|Orientation|Ausrichtung|Orientación|Ориентация|向き
+Importer un blueprint|Import blueprint|Bauplan importieren|Importar plano|Импортировать чертёж|設計図を読み込む
+Emplacements proposés|Suggested positions|Vorgeschlagene Plätze|Posiciones sugeridas|Предлагаемые места|配置候補
+Bloc de sol|Floor block|Bodenblock|Bloque de suelo|Блок пола|床ブロック
+Se placer ici|Stand here|Hier platzieren|Colocarse aquí|Встать здесь|ここに立つ
+Sol impraticable|No standing room here|Kein Platz zum Stehen|Sin espacio para ponerse de pie|Здесь нельзя встать|ここには立てません
+Blueprint invalide ou sans sol praticable|Invalid blueprint or no suitable floor|Ungültiger Bauplan oder kein begehbarer Boden|Plano no válido o sin suelo transitable|Чертёж повреждён или нет подходящего пола|設計図が無効か、立てる床がありません
+Caméra libre|Free camera|Freie Kamera|Cámara libre|Свободная камера|フリーカメラ
+Réglages de lumière|Lighting controls|Lichteinstellungen|Ajustes de iluminación|Настройки освещения|照明設定
+Exposition|Exposure|Belichtung|Exposición|Экспозиция|露出
+Intensité de l’émission|Emission intensity|Emissionsstärke|Intensidad de emisión|Сила свечения|発光強度
+Halo|Halo|Lichthof|Halo|Ореол|光のにじみ
+Atténuation|Falloff|Lichtabfall|Atenuación|Затухание|減衰
+Ombres dynamiques|Dynamic shadows|Dynamische Schatten|Sombras dinámicas|Динамические тени|動的な影
+Comparer les éclairages|Compare lighting|Beleuchtung vergleichen|Comparar luces|Сравнить освещение|照明を比較
+Repos|Idle|Ruhe|Reposo|Покой|待機
+Marche|Walk|Gehen|Caminar|Ходьба|歩行
+Course|Run|Laufen|Correr|Бег|走行
+Première personne|First person|Egoperspektive|Primera persona|От первого лица|一人称
+Avancer|Forward|Vorwärts|Avanzar|Вперёд|前進
+Reculer|Backward|Rückwärts|Retroceder|Назад|後退
+Pose et personnages|Pose and characters|Pose und Figuren|Pose y personajes|Поза и персонажи|ポーズとキャラクター
+Articulation|Joint|Gelenk|Articulación|Сустав|関節
+Réinitialiser l’articulation|Reset joint|Gelenk zurücksetzen|Restablecer articulación|Сбросить сустав|関節をリセット
+Réinitialiser la pose|Reset pose|Pose zurücksetzen|Restablecer pose|Сбросить позу|ポーズをリセット
+Ajouter une copie figée|Add still copy|Standbild hinzufügen|Añadir copia estática|Добавить статичную копию|静止コピーを追加
+Vidéo WebM|WebM video|WebM-Video|Vídeo WebM|Видео WebM|WebM 動画
+Durée (s)|Duration (s)|Dauer (s)|Duración (s)|Длительность (с)|長さ（秒）
+Arrêter|Stop|Stopp|Detener|Стоп|停止
+WebM indisponible|WebM unavailable|WebM nicht verfügbar|WebM no disponible|WebM недоступен|WebM は利用できません
+Scènes enregistrées|Saved scenes|Gespeicherte Szenen|Escenas guardadas|Сохранённые сцены|保存したシーン
+Nom de la scène|Scene name|Szenenname|Nombre de la escena|Название сцены|シーン名
+Enregistrer la scène|Save scene|Szene speichern|Guardar escena|Сохранить сцену|シーンを保存
+Cockpit|Cockpit|Cockpit|Cabina|Кабина|コックピット
+Hangar|Hangar|Hangar|Hangar|Ангар|格納庫
+Couloir|Corridor|Korridor|Pasillo|Коридор|通路
+Salle des machines|Engine room|Maschinenraum|Sala de máquinas|Машинное отделение|機関室
+Extérieur spatial|Space exterior|Weltraum|Exterior espacial|Открытый космос|宇宙空間
+Alerte rouge|Red alert|Roter Alarm|Alerta roja|Красная тревога|非常警報`
     .split("\n")
     .map((line) => {
       const row = line.split("|");

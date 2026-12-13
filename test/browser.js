@@ -1,3 +1,7 @@
+import { savedScenes } from "./scenes.js";
+import { stageTools } from "./stage.js";
+import { cast } from "./cast.js";
+import { shipTests } from "./ship.js";
 import { items } from "./items.js";
 import { seams } from "./seams.js";
 import { layerTools } from "./layer-tools.js";
@@ -93,7 +97,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 50);
+    assert.equal(await page.locator("#topics button").count(), 62);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -405,6 +409,15 @@ try {
   console.log("docking OK");
   await mapping(page);
   console.log("mapping OK");
+  await stageTools(page);
+  console.log("lighting and navigation OK");
+  await shipTests(page);
+  console.log("personal blueprint OK");
+  await savedScenes(page);
+  console.log("scenes OK");
+  await cast(page);
+  console.log("pose and video OK");
+  await click("paintTab");
   await gestures(page);
   console.log("gestures OK");
   await graphics(page);

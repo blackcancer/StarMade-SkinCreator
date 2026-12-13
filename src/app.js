@@ -1,3 +1,5 @@
+import { scenes } from "./scenes.js";
+import { movies } from "./cast.js";
 import { editable, itemTools } from "./items.js";
 import { seamImage } from "./seams.js";
 import { graphics } from "./graphics.js";
@@ -15,6 +17,7 @@ import { ribbon } from "./ribbon.js";
 import { controls } from "./controls.js";
 import { workspace } from "./workspace.js";
 import { library } from "./library.js";
+import { interiorTools } from "./interiors.js";
 import { sceneTools } from "./scene-tools.js";
 import { bridge } from "./anatomy.js";
 let translateScene;
@@ -1496,6 +1499,8 @@ document.body.inert = true;
 decorate();
 try {
   view = await sceneView($("model"), maps);
+  movies(view, download, message);
+  scenes(view, interiorTools(view, message), message);
   translateScene = sceneTools(view, cameras, download);
   $("popView").onclick = () => {
     if (!view.detach()) message(t("Autorisez les fenêtres contextuelles"));

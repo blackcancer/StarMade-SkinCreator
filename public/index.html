@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.9.0" />
+    <link rel="stylesheet" href="style.css?v=0.9.5" />
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.9.0</span><i></i>
+      <span class="version">v0.9.5</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -1055,6 +1055,15 @@
               <option value="ice">Polaire</option>
               <option value="isanth">Soute · Isanth</option>
               <option value="outpost">Salle · Trade Outpost</option>
+              <option id="cockpit" value="cockpit">Cockpit</option>
+              <option id="hangar" value="hangar">Hangar</option>
+              <option id="corridor" value="corridor">Couloir</option>
+              <option id="engine" value="engine">Salle des machines</option>
+              <option id="space" value="space">Extérieur spatial</option>
+              <option id="alert" value="alert">Alerte rouge</option>
+              <option value="custom" id="customRoom" disabled>
+                Blueprint personnel
+              </option>
             </select></label
           >
           <label
@@ -1066,7 +1075,87 @@
               value="100"
           /></label>
           <hr />
+          <details>
+            <summary id="interiors">Décor et placement</summary>
+            <label
+              >Orientation<input
+                id="bearing"
+                type="range"
+                min="-180"
+                max="180"
+                value="0"
+            /></label>
+            <input
+              aria-label="Importer un blueprint"
+              id="blueprint"
+              type="file"
+              accept=".sment,.smd3"
+              hidden
+            />
+            <button id="openBlueprint">Importer un blueprint</button>
+            <output id="shipName"></output>
+            <label
+              >Emplacements proposés<select id="floorList" disabled></select
+            ></label>
+            <label>Bloc de sol<input id="floorXYZ" disabled /></label>
+            <button id="goFloor" disabled>Se placer ici</button>
+          </details>
+          <details>
+            <summary id="sceneBank">Scènes enregistrées</summary>
+            <input
+              id="sceneName"
+              placeholder="Nom de la scène"
+              maxlength="64"
+            />
+            <button id="saveScene">Enregistrer la scène</button>
+            <label>Scène<select id="sceneList" disabled></select></label>
+            <div class="commands">
+              <button id="loadScene" disabled>Charger</button
+              ><button id="deleteScene" disabled>Supprimer</button>
+            </div>
+          </details>
+          <button id="explore">Caméra libre</button>
+          <details>
+            <summary id="lightSettings">Réglages de lumière</summary>
+            <label
+              >Exposition<input
+                id="exposure"
+                type="range"
+                min="10"
+                max="250"
+                value="100"
+            /></label>
+            <label
+              >Intensité de l’émission<input
+                id="radiance"
+                type="range"
+                min="0"
+                max="300"
+                value="100"
+            /></label>
+            <label
+              >Halo<input id="halo" type="range" min="0" max="100" value="0"
+            /></label>
+            <label
+              >Atténuation<input
+                id="attenuation"
+                type="range"
+                min="40"
+                max="200"
+                value="100"
+            /></label>
+            <label
+              ><input id="shadows" type="checkbox" />Ombres dynamiques</label
+            >
+            <button id="resetLights">Réinitialiser</button>
+            <button id="compareLights">Comparer les éclairages</button>
+          </details>
           <h2>Animation</h2>
+          <div class="commands">
+            <button id="idle">Repos</button><button id="walk">Marche</button
+            ><button id="run">Course</button>
+          </div>
+
           <select id="animation" aria-label="Animation"></select>
           <label><input id="playing" type="checkbox" />Lecture</label>
           <hr />
@@ -1082,6 +1171,71 @@
             /><button id="nextFrame" title="Image suivante">+</button>
           </div>
           <output id="frameNumber"></output>
+          <details>
+            <summary id="rig">Pose et personnages</summary>
+            <label>Articulation<select id="bone"></select></label>
+            <label
+              >X<input
+                id="axisX"
+                type="range"
+                min="-120"
+                max="120"
+                value="0" /></label
+            ><label
+              >Y<input
+                id="axisY"
+                type="range"
+                min="-120"
+                max="120"
+                value="0" /></label
+            ><label
+              >Z<input id="axisZ" type="range" min="-120" max="120" value="0"
+            /></label>
+            <button id="neutralBone">Réinitialiser l’articulation</button>
+            <button id="neutralRig">Réinitialiser la pose</button>
+            <button id="addActor">Ajouter une copie figée</button>
+            <label>Personnage<select id="actors"></select></label>
+            <label
+              >X (cm)<input
+                id="actorX"
+                type="range"
+                min="-350"
+                max="350"
+                value="0"
+            /></label>
+            <label
+              >Z (cm)<input
+                id="actorZ"
+                type="range"
+                min="-350"
+                max="350"
+                value="0"
+            /></label>
+            <label
+              >Angle<input
+                id="actorYaw"
+                type="range"
+                min="-180"
+                max="180"
+                value="0"
+            /></label>
+            <button id="removeActor">Supprimer</button>
+          </details>
+          <details>
+            <summary id="motion">Vidéo WebM</summary>
+            <label
+              >Durée (s)<input
+                type="range"
+                id="duration"
+                min="1"
+                max="30"
+                value="5"
+            /></label>
+            <div class="commands">
+              <button id="record">Enregistrer</button
+              ><button id="stopMotion" disabled>Arrêter</button>
+            </div>
+          </details>
           <h2>Parties du corps</h2>
           <div id="parts3d"></div>
           <button id="showAll">Tout afficher</button>
@@ -1706,8 +1860,38 @@
       <button id="zoomClose">Fermer</button>
       <figure id="zoomContent"></figure>
     </dialog>
+    <dialog id="tour">
+      <h2>Caméra libre</h2>
+      <canvas id="tourCanvas"></canvas>
+      <label><input type="checkbox" id="eyeView" />Première personne</label>
+      <div class="commands">
+        <button data-step="ArrowLeft">Gauche</button
+        ><button id="walkForward" data-step="ArrowUp">Avancer</button
+        ><button data-step="ArrowDown">Reculer</button
+        ><button data-step="ArrowRight">Droite</button
+        ><button data-step="PageUp">Monter</button
+        ><button data-step="PageDown">Descendre</button>
+      </div>
+      <div class="commands">
+        <button id="tourHome">Réinitialiser</button
+        ><button id="tourClose">Fermer</button>
+      </div>
+    </dialog>
+    <dialog id="lightPair">
+      <h2>Comparer les éclairages</h2>
+      <div class="lightColumns">
+        <label
+          >A<select id="lightA"></select
+          ><canvas id="beforeLight"></canvas></label
+        ><label
+          >B<select id="lightB"></select
+          ><canvas id="afterLight"></canvas
+        ></label>
+      </div>
+      <button id="closeLights">Fermer</button>
+    </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.9.0"></script>
+    <script type="module" src="app.js?v=0.9.5"></script>
   </body>
 </html>

@@ -208,16 +208,12 @@ try {
       await shot(id, "Outil|" + label, "#brushTool", selector);
     }
     await click("placeItem");
-    await page
-      .locator("#model")
-      .click({
-        position: await page
-          .locator("#model")
-          .evaluate((c) => ({
-            x: c.clientWidth / 2,
-            y: c.clientHeight * 0.47,
-          })),
-      });
+    await page.locator("#model").click({
+      position: await page.locator("#model").evaluate((c) => ({
+        x: c.clientWidth / 2,
+        y: c.clientHeight * 0.47,
+      })),
+    });
     await page.locator("#itemDialog").waitFor();
     await shot("placeItem", "Largeur|Angle", "#itemWidth", "#itemRotation");
     await click("discardItem");
@@ -284,12 +280,34 @@ try {
       "#lockCamera",
       "#lockPose",
     );
-    await shot(
-      "sceneTab",
-      "Éclairage|Parties du corps",
-      "#lighting",
-      "#parts3d",
-    );
+    await shot("sceneTab", "Éclairage|Animation", "#lighting", "#animation");
+    for (const [id, title, first, second] of [
+      [
+        "interiors",
+        "Orientation|Importer un blueprint",
+        "#bearing",
+        "#openBlueprint",
+      ],
+      [
+        "sceneBank",
+        "Nom de la scène|Enregistrer la scène",
+        "#sceneName",
+        "#saveScene",
+      ],
+      [
+        "lightSettings",
+        "Exposition|Ombres dynamiques",
+        "#exposure",
+        "#shadows",
+      ],
+      ["rig", "Articulation|Ajouter une copie figée", "#bone", "#addActor"],
+      ["motion", "Durée (s)|Enregistrer", "#duration", "#record"],
+    ]) {
+      await click(id);
+      await page.locator(second).scrollIntoViewIfNeeded();
+      await shot(id, title, first, second);
+      await click(id);
+    }
     await page.locator("#ghost").scrollIntoViewIfNeeded();
     await shot(
       "separation",
@@ -297,10 +315,27 @@ try {
       "#selectPart",
       "#ghost",
     );
-    for (const id of ["isanth", "outpost"]) {
+    for (const id of [
+      "cockpit",
+      "hangar",
+      "corridor",
+      "engine",
+      "space",
+      "alert",
+      "isanth",
+      "outpost",
+    ]) {
       await page.selectOption("#lighting", id);
       await shot(id, "Éclairage de nuit|Recentrer", "#light", "#reset");
     }
+    await click("explore");
+    await shot(
+      "explore",
+      "Première personne|Avancer",
+      "#eyeView",
+      "#walkForward",
+    );
+    await click("tourClose");
     await page.selectOption("#lighting", "studio");
     await page.locator("#renderHD").scrollIntoViewIfNeeded();
     await shot(

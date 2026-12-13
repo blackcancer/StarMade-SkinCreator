@@ -4,32 +4,32 @@ import { surface } from "./paint.js";
 import { flatten } from "./layers.js";
 
 const $ = (id) => document.getElementById(id);
-const request = (q) =>
+export const request = (q) =>
   new Promise((resolve, reject) => {
     q.onsuccess = () => resolve(q.result);
     q.onerror = () => reject(q.error);
   });
-async function database() {
-  const opening = indexedDB.open("skincreator", 1);
+async function database(bank) {
+  const opening = indexedDB.open(
+    bank === "skins" ? "skincreator" : "skincreator-" + bank,
+    1,
+  );
   opening.onupgradeneeded = () =>
-    opening.result.createObjectStore("skins", {
+    opening.result.createObjectStore(bank, {
       keyPath: "id",
       autoIncrement: true,
     });
   return request(opening);
 }
-async function storage(operation) {
-  const db = await database();
+export async function storage(operation, bank = "skins") {
+  const db = await database(bank);
   try {
-    const tx = db.transaction("skins", "readwrite");
+    const tx = db.transaction(bank, "readwrite");
     const done = new Promise((resolve, reject) => {
       tx.oncomplete = resolve;
       tx.onabort = () => reject(tx.error);
     });
-    const [result] = await Promise.all([
-      operation(tx.objectStore("skins")),
-      done,
-    ]);
+    const [result] = await Promise.all([operation(tx.objectStore(bank)), done]);
     return result;
   } finally {
     db.close();

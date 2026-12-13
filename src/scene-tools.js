@@ -1,3 +1,4 @@
+import { illumination } from "./illumination.js";
 import { regions } from "./anatomy.js";
 import { t } from "./locale.js";
 
@@ -12,6 +13,7 @@ const directions = [
 ];
 const $ = (id) => document.getElementById(id);
 export function sceneTools(view, cameras, download) {
+  illumination(view);
   const playing = $("playing"),
     animation = $("animation"),
     spin = $("spin");
@@ -32,6 +34,7 @@ export function sceneTools(view, cameras, download) {
       $(id).disabled = $("pose").classList.contains("on");
   });
   timeline.oninput = () => {
+    view.actors.reset();
     playing.checked = false;
     run();
     view.seek(+timeline.value);
@@ -86,15 +89,27 @@ export function sceneTools(view, cameras, download) {
     );
   spin.onchange = run;
   playing.onchange = () => {
+    if (playing.checked) view.actors.reset();
     if ($("pose").classList.contains("on")) animation.onchange();
     else run();
   };
-  animation.onchange = () => {
+  for (const [id, name] of [
+    ["idle", "StandIdle"],
+    ["walk", "StandWalkN"],
+    ["run", "StandRunN"],
+  ]) {
+    $(id).onclick = () => {
+      animation.value = name;
+      start(playing.checked);
+    };
+  }
+  animation.onchange = () => start(false);
+  function start(blend) {
     $("pose").classList.remove("on");
-    view.playClip(animation.value);
+    view.playClip(animation.value, blend);
     playing.checked = true;
     run();
-  };
+  }
   $("pose").onclick = () => {
     playing.checked = false;
     run();
@@ -120,7 +135,18 @@ export function sceneTools(view, cameras, download) {
     playing.checked = false;
     run();
     lockSeparation();
-    for (const element of [playing, animation, $("pose")])
+    for (const input of document.querySelectorAll(
+      "#axisX,#axisY,#axisZ,#neutralRig,#neutralBone",
+    ))
+      input.disabled = locked;
+    for (const element of [
+      playing,
+      animation,
+      $("pose"),
+      $("idle"),
+      $("walk"),
+      $("run"),
+    ])
       element.disabled = locked;
     for (const id of ["timeline", "previousFrame", "nextFrame"])
       $(id).disabled = locked || $("pose").classList.contains("on");

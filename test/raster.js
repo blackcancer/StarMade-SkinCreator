@@ -1,3 +1,6 @@
+import { readShip } from "../src/rooms.js";
+import os, { inflateSync } from "../src/zip.js";
+import { zlibSync } from "fflate";
 import { seamGroups } from "../src/seams.js";
 import { validItem } from "../src/items.js";
 import { tagValid } from "../src/organization.js";
@@ -31,6 +34,23 @@ function paint(canvas, x, y, w, h, color) {
 }
 
 export async function verifyRaster() {
+  let exceeds = false;
+  try {
+    readShip("huge.smd3", new Uint8Array(25 * 1024 * 1024), {});
+  } catch {
+    exceeds = true;
+  }
+  check(exceeds, "Oversized blueprint");
+  check(
+    os.endianness() === "LE" && os.endianness(new Uint8Array([0, 1])) === "BE",
+    "Byte order of SMD3 words",
+  );
+  const compressed = zlibSync(new Uint8Array([1, 2, 3, 4, 5]));
+  check(
+    inflateSync(compressed, { maxOutputLength: 5 })[4] === 5 &&
+      inflateSync(compressed, { maxOutputLength: 3 }).length === 4,
+    "Legacy SMD3 compressed size bound",
+  );
   const n = 32,
     canvas = surface(n),
     base = layer(canvas);

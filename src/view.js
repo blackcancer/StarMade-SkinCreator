@@ -1,3 +1,5 @@
+import { cast } from "./cast.js";
+import { tour } from "./tour.js";
 import { projectUV } from "./projection.js";
 import { articulated } from "./pose.js";
 import { environment } from "./environment.js";
@@ -12,6 +14,7 @@ export async function sceneView(canvas, maps) {
     alpha: true,
     antialias: true,
   });
+  renderer.toneMapping = T.LinearToneMapping;
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(32, 1, 0.01, 1000),
@@ -40,6 +43,7 @@ export async function sceneView(canvas, maps) {
     });
     part.traverse((node) => {
       if (node.isMesh) {
+        node.castShadow = node.receiveShadow = true;
         node.material = mat;
         node.frustumCulled = false;
         node.userData.part = index;
@@ -129,6 +133,24 @@ export async function sceneView(canvas, maps) {
       mirror.getContext("2d").drawImage(canvas, 0, 0);
     }
   }
+  const actors = cast({ scene, meshes, group, h, render });
+  function showModel() {
+    if (!canvas.clientWidth) {
+      document.getElementById("solid").click();
+      resize();
+    }
+  }
+  tour({
+    renderer,
+    scene,
+    group,
+    head,
+    h,
+    camera,
+    backdrop,
+    render,
+    showModel,
+  });
   controls.addEventListener("change", render);
   function resize() {
     const width = Math.max(1, canvas.clientWidth || remote?.innerWidth || 1),
@@ -187,14 +209,18 @@ export async function sceneView(canvas, maps) {
       frame = requestAnimationFrame(tick);
     }
   }
-  function playClip(name) {
+  function playClip(name, blend = false) {
+    actors.reset();
     for (const item of mixers) {
       const { mixer, node } = item;
-      mixer.stopAllAction();
+      const previous = item.action;
+      if (!blend) mixer.stopAllAction();
       if (name)
         item.action = mixer
           .clipAction(node.animations.find((a) => a.name === name))
           .play();
+      if (blend && previous !== item.action)
+        item.action.reset().crossFadeFrom(previous, 0.22, false);
     }
     updatePose(0);
   }
@@ -205,7 +231,14 @@ export async function sceneView(canvas, maps) {
       studio: [0xe4f2ff, 0xfff8ef, 0x64baff],
       sunset: [0xffaf7b, 0xff8745, 0xaa65ff],
       ice: [0x60baff, 0x99deff, 0x42ffdb],
+      custom: [0xabb9d4, 0xd3e0fa, 0x98bfea],
       isanth: [0x7796e4, 0xc3e6ff, 0x167bff],
+      cockpit: [0x5377dc, 0xc3e6ff, 0x444aff],
+      hangar: [0xc4d2ec, 0xfffcde, 0xffaf00],
+      space: [0x40559a, 0xffe7d0, 0x4caeff],
+      alert: [0x681b24, 0xff9988, 0xfd2032],
+      engine: [0xd4916f, 0xf2bc57, 0x297ccc],
+      corridor: [0x89b3bf, 0x9fe5ff, 0x32b5e3],
       outpost: [0xcbadcb, 0xffcb89, 0xe86942],
     }[preset];
     sky.color.setHex(top);
@@ -218,7 +251,9 @@ export async function sceneView(canvas, maps) {
   }
   return {
     reset,
+    showModel,
     detach,
+    backdrop,
     project: (part, x, y) =>
       projectUV(renderer, scene, camera, active, part, x, y),
     focus(area) {
@@ -252,6 +287,16 @@ export async function sceneView(canvas, maps) {
     visible,
     sync,
     lighting,
+    tune(exposure, radiance, glow, decay, shadows) {
+      renderer.toneMappingExposure = exposure;
+      actors.intensity(radiance);
+      renderer.shadowMap.enabled = shadows;
+      for (const mesh of meshes.flat())
+        mesh.material.emissiveIntensity = radiance;
+      backdrop.tune(glow, decay, shadows);
+      render();
+    },
+    actors,
     playback,
     playClip,
     timeline(callback) {

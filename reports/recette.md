@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.9.0
+# Recette du 13 décembre 2026 · SkinCreator 0.9.5
 
-Les points 13 à 27 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.9.0. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
+Les points 28 à 41 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.9.5. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 36 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 3 906/3 906 lignes, 1 567/1 567 branches, 796/796 fonctions et 4 380/4 380 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 42 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 429/4 429 lignes, 1 710/1 710 branches, 920/920 fonctions et 4 983/4 983 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,14 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+
+## Immersion · 0.9.5
+
+- Points 28 à 30. `test/ship.js` ouvre la région 0.0.0 de l’Isanth B installée sur cet hôte puis une archive SMENT construite avec cette même région. Il vérifie les suggestions, refuse une position sans sol, accepte une position praticable et compare les images avant et après rotation. Les erreurs incluent les archives vides, les régions illisibles, le dépassement de 24 Mio et un plan synthétique de quatre segments pleins. La prise en charge porte sur la structure principale. Les entités attachées et les définitions de mods ne sont pas restituées.
+- Points 31 et 33 à 38. `test/stage.js` compare les rendus des six décors composés pour SkinCreator, active les ombres et modifie les lumières. Il teste la comparaison simultanée, le déplacement de la caméra dans le dialogue de visite, la première personne et les transitions entre les trois séquences du modèle. La visite permet de traverser le décor. `test/interiors.js` vérifie la géométrie, les UV, le sol et les couleurs des six sources proches dans chacun des huit décors.
+- Point 32. `test/scenes.js` enregistre localement deux scènes, recharge une position du blueprint personnel avec copie du personnage et tête tournée, contrôle les réglages lumineux, teste le chargement avec verrous, la suppression et une panne de stockage. La scène utilise le skin actif.
+- Points 39 à 41. `test/cast.js` vérifie les mouvements de deux articulations et leur remise à zéro, le placement indépendant des copies et le téléchargement WebM automatique ou arrêté manuellement. Il contrôle la signature et la taille de l’enregistrement Chromium et simule un navigateur dépourvu de MediaRecorder. Pas de certification de cadence vidéo ou de prise en charge universelle des codecs.
+- Les douze pages supplémentaires comprennent les six décors et les commandes de placement, sauvegarde de scène, éclairage, visite, pose et enregistrement. Les réglages de présentation ne doivent pas modifier le document de peinture.
 
 ## Édition graphique · 0.9.0
 
@@ -49,9 +57,9 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 389 libellés, des 50 rubriques et des 120 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 300 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
-- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 300 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- Six traductions pour chacun des 430 libellés, des 62 rubriques et des 137 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 372 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 372 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
 - `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
 - `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
 - Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.

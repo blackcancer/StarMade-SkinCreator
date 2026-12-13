@@ -48,6 +48,18 @@ const chapters = {
   emit: "",
   sceneTab: "Personnage",
   separation: "Vue éclatée",
+  interiors: "Décor et placement",
+  sceneBank: "Scènes enregistrées",
+  lightSettings: "Réglages de lumière",
+  explore: "Caméra libre",
+  rig: "Pose et personnages",
+  motion: "Vidéo WebM",
+  cockpit: "Cockpit",
+  hangar: "Hangar",
+  corridor: "Couloir",
+  engine: "Salle des machines",
+  space: "Extérieur spatial",
+  alert: "Alerte rouge",
   isanth: "Soute · Isanth",
   outpost: "Salle · Trade Outpost",
   lockCamera: "Verrouiller la caméra",
@@ -258,7 +270,16 @@ export function installGuide(shortcuts) {
     }
     $("keys").hidden = id !== "shortcuts";
     const go = $("try");
-    const room = ["isanth", "outpost"].includes(id);
+    const room = [
+      "cockpit",
+      "hangar",
+      "corridor",
+      "engine",
+      "space",
+      "alert",
+      "isanth",
+      "outpost",
+    ].includes(id);
     const scene =
       room || id === "lockCamera" || id === "cameraSlot" || id === "separation";
     const target = scene ? $("sceneTab") : $(id);
@@ -278,6 +299,12 @@ export function installGuide(shortcuts) {
         showSeams: "paintTab",
         organize: "layersTabButton",
         effects: "layersTabButton",
+        interiors: "sceneTab",
+        sceneBank: "sceneTab",
+        lightSettings: "sceneTab",
+        explore: "sceneTab",
+        rig: "sceneTab",
+        motion: "sceneTab",
         magnifier: "viewTab",
         snapOptions: "paintTab",
         layouts: "prefsTab",

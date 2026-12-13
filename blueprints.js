@@ -1,12 +1,9 @@
+import { studyRooms } from "./locations.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { PNG } from "pngjs";
 import { BlockConfig, parseSmd3 } from "starmade-decoder";
-import {
-  blockDefinitionFromConfig,
-  createStarMadeEncodedCubeShapeFaces,
-  resolveStarMadeBlockTextureId,
-  segmentBlockPosition,
-} from "starmade-3d";
+import { blockDefinitionFromConfig, segmentBlockPosition } from "starmade-3d";
+import { geometryForRoom } from "./src/rooms.js";
 import { deflateSync } from "node:zlib";
 
 // Bake a small walkable section of each stock blueprint, without writing
@@ -18,16 +15,24 @@ export function blueprints(root) {
     BlockConfig._parseBlockTypes(read("BlockTypes.properties")),
   );
   const defs = new Map(config.all.map((d) => [d.id, d]));
-  const tileIds = [],
-    shapes = new Map();
+  const tileIds = [];
   const pack = (bytes) => deflateSync(bytes).toString("base64");
+  function geometry(cells) {
+    const mesh = geometryForRoom(
+      cells,
+      (tile) => {
+        if (!tileIds.includes(tile)) tileIds.push(tile);
+        return tileIds.indexOf(tile);
+      },
+      8,
+      16,
+    );
+    return mesh;
+  }
   function bake(path, origin) {
     const dir = root + "/" + path + "/DATA/";
-    const cells = new Map(),
-      lights = [],
-      position = [],
-      uv = [],
-      emission = [];
+    const cells = new Map();
+    let lightCount = 0;
     for (const name of readdirSync(dir)
       .filter((f) => f.endsWith(".smd3"))
       .sort()) {
@@ -48,98 +53,33 @@ export function blueprints(root) {
             !block.lodShape.endsWith("Bar")
           )
             return;
-          if (block.lightSource)
-            lights.push({
-              xyz: [x, y - 0.5, z],
-              color: block.lightSourceColor,
-              distance: x * x + z * z + (y - 1.4) ** 2,
-            });
+          if (block.lightSource) lightCount++;
           cells.set(xyz.join(), { xyz, block, orientation, active });
         });
     }
     if (!cells.has("0,0,0") || cells.has("0,1,0") || cells.has("0,2,0"))
       throw Error("Invalid floor in " + path);
-    for (const { xyz, block, orientation, active } of cells.values()) {
-      const key = block.id + "-" + orientation;
-      if (!shapes.has(key))
-        shapes.set(
-          key,
-          createStarMadeEncodedCubeShapeFaces({
-            block,
-            orientation,
-            slab: block.slab,
-          }),
-        );
-      for (const {
-        surface,
-        normal,
-        sourceSide,
-        vertices,
-        fullAxisSide,
-      } of shapes.get(key)) {
-        if (!surface) continue;
-        const neighbour = cells.get(
-          xyz.map((v, k) => v + normal[k]).join(),
-        )?.block;
-        if (
-          fullAxisSide !== null &&
-          neighbour &&
-          neighbour.blockStyle === 0 &&
-          !neighbour.transparent &&
-          !neighbour.slab
-        )
-          continue;
-        const tile = resolveStarMadeBlockTextureId(
-          block,
-          sourceSide,
-          orientation,
-          active,
-        );
-        if (!tileIds.includes(tile)) tileIds.push(tile);
-        const index = tileIds.indexOf(tile);
-        const axes = [0, 1, 2].sort(
-          (a, b) => Math.abs(normal[a]) - Math.abs(normal[b]),
-        );
-        const scale = block.lodShape.endsWith("Bar")
-          ? [0.18, 0.18, 1]
-          : [1, 1, 1];
-        for (const id of [0, 1, 2, 0, 2, 3]) {
-          const v = vertices[id];
-          position.push(
-            ...v.map(
-              (q, i) => xyz[i] + 0.5 * q * scale[i] - (i === 1 ? 0.5 : 0),
-            ),
-          );
-          uv.push(
-            ((index % 8) + 0.5 + 0.48 * v[axes[0]]) / 8,
-            (Math.floor(index / 8) + 0.5 - 0.48 * v[axes[1]]) / 16,
-          );
-          emission.push(
-            ...(block.lightSource
-              ? block.lightSourceColor.slice(0, 3)
-              : [0, 0, 0]),
-          );
-        }
-      }
-    }
-    lights.sort((a, b) => a.distance - b.distance);
+    const mesh = geometry(cells);
     console.log(
       path,
       cells.size,
       "blocks",
-      lights.length,
+      lightCount,
       "lights",
-      position.length / 9,
+      mesh.position.length / 9,
       "triangles",
     );
-    return pack(
-      JSON.stringify({ position, uv, emission, lights: lights.slice(0, 6) }),
-    );
+    return pack(JSON.stringify(mesh));
   }
   const rooms = {
     isanth: bake("blueprints/Isanth Type-PNR-25-B", [0, -3, -5]),
     outpost: bake("blueprints-stations/shop/Trade Outpost", [-6, 108, 0]),
   };
+  const blocks = Object.fromEntries(
+    config.all.map((d) => [d.id, blockDefinitionFromConfig(d)]),
+  );
+  for (const [name, cells] of Object.entries(studyRooms(blocks)))
+    rooms[name] = pack(JSON.stringify(geometry(cells)));
   if (tileIds.length > 128) throw Error("Station tile atlas full");
   const atlas = Buffer.alloc(512 * 1024 * 4),
     layers = new Map();
@@ -168,5 +108,25 @@ export function blueprints(root) {
         );
     }
   }
-  return { rooms, atlas: pack(atlas) };
+
+  // 16 px samples of all stock tiles. Custom rooms can reference any block.
+  const compact = Buffer.alloc(256 * 1024 * 4);
+  for (let i = 0; i < 4; i++) {
+    const layer =
+      layers.get(i) ??
+      PNG.sync.read(
+        readFileSync(root + "/data/textures/block/Default/64/t00" + i + ".png"),
+      ).data;
+    for (let y = 0; y < 256; y++)
+      for (let x = 0; x < 256; x++) {
+        const offset = 4 * ((4 * y + 2) * 1024 + 4 * x + 2);
+        layer.copy(compact, 4 * ((i * 256 + y) * 256 + x), offset, offset + 4);
+      }
+  }
+  return {
+    rooms,
+    atlas: pack(atlas),
+    blocks: pack(JSON.stringify(blocks)),
+    compact: pack(compact),
+  };
 }
