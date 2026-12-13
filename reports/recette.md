@@ -9,7 +9,7 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Deux démarrages sans WebGL simulés pour vérifier le repli 2D. Les deux erreurs de création de contexte sont attendues dans la console. Brouillon illisible et quota de stockage simulés.
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
-La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+La recette HTTPS a été effectuée depuis l’hôte. Le [test multijoueur isolé](validation-1.0.md#essai-dans-starmade-du-13-décembre-2026) couvre un client et un serveur dédié. Les essais avec un second joueur, sur téléphone physique ou depuis un réseau tiers restent ouverts.
 
 ## Version candidate · 1.0.0-rc.1
 

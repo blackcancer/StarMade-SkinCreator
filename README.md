@@ -10,6 +10,8 @@
 - **Aide → Rapport technique** permet de choisir un sujet, relire les informations et télécharger un fichier JSON. Pour un retour utile, précisez le navigateur et l’appareil, les étapes, le résultat attendu et le résultat observé. Joignez le rapport si vous le souhaitez. Aucun envoi automatique. Le fichier porte un nom fixe et ne contient ni chemin, nom de projet, image, identifiant utilisateur, adresse réseau ou contenu de la bibliothèque.
 - La compression du ZIP des onglets ouverts utilise un Web Worker, y compris hors connexion. Si le navigateur empêche sa création, la compression se fait sur le thread principal.
 
+Le [rapport de validation](reports/validation-1.0.md) détaille les essais en partie, les différences de luminosité observées, les performances et les vérifications restantes avant la version stable.
+
 ## Dessiner
 
 - Choisir **3D**, **Mixte** ou **2D**. Clic gauche pour dessiner. Clic droit pour tourner le modèle ou déplacer la texture. Maj + clic droit déplace la caméra. Molette pour zoomer, R pour recentrer, H pour naviguer au toucher.

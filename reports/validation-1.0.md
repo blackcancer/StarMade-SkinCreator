@@ -6,8 +6,8 @@ La version candidate sert à recueillir les retours sur le port 8007. La décisi
 
 | Point | Recette reproductible | Limite de la preuve |
 | --- | --- | --- |
-| 54 | `npm run test:game` fait l’aller-retour de quatre PNG avec StarMade 0.304.7 et contrôle les textures OpenGL. | Chargement sur un joueur en partie et visibilité par un second joueur à vérifier. |
-| 55 | `test/live.js` mesure la lumière sur le torse dans la soute et la station. `test/model.js` compare le rendu et le retour au studio. | Une comparaison avec des captures en partie est nécessaire. |
+| 54 | `npm run test:game` fait l’aller-retour de quatre PNG avec StarMade 0.304.7 et contrôle les textures OpenGL. | Chargement sur le personnage et transfert sur serveur dédié confirmés. La vue depuis un second client reste à vérifier. |
+| 55 | `test/live.js` mesure la lumière sur le torse dans la soute et la station. `test/model.js` compare le rendu et le retour au studio. | Dos comparé en extérieur spatial. La comparaison en partie dans les deux intérieurs reste à faire. |
 | 56 | `test:offline` vérifie le démarrage du worker de compression sans réseau et la relecture du ZIP. `test:performance` mesure la cadence en studio, dans l’Isanth et la station. | Mesure des mises à jour rendues par le navigateur, sans mesure de présentation physique à l’écran. |
 | 57 | `test:endurance` ouvre huit projets dont un à 32 calques sur le corps. Chaque cycle change d’onglet, peint, annule, rétablit et attend la sauvegarde. Les documents sont comparés après rechargement puis les huit archives sont relues. | Une seule session automatisée ne couvre pas toutes les limites du stockage. |
 | 58 | `test/inputs.js` applique un contact tactile et deux pressions de stylet (25 % et 90 %) via Chromium. Il compare le nombre de pixels peints et leur opacité. | Périphériques physiques à valider. |
@@ -16,6 +16,22 @@ La version candidate sert à recueillir les retours sur le port 8007. La décisi
 | 61 | `test/support.js` parcourt dix étapes en deux parcours, rouvre l’illustration, change de langue et contrôle la sélection des deux décors. `test/manual.js` vérifie les images et les deux repères de chaque fiche. | Les gestes effectués par l’utilisateur pendant les parcours modifient le projet ouvert. |
 | 62 | `test/support.js` vérifie le nom fixe du fichier JSON, les dix champs autorisés, la concordance avec l’aperçu et la libération de l’URL. Les tests exercent aussi le repli 2D et l’affichage compact. | Le partage reste volontaire. Aucun rapport n’est envoyé automatiquement. |
 | 63 | Recette publique sur HTTPS, collecte des retours par les canaux habituels, reproduction et correction avant décision. | Aucun retour d’utilisateur externe ne peut être présumé. |
+
+## Essai dans StarMade du 13 décembre 2026
+
+Le [lanceur Linux](https://github.com/StarMade-Community/StarMade-Launcher-v4/releases/tag/v4.2.26) 4.2.26 a démarré une copie isolée de StarMade 0.304.7, build 20260628_193755. Empreinte SHA-256 de l’AppImage vérifiée avant lancement `33f48c770cd9e31a38e7da5ab7c592762a1bc676863507758783d3445fb3f2b8`. Environnement Java 21, Xvfb, llvmpipe, 1 024 × 768 et textures Default 64. Le client et le serveur dédié communiquaient uniquement par boucle locale dans un espace réseau privé. Les mondes et les comptes de production sont restés à part.
+
+1. Conserver le fichier issu de `test/live.js` sur la candidate HTTPS. Dans la copie du jeu, choisir ce fichier renommé `SkinCreator.smskin` sous **Options → General → Path to player skin → Browse**. Enregistrer et relancer.
+2. En solo, le client a chargé les quatre textures du joueur de test. Le serveur intégré a signalé `NoSuchFileException: SkinTest_skin_upload_tmp.zip` dans `SkinManager.updateServer:264` après la fin annoncée du transfert. La cause reste inconnue. La présence du fichier dans le cache du client ne prouve pas sa réception par ce serveur.
+3. Démarrer un serveur dédié dans un autre répertoire et se connecter au port 4242. Le serveur a terminé le transfert et extrait les quatre PNG. Le client a reçu la notification de changement de texture. Pour reproduire la vérification, passer les quatre archives et le dossier extrait à la commande suivante.
+
+```sh
+node test/received.js "$export_smskin" "$cache_solo" "$cache_multijoueur" "$archive_serveur" "$dossier_png_serveur"
+```
+
+[Résultat de la comparaison](interop-1.0.json) · Les deux caches du client et le fichier du serveur dédié sont identiques aux 40 512 octets de l’export. Les quatre PNG du serveur sont identiques aux entrées correspondantes. Le contrôle échoue dès la première différence. Un seul client était connecté.
+
+4. Comparer la capture sans interface prise en partie à la troisième personne avec le même fichier rouvert dans SkinCreator. Choisir **Dos**, masquer le casque et sélectionner **Extérieur spatial**. À 64 % de zoom, le motif cyan part du bord gauche du dos et s’incurve vers la droite aux mêmes endroits sur les deux vues. La combinaison reste plus claire dans SkinCreator, même avec la luminosité à 10 %. La pose des bras et les sources lumineuses diffèrent. Cette comparaison confirme l’orientation du motif dorsal, sans certifier la fidélité des teintes ni les autres surfaces.
 
 ## Recette sur appareil et en partie
 

@@ -1,0 +1,38 @@
+{
+  "archives": {
+    "source": {
+      "bytes": 40512,
+      "sha256": "88e630b089177bd75dd5502806a30a7fc6bbf1f99ebae66c7712a9efa54dfd82"
+    },
+    "solo": {
+      "bytes": 40512,
+      "sha256": "88e630b089177bd75dd5502806a30a7fc6bbf1f99ebae66c7712a9efa54dfd82"
+    },
+    "multiplayer": {
+      "bytes": 40512,
+      "sha256": "88e630b089177bd75dd5502806a30a7fc6bbf1f99ebae66c7712a9efa54dfd82"
+    },
+    "server": {
+      "bytes": 40512,
+      "sha256": "88e630b089177bd75dd5502806a30a7fc6bbf1f99ebae66c7712a9efa54dfd82"
+    }
+  },
+  "textures": {
+    "skin_main_diff.png": {
+      "bytes": 29133,
+      "sha256": "b377b141dc5d437e933f256f8cf26b0a1166ac8cf1b700081665769fbec8ac09"
+    },
+    "skin_main_em.png": {
+      "bytes": 3850,
+      "sha256": "daaead89602967dcac8a8214316d04a614667a1314fcfbaa9f1760ae04a04a91"
+    },
+    "skin_helmet_diff.png": {
+      "bytes": 6419,
+      "sha256": "8a7fe71d5b8ec0a20e56c6f4480dbd9e69f50744e28fe01aa4640237e65d29b2"
+    },
+    "skin_helmet_em.png": {
+      "bytes": 1501,
+      "sha256": "0ce2b1a1db64b4f4374977d8598a0db0683ff8507de79aa95000d57ac57345cb"
+    }
+  }
+}
