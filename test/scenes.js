@@ -20,6 +20,10 @@ export async function savedScenes(page) {
   await click("lightSettings");
   await click("sceneBank");
   await click("saveScene");
+  // The empty-name handler schedules focus on the next animation frame.
+  await page.waitForFunction(
+    () => document.activeElement === document.getElementById("sceneName"),
+  );
   assert.ok(
     await $("sceneName").evaluate((el) => document.activeElement === el),
   );
