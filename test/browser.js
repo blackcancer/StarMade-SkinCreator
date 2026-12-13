@@ -1,3 +1,5 @@
+import { darkness } from "./darkness.js";
+import { backdrop } from "./backdrop.js";
 import { inputs } from "./inputs.js";
 import { accessibility } from "./accessibility.js";
 import { assistance } from "./support.js";
@@ -610,7 +612,15 @@ try {
   total.merge(await page.evaluate(() => window.__coverage__));
   assert.deepEqual(errors, []);
   await page.close();
-  for (const suite of [shelves, variants, inputs, accessibility, assistance]) {
+  for (const suite of [
+    shelves,
+    variants,
+    inputs,
+    accessibility,
+    assistance,
+    backdrop,
+    darkness,
+  ]) {
     const fresh = await browser.newPage({
       hasTouch: suite === inputs,
       locale: "fr",

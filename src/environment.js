@@ -53,6 +53,43 @@ export function environment(scene, h, renderer, camera, rings) {
   scene.add(stars);
   const cut = new T.Plane();
   renderer.localClippingEnabled = true;
+  // Only consecutive animation frames with a fixed camera can share lighting.
+  // Replay it on the original clipped geometry so walls still write depth.
+  const origin = new T.Vector2();
+  const cached = new T.ShaderMaterial({
+    uniforms: { frame: { value: null }, size: { value: new T.Vector2() } },
+    clipping: true,
+    clippingPlanes: [cut],
+    vertexShader: `
+      #include <clipping_planes_pars_vertex>
+      void main() {
+        vec4 mvPosition = modelViewMatrix * vec4(position,1.);
+        gl_Position = projectionMatrix * mvPosition;
+        #include <clipping_planes_vertex>
+      }`,
+    fragmentShader: `
+      uniform sampler2D frame;
+      uniform vec2 size;
+      #include <clipping_planes_pars_fragment>
+      void main() {
+        #include <clipping_planes_fragment>
+        gl_FragColor = texture2D(frame,gl_FragCoord.xy / size);
+      }`,
+  });
+  const frame = cached.uniforms.frame;
+  let structureInView;
+  function release() {
+    if (frame.value) {
+      frame.value.dispose();
+      frame.value = null;
+    }
+  }
+  function capture() {
+    const { width, height } = renderer.domElement;
+    cached.uniforms.size.value.set(width, height);
+    frame.value = new T.FramebufferTexture(width, height);
+    renderer.copyFramebufferToTexture(origin, frame.value);
+  }
   function create(name, custom) {
     if (!map) {
       map = new T.DataTexture(unpack(designs.atlas), 512, 1024);
@@ -97,6 +134,8 @@ export function environment(scene, h, renderer, camera, rings) {
         );
     };
     const room = new T.Group();
+    // Draw the structure before any actor, so the cached color contains no skin.
+    room.renderOrder = -1;
     room.position.y = -h * 0.5;
     room.scale.setScalar(unit);
     room.rotation.y =
@@ -140,7 +179,7 @@ export function environment(scene, h, renderer, camera, rings) {
     room.add(shade);
     for (const child of room.children) if (child.isMesh) child.layers.set(1);
     bulbs.forEach(configure);
-    rooms.set(name, { room, bulbs });
+    rooms.set(name, { room, bulbs, structure });
     scene.add(room);
   }
   return {
@@ -174,10 +213,26 @@ export function environment(scene, h, renderer, camera, rings) {
       for (const { room } of rooms.values()) room.rotation.y += next - bearing;
       bearing = next;
     },
-    clip() {
+    release,
+    draw(fixed) {
       // Cut away walls behind the camera-facing side of the astronaut.
       camera.getWorldDirection(cut.normal);
       cut.constant = unit * 1.25;
+      const mesh = structureInView;
+      if (!fixed || !mesh || shadows) {
+        release();
+        renderer.render(scene, camera);
+        return;
+      }
+      const { material, onAfterRender } = mesh;
+      try {
+        if (frame.value) mesh.material = cached;
+        else mesh.onAfterRender = capture;
+        renderer.render(scene, camera);
+      } finally {
+        mesh.material = material;
+        mesh.onAfterRender = onAfterRender;
+      }
     },
     show(name, brightness) {
       const interior = rooms.has(name) || Object.hasOwn(designs.rooms, name);
@@ -185,6 +240,7 @@ export function environment(scene, h, renderer, camera, rings) {
       rings.visible = !interior;
       scene.background = interior ? new T.Color(0x080f1c) : null;
       if (interior && !rooms.has(name)) create(name);
+      structureInView = rooms.get(name)?.structure;
       for (const [id, { room, bulbs }] of rooms) {
         room.visible = id === name;
         for (const { light, power } of bulbs)

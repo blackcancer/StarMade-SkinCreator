@@ -1,4 +1,4 @@
-# Recette de la version candidate 1.0.0-rc.1
+# Recette de la version candidate 1.0.0-rc.2
 
 La version candidate sert à recueillir les retours sur le port 8007. La décision de publier une version stable reste ouverte. Les preuves obtenues dans un navigateur automatisé, avec les classes du jeu ou sous affichage virtuel ne suffisent pas à certifier les usages sur matériel physique.
 
@@ -19,7 +19,7 @@ La version candidate sert à recueillir les retours sur le port 8007. La décisi
 
 ## Essai dans StarMade du 13 décembre 2026
 
-Le [lanceur Linux](https://github.com/StarMade-Community/StarMade-Launcher-v4/releases/tag/v4.2.26) 4.2.26 a démarré une copie isolée de StarMade 0.304.7, build 20260628_193755. Empreinte SHA-256 de l’AppImage vérifiée avant lancement `33f48c770cd9e31a38e7da5ab7c592762a1bc676863507758783d3445fb3f2b8`. Environnement Java 21, Xvfb, llvmpipe, 1 024 × 768 et textures Default 64. Le client et le serveur dédié communiquaient uniquement par boucle locale dans un espace réseau privé. Les mondes et les comptes de production sont restés à part.
+Essai sur la version 1.0.0-rc.1. Le [lanceur Linux](https://github.com/StarMade-Community/StarMade-Launcher-v4/releases/tag/v4.2.26) 4.2.26 a démarré une copie isolée de StarMade 0.304.7, build 20260628_193755. Empreinte SHA-256 de l’AppImage vérifiée avant lancement `33f48c770cd9e31a38e7da5ab7c592762a1bc676863507758783d3445fb3f2b8`. Environnement Java 21, Xvfb, llvmpipe, 1 024 × 768 et textures Default 64. Le client et le serveur dédié communiquaient uniquement par boucle locale dans un espace réseau privé. Les mondes et les comptes de production sont restés à part.
 
 1. Conserver le fichier issu de `test/live.js` sur la candidate HTTPS. Dans la copie du jeu, choisir ce fichier renommé `SkinCreator.smskin` sous **Options → General → Path to player skin → Browse**. Enregistrer et relancer.
 2. En solo, le client a chargé les quatre textures du joueur de test. Le serveur intégré a signalé `NoSuchFileException: SkinTest_skin_upload_tmp.zip` dans `SkinManager.updateServer:264` après la fin annoncée du transfert. La cause reste inconnue. La présence du fichier dans le cache du client ne prouve pas sa réception par ce serveur.
@@ -52,7 +52,7 @@ Indiquer l’appareil, la version, les étapes de reproduction, le résultat att
 - Pour la mise à jour, la 0.9.9 a cédé la place à la 1.0.0-rc.1 après mise en cache des 437 ressources. Le test vérifie les octets de la page, les deux onglets et le rétablissement du projet. Une coupure avant la fin du téléchargement laisse la version antérieure utilisable.
 - Le test sans réseau a lancé le worker de compression, téléchargé le ZIP, extrait le fichier .smskin puis comparé la texture diffuse du corps à celle de l’export individuel. Les essais de mise en page ont réussi dans Chromium 153, Firefox 155 et WebKit 26.6 sur Linux. Firefox utilise la 2D sans affichage et la 3D avec Xvfb.
 
-## Cadence mesurée le 13 décembre 2026
+## Cadence mesurée le 13 décembre 2026 · 1.0.0-rc.1
 
 **Seuil non atteint.** L’essai bloquant `node test/performance.js` a rendu le code 1. Essai sur le build minifié sans autre recette graphique simultanée, avec Chromium 153.0.8010.12 sous Linux, huit processeurs logiques Haswell et rendu logiciel SwiftShader. Fenêtre de 1 280 × 800, animation StandWalkN, préchauffage de 1,5 seconde par scène puis mesure sur dix secondes. Les [mesures brutes](performance.json) contiennent les durées, le nombre d’intervalles et le 95e centile du temps entre mises à jour.
 
@@ -63,3 +63,38 @@ Indiquer l’appareil, la version, les étapes de reproduction, le résultat att
 | 33 % · 237 × 211 | 53,40 | 16,74 | 23,84 |
 
 Réduire la résolution d’aperçu accélère l’animation sur ce système. La marge par rapport aux 60 images par seconde reste importante dans les intérieurs. La performance sur GPU physique demeure inconnue.
+
+## Animation à caméra fixe · 1.0.0-rc.2
+
+Une fois les blocs éclairés et avant de dessiner le personnage, le moteur conserve leur couleur dans une texture de la taille de l’aperçu. Aux images suivantes, il redessine la géométrie des blocs avec cette couleur. Le plan de coupe et la profondeur restent actifs. Les personnages, leurs éclairages, les halos et les ombres au sol sont dessinés séparément. La texture est libérée à la pause et invalidée lors d’un changement de vue, de décor, de réglage ou de résolution. La rotation automatique et les ombres dynamiques utilisent le rendu complet.
+
+Le test de référence `test/backdrop.js` a d’abord échoué sur la rc.1 qui ne réutilisait aucune image. Dans chaque intérieur, il contrôle une copie sur six images, une variation de la pose et un écart moyen inférieur à 0,5 par canal RGBA sur 255 avec le rendu intégral de la même pose. Il contrôle aussi le renouvellement de la texture après un réglage et un redimensionnement, l’absence de copie en rotation et avec ombres dynamiques et l’absence d’erreur WebGL.
+
+**Seuil non atteint.** Le 13 décembre 2026, `npm run test:performance` a rendu le code 1. Les [mesures avant la correction des lumières ambiantes](performance-rc2-initial.json) ont été prises avec le même script, le même moteur logiciel, la même fenêtre et le même processeur que la [rc.1](performance.json). La charge de l’hôte partagé peut varier. Le studio ne bénéficie pas du cache et sa cadence varie aussi entre les deux essais.
+
+| Rendu pendant la lecture | Studio (images/s) | Isanth (images/s) | Trade Outpost (images/s) |
+| --- | ---: | ---: | ---: |
+| 100 % · 720 × 642 | 29,17 | 14,43 | 16,40 |
+| 50 % · 360 × 321 | 54,36 | 30,93 | 34,58 |
+| 33 % · 237 × 211 | 59,23 | 40,82 | 45,56 |
+
+Le [build final déployé](performance-rc2.json) a été remesuré avec `node test/performance.js`, seul test graphique actif. Le contrôle a de nouveau rendu le code 1. Les deux intérieurs progressent par rapport à la rc.1 aux trois résolutions. Les résultats du studio fluctuent en fonction de la charge.
+
+| Rendu pendant la lecture | Studio (images/s) | Isanth (images/s) | Trade Outpost (images/s) |
+| --- | ---: | ---: | ---: |
+| 100 % · 720 × 642 | 24,06 | 9,35 | 14,16 |
+| 50 % · 360 × 321 | 34,77 | 26,80 | 36,17 |
+| 33 % · 237 × 211 | 58,30 | 44,80 | 45,41 |
+
+## Comparaison de l’éclairage · 1.0.0-rc.2
+
+Les scènes OgreMax du corps et du casque importaient chacune une lumière ambiante indépendante du curseur. L’abaissement du minimum à zéro laissait une moyenne RVB de 73,91 sur 255 en studio, même en coupant l’émission. Après correction, `test/darkness.js` relève 0 à luminosité nulle, 9,33 à 1 %, 46,88 à 10 % et 144,84 à 100 % sur une zone de 16 × 16 pixels au centre du dos au repos dans Chromium. La mesure à 100 % avant correction était également de 144,84. Le test vérifie les valeurs croissantes et la correspondance dans les deux sens entre les cinq champs numériques et leurs curseurs.
+
+La capture prise dans StarMade avec l’export de la rc.1 a été rapprochée d’une nouvelle vue du même fichier dans la rc.2, en 1 024 × 768. Dans **Personnage**, choisir **Dos**, masquer le casque, sélectionner **Extérieur spatial** et réduire le zoom à 64 %. Saisir une luminosité de 5 % et une intensité d’émission de 191 %, avec l’exposition à 100 %. Ces valeurs ont été ajustées pour cette capture. Les sources de lumière, la pose et le fond diffèrent.
+
+| Zone | En partie | rc.1 à 10 % de luminosité et 100 % d’émission | rc.2 avec les réglages ci-dessus |
+| --- | --- | --- | --- |
+| Tissu sous le motif, moyenne RVB arrondie | 24, 24, 24 | 79, 80, 81 | 24, 24, 26 |
+| Cyan dominant du tracé | 81, 211, 255 | 57, 173, 255 | 70, 211, 255 |
+
+Le carré de tissu mesure 16 × 16 pixels et commence en (502, 509) dans le jeu et (502, 367) dans les aperçus. Le motif reste légèrement différent sur le canal rouge. Une seule vue ne permet pas de généraliser ces réglages aux autres scènes.

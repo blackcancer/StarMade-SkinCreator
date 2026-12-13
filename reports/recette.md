@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 1.0.0-rc.1
+# Recette du 13 décembre 2026 · SkinCreator 1.0.0-rc.2
 
 Les points 54 à 63 de la [feuille de route](roadmap-1.0.md) font l’objet de la [validation de la candidate](validation-1.0.md). La couverture du code ne vaut pas validation de la version stable. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 49 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 956/4 956 lignes, 1 942/1 942 branches, 1 047/1 047 fonctions et 5 585/5 585 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 49 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 983/4 983 lignes, 1 956/1 956 branches, 1 049/1 049 fonctions et 5 615/5 615 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,14 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Le [test multijoueur isolé](validation-1.0.md#essai-dans-starmade-du-13-décembre-2026) couvre un client et un serveur dédié. Les essais avec un second joueur, sur téléphone physique ou depuis un réseau tiers restent ouverts.
+
+## Version candidate · 1.0.0-rc.2
+
+- Le décor conserve sa profondeur et réutilise la couleur des blocs éclairés pendant les animations à caméra fixe. Le [rapport des mesures](validation-1.0.md) détaille les comparaisons de pixels et les cadences par environnement. Le seuil de 60 images par seconde sur toutes les scènes reste non atteint en rendu logiciel.
+- Le réglage de luminosité pilote désormais les lumières ambiantes importées du modèle et du casque. Le test vérifie l’extinction et les cinq paires de champs et curseurs. Les cinq paires restent séparées, avec les libellés accessibles traduits, aux largeurs de 320, 390, 801 et 1 440 pixels sur les trois moteurs dans les six langues. Les douze illustrations des fiches Personnage et Réglages de lumière et leurs repères sont actualisés dans les six langues.
+- Migration depuis la copie du build public 1.0.0-rc.1. Le nouveau cache de 437 ressources a été contrôlé avant fermeture de l’ancien onglet. Le test de reprise hors connexion retrouve les deux documents et vérifie l’annulation et le rétablissement. Les tests de peinture, de manuel et d’export ZIP hors ligne ainsi que le contrôle visuel sur le bundle minifié ont réussi.
+- Sous Linux, la matrice de neuf largeurs et six langues a réussi avec Chromium 153 et WebKit 26.6 en 3D et Firefox 155 en repli 2D. Le test distinct de rendu animé a exercé Firefox en 3D avec Xvfb ainsi que Chromium et WebKit. Pour les deux intérieurs, l’écart moyen de couleur par canal entre le décor réutilisé et le recalcul complet est inférieur à 0,001 sur 255 sur ces trois moteurs.
+- Les essais dans le client StarMade et la session d’endurance de 30 minutes ont porté sur la rc.1. La nouvelle comparaison du dos utilise le même fichier que cette partie. Après le déploiement, la commande `npm run test:game` a chargé les quatre textures de la rc.2 avec PlayerSkin et les a réexportées sans différence. Le fichier obtenu par `test/live.js` sur HTTPS a la même empreinte que celui du test en partie. La comparaison de la rc.2 avec les caches et fichiers du serveur dédié de la rc.1 donne exactement le [rapport initial](interop-1.0.json).
 
 ## Version candidate · 1.0.0-rc.1
 

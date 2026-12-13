@@ -33,6 +33,7 @@ export async function sceneView(canvas, maps) {
     return tex;
   });
   const mixers = [];
+  const ambient = [];
   const meshes = [[], []];
   parts.forEach((part, index) => {
     const mat = new T.MeshStandardMaterial({
@@ -43,6 +44,8 @@ export async function sceneView(canvas, maps) {
       roughness: 0.82,
     });
     part.traverse((node) => {
+      // PlayerMdl and AccHelmet each import an ambient light from OgreMax.
+      if (node.isAmbientLight) ambient.push(node);
       if (node.isMesh) {
         node.castShadow = node.receiveShadow = true;
         node.material = mat;
@@ -125,9 +128,8 @@ export async function sceneView(canvas, maps) {
     resize();
     return true;
   }
-  function render() {
-    backdrop.clip();
-    renderer.render(scene, camera);
+  function render(fixedPoseCamera = false) {
+    backdrop.draw(fixedPoseCamera);
     if (mirror) {
       mirror.width = canvas.width;
       mirror.height = canvas.height;
@@ -195,7 +197,7 @@ export async function sceneView(canvas, maps) {
       Math.floor(action.time * fps),
       Math.ceil(action.getClip().duration * fps) - 1,
     );
-    render();
+    render(dt > 0 && !controls.autoRotate);
   }
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000);
@@ -223,6 +225,7 @@ export async function sceneView(canvas, maps) {
   }
   scale.onchange = motionResolution;
   function playback(play, spin) {
+    backdrop.release();
     animating = play;
     controls.autoRotate = spin;
     motionResolution();
@@ -267,6 +270,7 @@ export async function sceneView(canvas, maps) {
     sky.color.setHex(top);
     key.color.setHex(side);
     rim.color.setHex(back);
+    for (const light of ambient) light.intensity = brightness;
     sky.intensity = (inside ? 0.62 : 1.9) * brightness;
     key.intensity = (inside ? 0.25 : 2.2) * brightness;
     rim.intensity = (inside ? 0.18 : 2.8) * brightness;

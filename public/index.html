@@ -7,7 +7,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#111a27" />
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=1.0.0-rc.1" />
+    <link rel="stylesheet" href="style.css?v=1.0.0-rc.2" />
   </head>
   <body>
     <header>
@@ -15,7 +15,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v1.0.0-rc.1</span><i></i>
+      <span class="version">v1.0.0-rc.2</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -1070,14 +1070,23 @@
               </option>
             </select></label
           >
-          <label
-            >Luminosité<input
-              id="power"
-              type="range"
-              min="10"
-              max="200"
-              value="100"
-          /></label>
+          <div class="lightLevel">
+            <label
+              >Luminosité<input
+                id="power"
+                type="range"
+                min="0"
+                max="200"
+                value="100"
+            /></label>
+            <span class="measure"
+              ><input
+                type="number"
+                id="powerField"
+                aria-label="Luminosité"
+              />%</span
+            >
+          </div>
           <hr />
           <details>
             <summary id="interiors">Décor et placement</summary>
@@ -1121,33 +1130,65 @@
           <button id="explore">Caméra libre</button>
           <details>
             <summary id="lightSettings">Réglages de lumière</summary>
-            <label
-              >Exposition<input
-                id="exposure"
-                type="range"
-                min="10"
-                max="250"
-                value="100"
-            /></label>
-            <label
-              >Intensité de l’émission<input
-                id="radiance"
-                type="range"
-                min="0"
-                max="300"
-                value="100"
-            /></label>
-            <label
-              >Halo<input id="halo" type="range" min="0" max="100" value="0"
-            /></label>
-            <label
-              >Atténuation<input
-                id="attenuation"
-                type="range"
-                min="40"
-                max="200"
-                value="100"
-            /></label>
+            <div class="lightLevel">
+              <label
+                >Exposition<input
+                  id="exposure"
+                  type="range"
+                  min="10"
+                  max="250"
+                  value="100"
+              /></label>
+              <span class="measure"
+                ><input
+                  type="number"
+                  id="exposureField"
+                  aria-label="Exposition"
+                />%</span
+              >
+            </div>
+            <div class="lightLevel">
+              <label
+                >Intensité de l’émission<input
+                  id="radiance"
+                  type="range"
+                  min="0"
+                  max="300"
+                  value="100"
+              /></label>
+              <span class="measure"
+                ><input
+                  type="number"
+                  id="radianceField"
+                  aria-label="Intensité de l’émission"
+                />%</span
+              >
+            </div>
+            <div class="lightLevel">
+              <label
+                >Halo<input id="halo" type="range" min="0" max="100" value="0"
+              /></label>
+              <span class="measure"
+                ><input type="number" id="haloField" aria-label="Halo" />%</span
+              >
+            </div>
+            <div class="lightLevel">
+              <label
+                >Atténuation<input
+                  id="attenuation"
+                  type="range"
+                  min="40"
+                  max="200"
+                  value="100"
+              /></label>
+              <span class="measure"
+                ><input
+                  type="number"
+                  id="attenuationField"
+                  aria-label="Atténuation"
+                />%</span
+              >
+            </div>
             <label
               ><input id="shadows" type="checkbox" />Ombres dynamiques</label
             >
@@ -2032,6 +2073,6 @@
     </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=1.0.0-rc.1"></script>
+    <script type="module" src="app.js?v=1.0.0-rc.2"></script>
   </body>
 </html>

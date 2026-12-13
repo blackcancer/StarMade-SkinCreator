@@ -1,0 +1,122 @@
+{
+  "browser": "153.0.8010.12",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "cpu": "Intel Core Processor (Haswell, no TSX)",
+  "logicalCores": 8,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "width": 720,
+  "height": 642,
+  "samples": [
+    {
+      "scene": "studio",
+      "scale": 1,
+      "size": [
+        720,
+        642
+      ],
+      "frames": 292,
+      "durationMs": 10010,
+      "fps": 29.17,
+      "p95Ms": 45.8
+    },
+    {
+      "scene": "isanth",
+      "scale": 1,
+      "size": [
+        720,
+        642
+      ],
+      "frames": 145,
+      "durationMs": 10049,
+      "fps": 14.43,
+      "p95Ms": 83.5
+    },
+    {
+      "scene": "outpost",
+      "scale": 1,
+      "size": [
+        720,
+        642
+      ],
+      "frames": 164,
+      "durationMs": 10003,
+      "fps": 16.4,
+      "p95Ms": 74.6
+    },
+    {
+      "scene": "studio",
+      "scale": 0.5,
+      "size": [
+        360,
+        321
+      ],
+      "frames": 544,
+      "durationMs": 10007,
+      "fps": 54.36,
+      "p95Ms": 22.8
+    },
+    {
+      "scene": "isanth",
+      "scale": 0.5,
+      "size": [
+        360,
+        321
+      ],
+      "frames": 310,
+      "durationMs": 10023,
+      "fps": 30.93,
+      "p95Ms": 41.9
+    },
+    {
+      "scene": "outpost",
+      "scale": 0.5,
+      "size": [
+        360,
+        321
+      ],
+      "frames": 345,
+      "durationMs": 9978,
+      "fps": 34.58,
+      "p95Ms": 36.5
+    },
+    {
+      "scene": "studio",
+      "scale": 0.33,
+      "size": [
+        237,
+        211
+      ],
+      "frames": 593,
+      "durationMs": 10012,
+      "fps": 59.23,
+      "p95Ms": 19.2
+    },
+    {
+      "scene": "isanth",
+      "scale": 0.33,
+      "size": [
+        237,
+        211
+      ],
+      "frames": 409,
+      "durationMs": 10019,
+      "fps": 40.82,
+      "p95Ms": 34.8
+    },
+    {
+      "scene": "outpost",
+      "scale": 0.33,
+      "size": [
+        237,
+        211
+      ],
+      "frames": 456,
+      "durationMs": 10010,
+      "fps": 45.56,
+      "p95Ms": 28.7
+    }
+  ]
+}

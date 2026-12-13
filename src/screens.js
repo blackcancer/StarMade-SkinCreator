@@ -310,7 +310,7 @@ export const screens = {
       width: 226,
       height: 288,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 253, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],
@@ -933,7 +933,7 @@ export const screens = {
       width: 226,
       height: 288,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 253, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],
@@ -1556,7 +1556,7 @@ export const screens = {
       width: 226,
       height: 288,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 253, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],
@@ -2179,7 +2179,7 @@ export const screens = {
       width: 226,
       height: 288,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 253, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],
@@ -2802,7 +2802,7 @@ export const screens = {
       width: 226,
       height: 288,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 253, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],
@@ -3425,7 +3425,7 @@ export const screens = {
       width: 226,
       height: 294,
       marks: [
-        [12, 28, 201, 28],
+        [12, 28, 141, 28],
         [16, 259, 13, 13],
       ],
       labels: ["Exposition", "Ombres dynamiques"],

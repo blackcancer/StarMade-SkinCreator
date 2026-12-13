@@ -13,7 +13,16 @@ export function controls() {
     range.addEventListener("input", () => display(range));
     display(range);
   }
-  for (const id of ["size", "alpha", "opacity"]) {
+  for (const id of [
+    "size",
+    "alpha",
+    "opacity",
+    "power",
+    "exposure",
+    "radiance",
+    "halo",
+    "attenuation",
+  ]) {
     const range = $(id),
       field = $(id + "Field");
     field.min = range.min;

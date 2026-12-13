@@ -2,7 +2,11 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
-## Version candidate 1.0.0-rc.1
+## Version candidate 1.0.0-rc.2
+
+Dans **Personnage**, saisissez le pourcentage à côté du curseur de luminosité. La valeur 0 permet d’isoler les pixels émissifs du personnage. **Réglages de lumière** permet aussi de saisir l’exposition, l’intensité de l’émission, le halo et l’atténuation. Les réglages de la scène laissent les textures exportées intactes.
+
+Pendant la lecture d’une animation à caméra fixe, SkinCreator réutilise l’éclairage du décor. Le personnage reste éclairé en temps réel. Un changement de vue, de résolution ou de lumière actualise le décor. La rotation automatique et les ombres dynamiques conservent le calcul complet à chaque image.
 
 - **Aide → Premiers pas** propose deux parcours de cinq étapes. Choisissez Peinture pour découvrir la texture à plat, le crayon, les formes et l’émission. Éclairage vous emmène dans la soute de l’Isanth et la salle de la station avant de régler la lumière et la caméra. Vous travaillez sur le projet actif. Pour essayer sans le modifier, ouvrez d’abord un nouvel onglet dans le menu Fichier.
 - Chaque étape affiche une capture annotée. Cliquez sur **Essayer**, utilisez l’outil dans l’éditeur et avancez avec **Suivant**. Le nom de l’étape rouvre la fiche. La croix quitte le parcours.
@@ -141,6 +145,8 @@ Deux essais plus longs complètent la recette. `npm run test:endurance` enchaîn
 Pour simuler une mise à jour, indiquez le dossier du build précédent avec `PREVIOUS_BUILD=/chemin/vers/le/build/précédent npm run test:update`. Le test change de version à adresse constante, ferme le dernier onglet de l’ancienne version et contrôle la reprise des deux documents et de l’historique sans réseau. En usage courant, fermez toutes les fenêtres de l’éditeur pour que le navigateur puisse activer la nouvelle version mise en cache.
 
 Pour contrôler les trois moteurs, installez aussi les navigateurs Firefox et WebKit de Playwright avec leurs dépendances Linux, puis exécutez `npm run test:engines`. Les captures de chaque moteur sont produites dans .tmp.
+
+Pour comparer les rendus animés dans la soute et la station, lancez `npm run test:renderers` avec un affichage disponible pour Firefox. Sur un serveur Linux doté de Xvfb, utilisez `xvfb-run -a npm run test:renderers`. Ce test exige la 3D sur les trois moteurs. Il compare les pixels de la même pose avec et sans réutilisation de l’éclairage, puis vérifie le changement de résolution, les ombres et la rotation.
 
 npm start sert une prévisualisation HTTP locale sur le port 8007 si celui-ci est libre. Sur l’hôte de production, utiliser npm run test:live. Les tests instrumentés utilisent leur propre port local et ne dépendent pas du service public.
 

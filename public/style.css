@@ -1726,6 +1726,21 @@ nav {
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
 }
+#studio .lightLevel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 8px;
+  margin-block: 9px;
+}
+#studio .lightLevel label {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+#studio .lightLevel input[type="number"] {
+  width: 36px;
+  padding: 0 2px;
+}
 #studio input[type="range"] {
   width: 100%;
 }
