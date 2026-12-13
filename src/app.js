@@ -1,3 +1,6 @@
+import { editable, itemTools } from "./items.js";
+import { seamImage } from "./seams.js";
+import { graphics } from "./graphics.js";
 import { drafting } from "./rulers.js";
 import { divider, magnifier } from "./precision.js";
 import { documents } from "./documents.js";
@@ -184,7 +187,9 @@ function report(label) {
   status = label;
   $("status").textContent = t(label);
 }
+const media = graphics();
 installLocale(() => {
+  media.labels();
   clearTimeout(timer);
   $("message").textContent = "";
   report(status);
@@ -225,6 +230,15 @@ function copy(dest, src) {
   dest.width = dest.height = src.width;
   ctx(dest).drawImage(src, 0, 0);
 }
+const items = itemTools({
+  active,
+  stack,
+  select: (i) => (selected = i),
+  commit,
+  preview,
+  alert: message,
+  state: () => ({ view, index }),
+});
 const selection = selectionEditor($("selection"), commit);
 const layerUI = layerControls({
   stack,
@@ -243,6 +257,7 @@ const regions = regionTools({
   index: () => index,
   commit,
   preview,
+  linked: layerUI.linked,
   locked: layerUI.locked,
   protection,
   flat: () => {
@@ -254,14 +269,43 @@ const solos = new WeakMap();
 function compose(i) {
   flatten(maps[i], project.stacks[i]);
 }
+function seams() {
+  const show = $("showSeams").checked;
+  $("fixSeams").hidden = $("seamMap").hidden = !show;
+  if (show) seamImage(active().canvas, view.uv[index >> 1].seams, $("seamMap"));
+}
+$("showSeams").onchange = () => {
+  if (mode === "solid") switchMode("split");
+  seams();
+};
+$("fixSeams").onclick = () => {
+  if (layerUI.locked([active()])) return;
+  seamImage(active().canvas, view.uv[index >> 1].seams, null, {
+    ...options(),
+    alphaLock: active().alphaLock,
+  });
+  commit();
+};
 function preview() {
+  seams();
   clearImprint();
   compose(index);
   compose(index ^ 1);
   copy($("atlas"), maps[index]);
+  const refs = stack().filter((l) => l.reference && l.visible && !hidden(l));
+  const overlay = $("referenceMap");
+  overlay.hidden = !refs.length;
+  if (refs.length) {
+    overlay.width = overlay.height = sizes[index];
+    flatten(
+      overlay,
+      refs.map((l) => ({ ...l, reference: false, clip: false })),
+    );
+  }
   view?.refresh();
 }
 function panel() {
+  seams();
   regions.list();
   path.reset();
   for (const [id, on] of Object.entries({
@@ -330,6 +374,7 @@ function panel() {
   $("add").disabled = $("duplicate").disabled = stack().length >= 32;
   $("opacity").value = active().opacity;
   layerUI.sync();
+  items.sync();
   lab.update($("add").disabled);
   docs.sync();
   commands.pins();
@@ -589,6 +634,7 @@ function showColor() {
   };
   const hex = "#" + [5, 3, 1].map(component).join("");
   $("color").value = $("hex").value = hex;
+  media.paint();
   $("addColor").disabled = palette.includes(hex);
   $("addColor").classList.toggle("remove", favorites.includes(hex));
   $("addColor").title = t(
@@ -753,8 +799,18 @@ for (const id of [
       commit();
       return;
     }
-    if (id !== "copyArea" && layerUI.locked([l])) return;
+    const layers = [
+      "moveArea",
+      "resizeArea",
+      "rotateArea",
+      "flipX",
+      "flipY",
+    ].includes(id)
+      ? layerUI.linked()
+      : [l];
+    if (id !== "copyArea" && layerUI.locked(layers)) return;
     selection.operate(id, l.canvas, {
+      layers,
       alphaLock: l.alphaLock,
       protection: protection(),
       scale: number("scaleArea") / 100,
@@ -814,7 +870,10 @@ function updateTools() {
     el.classList.toggle("on", el.dataset.tool === id);
     el.setAttribute("aria-pressed", el.dataset.tool === id);
   }
-  $("secondary").parentElement.hidden = !["linear", "radial"].includes(id);
+  $("gradientSettings").hidden = !["linear", "radial"].includes(id);
+  $("ditherSettings").hidden = id !== "dither";
+  $("secondary").parentElement.hidden =
+    $("gradientSettings").hidden && $("ditherSettings").hidden;
   $("strength").parentElement.hidden = !["lighten", "darken", "noise"].includes(
     id,
   );
@@ -824,6 +883,7 @@ function updateTools() {
   $("stamps").hidden = $("patterns").hidden = id !== "pattern";
   $("corners").hidden = id !== "polygon";
   $("stampOptions").hidden = id !== "stamp";
+  $("placeItem").hidden = !editable.includes(id);
   $("typeOptions").hidden = id !== "text";
   $("cloneOptions").hidden = id !== "clone";
   $("toolName").textContent =
@@ -840,6 +900,7 @@ function select(id) {
   clearImprint();
   path.reset();
   tool = id;
+  $("placeItem").classList.remove("on");
   updateTools();
   view?.hand(id === "hand");
   $("model").style.cursor = $("paper").style.cursor =
@@ -1051,6 +1112,9 @@ function options() {
     sides: number("sides"),
     strength: number("strength"),
     material: $("material").value,
+    matrix: +$("matrix").value,
+    level: +$("level").value,
+    stops: media.values(),
     motif: motif.value,
     selection: selection.get(),
     protection: protection(),
@@ -1162,13 +1226,15 @@ for (const id of ["model", "paper"]) {
       }
       return;
     }
-    if (!flat && flatOnly(tool)) {
+    const placing = $("placeItem").classList.contains("on");
+    if (!flat && flatOnly(tool) && !placing) {
       message(t("Dessinez cette forme sur la texture 2D"));
       return;
     }
     const p = locate(flat, e);
     if (!p) return;
     if (p.i !== index) choose(p.i);
+    if (placing) return items.place(p, flat, relative(el, e), options());
     if (
       tool === "pick" ||
       (e.altKey &&
@@ -1357,8 +1423,10 @@ document.onkeydown = (e) => {
   if (delta && selection.get()) {
     e.preventDefault();
     const l = active();
-    if (!layerUI.locked([l]))
+    const layers = layerUI.linked();
+    if (!layerUI.locked(layers))
       selection.operate("moveArea", l.canvas, {
+        layers,
         dx: delta[0],
         dy: delta[1],
         alphaLock: l.alphaLock,
@@ -1448,6 +1516,7 @@ try {
     "trackUV",
     "popView",
     "snapUV",
+    "showSeams",
   ])
     $(id).disabled = true;
   $("solid").disabled = $("split").disabled = $("uv").disabled = true;

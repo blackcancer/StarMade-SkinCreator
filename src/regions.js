@@ -2,7 +2,7 @@ import { clone, context, surface, constrain } from "./paint.js";
 import { bounds, extract } from "./selection.js";
 const $ = (id) => document.getElementById(id);
 
-function difference(outer, inner) {
+export function difference(outer, inner) {
   const result = clone(outer);
   const c = context(result);
   c.globalCompositeOperation = "destination-out";
@@ -17,7 +17,7 @@ function solid(n) {
 
 // Two one-dimensional passes keep the cost linear in brush radius.
 // Outside the texture is always empty, including during erosion.
-function grow(mask, radius, expand) {
+export function grow(mask, radius, expand) {
   const n = mask.width;
   let pixels = context(mask).getImageData(0, 0, n, n);
   for (const horizontal of [true, false]) {
@@ -58,6 +58,7 @@ export function regionTools({
   index,
   commit,
   preview,
+  linked,
   locked,
   protection,
   flat,
@@ -160,11 +161,10 @@ export function regionTools({
   };
   box.onpointerdown = (e) => {
     e.stopPropagation();
-    const l = active();
-    if (locked([l])) return;
+    const layers = linked();
+    if (locked(layers)) return;
     const area = selection.area(),
-      mask = selection.get(),
-      canvas = l.canvas;
+      mask = selection.get();
     const step = $("atlas").getBoundingClientRect().width / mask.width;
     const rect = box.getBoundingClientRect();
     const angle = (event) =>
@@ -172,14 +172,23 @@ export function regionTools({
         event.clientY - rect.top - rect.height / 2,
         event.clientX - rect.left - rect.width / 2,
       );
-    const base = clone(canvas),
-      ink = extract(base, mask),
-      background = difference(base, mask);
+    const sources = layers.map(({ canvas, alphaLock }) => {
+      const base = clone(canvas);
+      return {
+        base,
+        canvas,
+        alphaLock,
+        c: context(canvas),
+        ink: extract(base, mask),
+        background: difference(base, mask),
+      };
+    });
     const handle = e.target.id;
-    const c = context(canvas);
     function restore() {
-      c.clearRect(0, 0, canvas.width, canvas.height);
-      c.drawImage(base, 0, 0);
+      for (const { canvas, c, base } of sources) {
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        c.drawImage(base, 0, 0);
+      }
       set(mask);
       preview();
     }
@@ -223,13 +232,15 @@ export function regionTools({
         const moved = surface(mask.width);
         apply(context(moved), mask);
         if (!bounds(moved)) return restore();
-        c.clearRect(0, 0, canvas.width, canvas.height);
-        c.drawImage(background, 0, 0);
-        apply(c, ink);
-        constrain(canvas, base, {
-          alphaLock: l.alphaLock,
-          protection: protection(),
-        });
+        for (const { canvas, c, base, ink, background, alphaLock } of sources) {
+          c.clearRect(0, 0, canvas.width, canvas.height);
+          c.drawImage(background, 0, 0);
+          apply(c, ink);
+          constrain(canvas, base, {
+            alphaLock,
+            protection: protection(),
+          });
+        }
         set(moved);
         preview();
       },

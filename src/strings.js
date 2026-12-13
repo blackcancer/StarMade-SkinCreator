@@ -344,7 +344,52 @@ Centre|Center|Mitte|Centro|Центр|中心
 Guides|Guides|Hilfslinien|Guías|Направляющие|ガイド
 Bords UV|UV edges|UV-Kanten|Bordes UV|Границы UV|UV境界
 Effacer les guides|Clear guides|Hilfslinien löschen|Borrar guías|Удалить направляющие|ガイドを消去
-Grouper en onglets|Group as tabs|Als Tabs gruppieren|Agrupar en pestañas|Сгруппировать во вкладки|タブにまとめる`
+Grouper en onglets|Group as tabs|Als Tabs gruppieren|Agrupar en pestañas|Сгруппировать во вкладки|タブにまとめる
+Rayures|Scratches|Kratzer|Arañazos|Царапины|引っかき傷
+Usure|Wear|Abnutzung|Desgaste|Износ|摩耗
+Rouille|Rust|Rost|Óxido|Ржавчина|さび
+Poussière|Dust|Staub|Polvo|Пыль|ほこり
+Coutures|Stitches|Nähte|Costuras|Швы|縫い目
+Tramage|Dithering|Dithering|Tramado|Дизеринг|ディザリング
+Matrice|Matrix|Matrix|Matriz|Матрица|マトリックス
+Densité|Density|Dichte|Densidad|Плотность|密度
+Éditeur de brosse|Brush editor|Pinsel-Editor|Editor de pincel|Редактор кисти|ブラシエディター
+Ajouter une étape|Add color stop|Farbstopp hinzufügen|Añadir punto de color|Добавить цветовую точку|中間色を追加
+Position|Position|Position|Posición|Позиция|位置
+Effets du calque|Layer effects|Ebeneneffekte|Efectos de capa|Эффекты слоя|レイヤー効果
+Contour|Outline|Kontur|Contorno|Обводка|輪郭
+Intérieur|Inside|Innen|Interior|Внутри|内側
+Extérieur|Outside|Außen|Exterior|Снаружи|外側
+Lueur|Glow|Leuchten|Resplandor|Свечение|光彩
+Ombre portée|Drop shadow|Schlagschatten|Sombra paralela|Тень|ドロップシャドウ
+Reflet|Reflection|Spiegelung|Reflejo|Отражение|反射
+Incrustation de couleur|Color overlay|Farbüberlagerung|Superposición de color|Наложение цвета|カラーオーバーレイ
+Rayon|Radius|Radius|Radio|Радиус|半径
+Écrêter sur le calque inférieur|Clip to layer below|An unterer Ebene beschneiden|Recortar según la capa inferior|Обрезать по нижнему слою|下のレイヤーでクリップ
+Organiser les calques|Organize layers|Ebenen organisieren|Organizar capas|Управление слоями|レイヤーの整理
+Filtrer par nom|Filter by name|Nach Namen filtern|Filtrar por nombre|Фильтр по имени|名前で絞り込み
+Filtrer par couleur|Filter by color|Nach Farbe filtern|Filtrar por color|Фильтр по цвету|色で絞り込み
+Filtrer par type|Filter by type|Nach Typ filtern|Filtrar por tipo|Фильтр по типу|種類で絞り込み
+Calque de référence|Reference layer|Referenzebene|Capa de referencia|Справочный слой|参照レイヤー
+Étiquette|Tag|Markierung|Etiqueta|Метка|タグ
+Tous|All|Alle|Todos|Все|すべて
+Visible|Visible|Sichtbar|Visible|Видимый|表示
+Masqué|Hidden|Ausgeblendet|Oculta|Скрытый|非表示
+Sans couleur|No color|Ohne Farbe|Sin color|Без цвета|色なし
+Bleu|Blue|Blau|Azul|Синий|青
+Vert|Green|Grün|Verde|Зелёный|緑
+Jaune|Yellow|Gelb|Amarillo|Жёлтый|黄
+Rouge|Red|Rot|Rojo|Красный|赤
+Lier les calques|Link layers|Ebenen verknüpfen|Vincular capas|Связать слои|レイヤーをリンク
+Délier les calques|Unlink layers|Verknüpfung lösen|Desvincular capas|Разъединить слои|リンクを解除
+Écarts aux coutures UV|UV seam differences|Abweichungen an UV-Nähten|Diferencias en costuras UV|Различия на UV-швах|UV境界の色差
+Harmoniser les coutures|Blend seams|Nähte angleichen|Igualar costuras|Сгладить швы|境界をなじませる
+Placer un objet|Place object|Objekt platzieren|Colocar objeto|Разместить объект|オブジェクトを配置
+Modifier l’objet|Edit object|Objekt bearbeiten|Editar objeto|Изменить объект|オブジェクトを編集
+Pixelliser|Rasterize|Rastern|Rasterizar|Растрировать|ラスタライズ
+Largeur|Width|Breite|Ancho|Ширина|幅
+Angle|Angle|Winkel|Ángulo|Угол|角度
+Objet|Object|Objekt|Objeto|Объект|オブジェクト`
     .split("\n")
     .map((line) => {
       const row = line.split("|");

@@ -12,7 +12,17 @@
 - **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Les onglets du navigateur partagent ce brouillon. Une alerte permet de garder sa version ou de récupérer les deux en cas de conflit. Enregistrez chaque projet ouvert avant de quitter. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.8.5
+## Édition graphique · 0.9.0
+
+- Dans **Peinture**, ouvrez **Éditeur de brosse** pour régler la taille, la dureté et la hauteur sur un trait témoin. Avec **Bruit**, choisissez la matière ou les marques d’usure. **Tramage** répartit les deux couleurs selon la matrice et la densité choisies.
+- Avec un dégradé linéaire ou radial, cliquez sur **Ajouter une étape**. Choisissez sa couleur, déplacez son curseur et utilisez × pour la retirer.
+- Sélectionnez un texte, une forme pleine, un motif ou un tampon PNG, activez **Placer un objet**, puis cliquez sur la texture ou le personnage. Le panneau permet de déplacer, redimensionner et tourner le dessin avant validation. En 3D, cadrez d’abord la zone à couvrir. La projection utilise la surface visible de la texture touchée. Les pixels partagés entre plusieurs faces restent communs.
+- Chaque objet occupe un calque. **Calques → Modifier l’objet** permet de le reprendre après réouverture du projet. **Pixelliser** permet de peindre directement sur ce calque et retire ses paramètres d’objet. Conservez une copie du fichier `.skinproj` pour garder les objets éditables.
+- **Écarts aux coutures UV** indique en rose les différences de couleur entre bords voisins. Isolez les raccords voulus avec une sélection avant de cliquer sur **Harmoniser les coutures**. Les contrastes volontaires peuvent aussi être signalés.
+- **Effets du calque** ajoute contour intérieur ou extérieur, lueur, ombre, reflet et couleur sans modifier la source. **Écrêter sur le calque inférieur** utilise la silhouette du premier calque de dessin sous la chaîne d’écrêtage.
+- Dans **Organiser les calques**, filtrez par nom, étiquette de couleur, type ou visibilité. Cochez les calques de peinture à lier au calque actif pour transformer ensemble la zone sélectionnée. Utilisez **Calque de référence** pour garder un dessin sur l’atlas sans l’inclure dans le rendu 3D ou les textures exportées.
+
+## Atelier et outils avancés
 
 - **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
 - Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
@@ -111,7 +121,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 43 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 50 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

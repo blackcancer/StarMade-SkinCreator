@@ -3310,3 +3310,81 @@ body.focused main #stage {
     padding: 4px 8px;
   }
 }
+
+#ramp {
+  height: 22px;
+  border-radius: 4px;
+  margin: 6px 0;
+}
+#stopList > div {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 28px;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+#stopList input {
+  max-width: 100%;
+  min-width: 0;
+}
+#tipDialog {
+  width: min(380px, 94vw);
+  padding: 20px;
+}
+#tipDialog label {
+  display: grid;
+  grid-template-columns: minmax(5em, 1fr) 2fr;
+  align-items: center;
+  margin: 10px 0;
+  color: var(--muted);
+}
+#tipDialog input {
+  width: 100%;
+  min-width: 0;
+}
+#brushSample {
+  width: 100%;
+  background: repeating-conic-gradient(#293341 0 25%, #202834 0 50%) 0 0/14px
+    14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#acceptTip {
+  background: var(--active);
+  color: var(--blue);
+}
+#itemDialog {
+  margin: auto 12px auto auto;
+  padding: 16px;
+  width: min(270px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+}
+#itemDialog::backdrop {
+  background: #060a1022;
+  backdrop-filter: none;
+}
+#itemDialog label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: 4px;
+  gap: 8px;
+  color: var(--muted);
+}
+#itemDialog label :is(input:not([type="checkbox"]), select) {
+  width: 55%;
+  min-width: 0;
+}
+#itemPreview {
+  display: block;
+  width: min(140px, 20dvh);
+  margin: auto;
+  image-rendering: pixelated;
+  background: repeating-conic-gradient(#293341 0 25%, #202834 0 50%) 0 0/14px
+    14px;
+}
+#applyItem {
+  background: var(--active);
+  color: var(--blue);
+}

@@ -1,3 +1,4 @@
+import { seamGroups } from "./seams.js";
 import { Vector2, Vector3, Triangle, Line3 } from "three";
 import { surface, context } from "./paint.js";
 import { t } from "./locale.js";
@@ -150,6 +151,7 @@ export function anatomy(meshes, part, size) {
   }
   return {
     mask,
+    seams: seamGroups(faces, size),
     zone: (id) => zones.get(id).canvas,
     show(visible) {
       for (const { mesh, triangles } of chunks) {

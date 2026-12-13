@@ -54,9 +54,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 105,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 51, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 281,
+      height: 260,
       marks: [
         [16, 29, 13, 13],
         [12, 227, 201, 32],
@@ -65,19 +74,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 184,
+      height: 225,
       marks: [
         [105, 28, 108, 32],
-        [12, 134, 201, 28],
+        [12, 175, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 485,
+      height: 526,
       marks: [
         [12, 28, 201, 30],
-        [104, 431, 109, 32],
+        [104, 472, 109, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -110,10 +119,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 372,
+      height: 413,
       marks: [
         [12, 28, 201, 32],
-        [153, 324, 60, 26],
+        [153, 365, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -128,10 +137,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 373,
+      height: 414,
       marks: [
         [12, 28, 201, 32],
-        [163, 324, 50, 27],
+        [163, 365, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -146,12 +155,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 622,
+      height: 697,
       marks: [
         [12, 28, 201, 32],
-        [12, 540, 201, 60],
+        [12, 615, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 133,
+      marks: [
+        [148, 28, 65, 32],
+        [12, 83, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 118,
+      marks: [
+        [48, 28, 131, 28],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -191,19 +236,37 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 491,
+      height: 615,
       marks: [
         [98, 28, 115, 32],
-        [115, 424, 98, 45],
+        [115, 547, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 178,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 124, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 144,
+      marks: [
+        [85, 28, 114, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
       height: 339,
       marks: [
-        [24, 29, 178, 28],
-        [24, 289, 178, 28],
+        [24, 28, 178, 28],
+        [24, 288, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
     },
@@ -443,9 +506,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 105,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 51, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 281,
+      height: 260,
       marks: [
         [16, 29, 13, 13],
         [12, 227, 201, 32],
@@ -454,19 +526,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 184,
+      height: 225,
       marks: [
         [135, 28, 78, 32],
-        [12, 134, 201, 28],
+        [12, 175, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 485,
+      height: 526,
       marks: [
         [12, 28, 201, 30],
-        [90, 431, 123, 32],
+        [90, 472, 123, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -499,10 +571,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 372,
+      height: 413,
       marks: [
         [12, 28, 201, 32],
-        [153, 324, 60, 26],
+        [153, 365, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -517,10 +589,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 373,
+      height: 414,
       marks: [
         [12, 28, 201, 32],
-        [163, 324, 50, 27],
+        [163, 365, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -535,12 +607,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 622,
+      height: 697,
       marks: [
         [12, 28, 201, 32],
-        [12, 540, 201, 60],
+        [12, 615, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 133,
+      marks: [
+        [148, 28, 65, 32],
+        [12, 83, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 118,
+      marks: [
+        [48, 28, 131, 28],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -580,12 +688,30 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 491,
+      height: 599,
       marks: [
         [133, 28, 80, 32],
-        [115, 424, 98, 45],
+        [115, 532, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 178,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 124, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 145,
+      marks: [
+        [85, 29, 114, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
@@ -832,9 +958,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 106,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 52, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 281,
+      height: 259,
       marks: [
         [16, 29, 13, 13],
         [12, 227, 201, 32],
@@ -843,19 +978,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 184,
+      height: 225,
       marks: [
         [131, 28, 82, 32],
-        [12, 134, 201, 28],
+        [12, 175, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 492,
+      height: 533,
       marks: [
         [12, 28, 201, 30],
-        [80, 438, 133, 32],
+        [80, 479, 133, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -888,10 +1023,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 379,
+      height: 420,
       marks: [
         [12, 28, 201, 32],
-        [153, 331, 60, 26],
+        [153, 372, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -906,10 +1041,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 380,
+      height: 421,
       marks: [
         [12, 28, 201, 32],
-        [163, 331, 50, 27],
+        [163, 372, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -924,12 +1059,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 629,
+      height: 704,
       marks: [
         [12, 28, 201, 32],
-        [12, 547, 201, 60],
+        [12, 622, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 133,
+      marks: [
+        [148, 28, 65, 32],
+        [12, 83, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 118,
+      marks: [
+        [48, 28, 131, 28],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -969,19 +1140,37 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 473,
+      height: 596,
       marks: [
         [80, 28, 133, 32],
-        [115, 405, 98, 45],
+        [115, 529, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 180,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 126, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 144,
+      marks: [
+        [85, 28, 114, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
       height: 339,
       marks: [
-        [24, 29, 178, 28],
-        [24, 289, 178, 28],
+        [24, 28, 178, 28],
+        [24, 288, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
     },
@@ -1221,9 +1410,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 105,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 51, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 281,
+      height: 260,
       marks: [
         [16, 29, 13, 13],
         [12, 227, 201, 32],
@@ -1232,19 +1430,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 184,
+      height: 225,
       marks: [
         [98, 28, 115, 32],
-        [12, 134, 201, 28],
+        [12, 175, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 485,
+      height: 526,
       marks: [
         [12, 28, 201, 30],
-        [92, 431, 121, 32],
+        [92, 472, 121, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -1277,10 +1475,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 372,
+      height: 413,
       marks: [
         [12, 28, 201, 32],
-        [153, 324, 60, 26],
+        [153, 365, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -1295,10 +1493,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 373,
+      height: 414,
       marks: [
         [12, 28, 201, 32],
-        [163, 324, 50, 27],
+        [163, 365, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -1313,12 +1511,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 622,
+      height: 697,
       marks: [
         [12, 28, 201, 32],
-        [12, 540, 201, 60],
+        [12, 615, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 133,
+      marks: [
+        [148, 28, 65, 32],
+        [12, 83, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 118,
+      marks: [
+        [48, 28, 131, 28],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -1358,12 +1592,30 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 478,
+      height: 601,
       marks: [
         [110, 28, 103, 32],
-        [115, 424, 98, 32],
+        [115, 547, 98, 32],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 178,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 124, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 145,
+      marks: [
+        [88, 29, 111, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
@@ -1610,9 +1862,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 105,
+      marks: [
+        [16, 28, 13, 13],
+        [12, 51, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 281,
+      height: 259,
       marks: [
         [16, 28, 13, 13],
         [12, 227, 201, 32],
@@ -1621,19 +1882,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 185,
+      height: 226,
       marks: [
         [127, 29, 86, 32],
-        [12, 135, 201, 28],
+        [12, 176, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 504,
+      height: 545,
       marks: [
         [12, 28, 201, 30],
-        [80, 450, 133, 32],
+        [80, 491, 133, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -1666,10 +1927,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 391,
+      height: 432,
       marks: [
         [12, 28, 201, 32],
-        [153, 343, 60, 26],
+        [153, 384, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -1684,10 +1945,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 392,
+      height: 433,
       marks: [
         [12, 28, 201, 32],
-        [163, 343, 50, 27],
+        [163, 384, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -1702,12 +1963,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 641,
+      height: 716,
       marks: [
         [12, 28, 201, 32],
-        [12, 559, 201, 60],
+        [12, 634, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 134,
+      marks: [
+        [148, 29, 65, 32],
+        [12, 84, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 119,
+      marks: [
+        [48, 29, 131, 28],
+        [12, 65, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -1747,19 +2044,37 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 491,
+      height: 615,
       marks: [
         [103, 28, 110, 32],
-        [115, 424, 98, 45],
+        [115, 547, 98, 45],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 178,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 124, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 144,
+      marks: [
+        [87, 28, 112, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
       height: 339,
       marks: [
-        [24, 29, 178, 28],
-        [24, 289, 178, 28],
+        [24, 28, 178, 28],
+        [24, 288, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
     },
@@ -1999,9 +2314,18 @@ export const screens = {
       ],
       labels: ["Symétrie 3D", "Noms des zones UV"],
     },
+    showSeams: {
+      width: 226,
+      height: 105,
+      marks: [
+        [16, 29, 13, 13],
+        [12, 51, 201, 32],
+      ],
+      labels: ["Écarts aux coutures UV", "Harmoniser les coutures"],
+    },
     snapOptions: {
       width: 226,
-      height: 283,
+      height: 261,
       marks: [
         [16, 29, 13, 13],
         [12, 229, 201, 32],
@@ -2010,19 +2334,19 @@ export const screens = {
     },
     paintTab: {
       width: 226,
-      height: 188,
+      height: 229,
       marks: [
         [133, 28, 80, 32],
-        [12, 138, 201, 28],
+        [12, 179, 201, 28],
       ],
       labels: ["Forme", "Hauteur"],
     },
     brushBank: {
       width: 226,
-      height: 494,
+      height: 535,
       marks: [
         [12, 28, 201, 30],
-        [85, 440, 128, 32],
+        [85, 481, 128, 32],
       ],
       labels: ["Nom de la brosse", "Pression du stylet"],
     },
@@ -2055,10 +2379,10 @@ export const screens = {
     },
     fill: {
       width: 226,
-      height: 381,
+      height: 422,
       marks: [
         [12, 28, 201, 32],
-        [153, 333, 60, 26],
+        [153, 374, 60, 26],
       ],
       labels: ["Outil", "Tolérance"],
     },
@@ -2073,10 +2397,10 @@ export const screens = {
     },
     gradientTool: {
       width: 226,
-      height: 382,
+      height: 423,
       marks: [
         [12, 28, 201, 32],
-        [163, 333, 50, 27],
+        [163, 374, 50, 27],
       ],
       labels: ["Outil", "Seconde couleur"],
     },
@@ -2091,12 +2415,48 @@ export const screens = {
     },
     patternTool: {
       width: 226,
-      height: 633,
+      height: 708,
       marks: [
         [12, 28, 201, 32],
-        [12, 551, 201, 60],
+        [12, 626, 201, 60],
       ],
       labels: ["Outil", "Emblèmes de faction"],
+    },
+    placeItem: {
+      width: 270,
+      height: 519,
+      marks: [
+        [123, 260, 130, 38],
+        [123, 343, 130, 38],
+      ],
+      labels: ["Largeur", "Angle"],
+    },
+    matrix: {
+      width: 226,
+      height: 135,
+      marks: [
+        [148, 28, 65, 32],
+        [12, 85, 201, 28],
+      ],
+      labels: ["Matrice", "Densité"],
+    },
+    addStop: {
+      width: 226,
+      height: 118,
+      marks: [
+        [48, 28, 131, 28],
+        [12, 64, 201, 32],
+      ],
+      labels: ["Position", "Ajouter une étape"],
+    },
+    tipEditor: {
+      width: 380,
+      height: 349,
+      marks: [
+        [139, 181, 220, 28],
+        [139, 257, 220, 28],
+      ],
+      labels: ["Taille", "Hauteur"],
     },
     selectTab: {
       width: 226,
@@ -2136,19 +2496,37 @@ export const screens = {
     },
     layersTabButton: {
       width: 226,
-      height: 482,
+      height: 606,
       marks: [
         [109, 28, 104, 32],
-        [115, 428, 98, 32],
+        [115, 551, 98, 32],
       ],
       labels: ["Fusion", "Fusionner"],
+    },
+    organize: {
+      width: 226,
+      height: 178,
+      marks: [
+        [12, 28, 201, 30],
+        [80, 124, 133, 32],
+      ],
+      labels: ["Filtrer par nom", "Filtrer par type"],
+    },
+    effects: {
+      width: 226,
+      height: 144,
+      marks: [
+        [85, 28, 114, 32],
+        [31, 109, 13, 13],
+      ],
+      labels: ["Contour", "Ombre portée"],
     },
     addCorrection: {
       width: 226,
       height: 347,
       marks: [
-        [24, 29, 178, 28],
-        [24, 297, 178, 28],
+        [24, 28, 178, 28],
+        [24, 296, 178, 28],
       ],
       labels: ["Teinte", "Gamma"],
     },

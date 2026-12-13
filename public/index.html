@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.8.5" />
+    <link rel="stylesheet" href="style.css?v=0.9.0" />
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.8.5</span><i></i>
+      <span class="version">v0.9.0</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -514,6 +514,7 @@
             <option value="darken">Assombrir</option>
             <option value="gray">Désaturer</option>
             <option value="noise">Bruit</option>
+            <option value="dither">Tramage</option>
             <option value="line">Ligne</option>
             <option value="polyline">Polyligne</option>
             <option value="bezier">Courbe de Bézier</option>
@@ -525,6 +526,7 @@
             <option value="pick">Pipette</option>
             <option value="hand">Déplacer</option>
           </select>
+          <button id="placeItem" hidden>Placer un objet</button>
           <div id="typeOptions" hidden>
             <input id="lettering" placeholder="Texte" maxlength="40" /><select
               id="typeface"
@@ -618,6 +620,11 @@
               <option value="grain">Grain</option>
               <option value="metal">Métal brossé</option>
               <option value="fabric">Textile tissé</option>
+              <option value="scratch">Rayures</option>
+              <option value="wear">Usure</option>
+              <option value="rust">Rouille</option>
+              <option value="dust">Poussière</option>
+              <option value="stitch">Coutures</option>
             </select></label
           >
           <div id="cloneOptions" hidden>
@@ -633,6 +640,7 @@
               <option value="custom">Personnalisé</option>
             </select></label
           >
+          <button id="tipEditor">Éditeur de brosse</button>
           <div id="customTip" hidden>
             <label
               >Dureté<input
@@ -654,6 +662,27 @@
           <label
             >Seconde couleur<input type="color" id="secondary" value="#ffad3d"
           /></label>
+          <div id="ditherSettings" hidden>
+            <label
+              >Matrice<select id="matrix">
+                <option value="2">2 × 2</option>
+                <option value="4" selected>4 × 4</option>
+                <option value="8">8 × 8</option>
+              </select></label
+            ><label
+              >Densité<input
+                type="range"
+                min="0"
+                max="100"
+                id="level"
+                value="50"
+            /></label>
+          </div>
+          <div id="gradientSettings" hidden>
+            <div id="ramp"></div>
+            <div id="stopList"></div>
+            <button id="addStop">Ajouter une étape</button>
+          </div>
           <div id="paintTolerance">
             <label
               >Tolérance<input
@@ -719,7 +748,11 @@
           >
           <label><input type="checkbox" id="labels" />Noms des zones UV</label>
           <hr />
-          <label><input id="rulers" type="checkbox" />Règles et guides</label>
+          <label
+            ><input id="showSeams" type="checkbox" />Écarts aux coutures
+            UV</label
+          ><button id="fixSeams" hidden>Harmoniser les coutures</button
+          ><label><input id="rulers" type="checkbox" />Règles et guides</label>
           <details>
             <summary id="snapOptions">Magnétisme</summary>
             <label
@@ -843,6 +876,53 @@
         </section>
         <section id="layersPane" hidden>
           <h2>Calques</h2>
+          <details>
+            <summary id="organize">Organiser les calques</summary>
+            <label
+              ><input type="checkbox" id="referenceLayer" />Calque de
+              référence</label
+            >
+            <label
+              >Étiquette<select id="tagColor">
+                <option value="">Sans couleur</option>
+                <option value="red">Rouge</option>
+                <option value="yellow">Jaune</option>
+                <option value="green">Vert</option>
+                <option value="blue">Bleu</option>
+              </select></label
+            >
+            <input id="filterName" placeholder="Filtrer par nom" />
+            <label
+              >Filtrer par couleur<select id="filterColor">
+                <option value="">Tous</option>
+                <option value="red">Rouge</option>
+                <option value="yellow">Jaune</option>
+                <option value="green">Vert</option>
+                <option value="blue">Bleu</option>
+              </select></label
+            >
+            <label
+              >Filtrer par type<select id="filterType">
+                <option value="">Tous</option>
+                <option value="paint">Peinture</option>
+                <option value="item">Objet</option>
+                <option value="reference">Calque de référence</option>
+                <option value="adjust">Calque de réglage</option>
+              </select></label
+            >
+            <label
+              >Visibilité<select id="filterVisible">
+                <option value="">Tous</option>
+                <option value="visible">Visible</option>
+                <option value="hidden">Masqué</option>
+              </select></label
+            >
+            <button id="resetFilters">Réinitialiser</button>
+          </details>
+          <div class="commands">
+            <button id="editItem">Modifier l’objet</button
+            ><button id="rasterItem">Pixelliser</button>
+          </div>
           <button id="addCorrection">Calque de réglage</button>
           <fieldset id="corrections" hidden>
             <label
@@ -901,7 +981,40 @@
           <button id="lockLayer" data-i="lock">Verrouiller</button>
           <button id="lockAlpha">Verrouiller la transparence</button>
           <hr />
+          <details>
+            <summary id="effects">Effets du calque</summary>
+            <fieldset id="effectFields">
+              <label
+                >Contour<select id="fx-outline">
+                  <option value="none">Désactivée</option>
+                  <option value="inner">Intérieur</option>
+                  <option value="outer">Extérieur</option>
+                </select></label
+              >
+              <label><input type="checkbox" id="fx-glow" />Lueur</label>
+              <label
+                ><input type="checkbox" id="fx-shadow" />Ombre portée</label
+              >
+              <label><input type="checkbox" id="fx-reflection" />Reflet</label>
+              <label
+                ><input type="checkbox" id="fx-tint" />Incrustation de
+                couleur</label
+              >
+              <label>Couleur<input type="color" id="fx-color" /></label>
+              <label
+                >Rayon<input type="range" min="1" max="12" id="fx-radius"
+              /></label>
+              <label
+                >Intensité<input type="range" min="0" max="100" id="fx-amount"
+              /></label>
+              <button id="resetEffects">Réinitialiser</button>
+            </fieldset>
+          </details>
           <h2>Masque</h2>
+          <label
+            ><input type="checkbox" id="clipLayer" />Écrêter sur le calque
+            inférieur</label
+          >
           <button id="mask">Modifier le masque</button
           ><button id="removeMask">Retirer le masque</button>
           <p id="maskTip" hidden>
@@ -916,7 +1029,9 @@
             pour la déplacer.
           </p>
           <div class="commands">
-            <button id="groupLayers">Grouper</button
+            <button id="linkLayers">Lier les calques</button
+            ><button id="unlinkLayers">Délier les calques</button
+            ><button id="groupLayers">Grouper</button
             ><button id="ungroup">Dissocier</button>
             <button id="groupEye">Visibilité du groupe</button
             ><button id="merge">Fusionner</button>
@@ -1027,6 +1142,7 @@
             <label
               >Atelier<select id="presetLayout">
                 <option value="paint">Peinture 3D</option>
+                <option value="item">Objet</option>
                 <option value="pixel">Pixel art</option>
                 <option value="layers">Calques</option>
                 <option value="show">Présentation</option>
@@ -1080,8 +1196,18 @@
             ><canvas id="rulerY" hidden></canvas
             ><canvas id="rulerLines" hidden></canvas>
             <div id="sheet">
-              <canvas id="atlas"></canvas><canvas id="selection"></canvas
-              ><canvas id="guide"></canvas>
+              <canvas id="atlas"></canvas
+              ><canvas
+                id="referenceMap"
+                hidden
+                style="pointer-events: none"
+              ></canvas
+              ><canvas id="selection"></canvas><canvas id="guide"></canvas
+              ><canvas
+                id="seamMap"
+                hidden
+                style="pointer-events: none"
+              ></canvas>
               <canvas id="imprint" hidden style="pointer-events: none"></canvas
               ><canvas id="pathPreview" hidden></canvas>
               <div id="pixels"></div>
@@ -1262,6 +1388,78 @@
         </section>
       </aside>
     </main>
+    <dialog id="itemDialog">
+      <h2>Objet</h2>
+      <canvas id="itemPreview"></canvas>
+      <label
+        >Forme<select id="itemShape">
+          <option value="rect">Rectangle</option>
+          <option value="circle">Cercle</option>
+          <option value="ellipse">Ellipse</option>
+          <option value="polygon">Polygone</option>
+        </select></label
+      >
+      <label
+        >Côtés<input type="number" id="itemSides" min="3" max="24"
+      /></label>
+      <label
+        >Motifs<select id="itemMotif">
+          <option value="stripe">Bandes</option>
+          <option value="star">Étoile</option>
+          <option value="shield">Blason</option>
+          <option value="wings">Ailes</option>
+          <option value="insignia">Insigne</option>
+          <option value="chevron">Chevrons</option>
+          <option value="fleet">Flotte</option>
+          <option value="guild">Guilde</option>
+          <option value="alliance">Alliance</option>
+        </select></label
+      >
+      <div id="textFields">
+        <label>Texte<input id="itemText" maxlength="40" /></label>
+        <label
+          >Police<select id="itemFont">
+            <option>sans-serif</option>
+            <option>serif</option>
+            <option>monospace</option>
+          </select></label
+        >
+        <label>Gras<input type="checkbox" id="itemBold" /></label>
+      </div>
+      <label>Couleur<input id="itemColor" type="color" /></label>
+      <label
+        >Largeur<input type="number" min="1" max="512" id="itemWidth"
+      /></label>
+      <label
+        >Hauteur<input type="number" min="1" max="512" id="itemHeight"
+      /></label>
+      <label
+        >Angle<input type="number" min="-180" max="180" id="itemRotation"
+      /></label>
+      <label>X<input type="number" min="-256" max="512" id="itemX" /></label>
+      <label>Y<input type="number" min="-256" max="512" id="itemY" /></label>
+      <div class="commands">
+        <button id="discardItem">Annuler</button
+        ><button id="applyItem">Valider</button>
+      </div>
+    </dialog>
+    <dialog id="tipDialog">
+      <h2>Éditeur de brosse</h2>
+      <canvas id="brushSample" width="320" height="104"></canvas>
+      <label
+        >Taille<input id="brushSize" type="range" min="1" max="40"
+      /></label>
+      <label
+        >Dureté<input id="brushSoftness" type="range" min="0" max="100"
+      /></label>
+      <label
+        >Hauteur<input id="brushHeight" type="range" min="15" max="100"
+      /></label>
+      <div class="commands">
+        <button id="cancelTip">Annuler</button
+        ><button id="acceptTip">Valider</button>
+      </div>
+    </dialog>
     <footer>
       <span id="status">Initialisation</span><span class="space"></span
       ><span id="ram" title="Mémoire estimée des projets"></span
@@ -1510,6 +1708,6 @@
     </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.8.5"></script>
+    <script type="module" src="app.js?v=0.9.0"></script>
   </body>
 </html>

@@ -1,3 +1,6 @@
+import { validItem } from "./items.js";
+import { tagValid } from "./organization.js";
+import { validEffects } from "./effects.js";
 import { validFolders } from "./folders.js";
 import { validAdjustment } from "./colors.js";
 import { t, InputError } from "./locale.js";
@@ -65,6 +68,12 @@ export function encode({ stacks, name, archive, areas = [] }) {
         blend: l.blend,
         folders: l.folders,
         adjust: l.adjust,
+        item: l.item,
+        tag: l.tag,
+        reference: l.reference,
+        link: l.link,
+        fx: l.fx,
+        clip: l.clip,
         group: l.group,
         groupHidden: l.groupHidden,
       })),
@@ -102,11 +111,26 @@ export async function decode(text) {
             group,
             folders,
             adjust,
+            item,
+            tag,
+            reference,
+            link,
+            fx,
+            clip,
             groupHidden,
           }) => {
             if (
               !validFolders(folders) ||
               !validAdjustment(adjust) ||
+              !validEffects(fx) ||
+              !tagValid(tag) ||
+              !validItem(item, sizes[i]) ||
+              !(
+                link === undefined ||
+                (Number.isSafeInteger(link) &&
+                  link > 0 &&
+                  link < Number.MAX_SAFE_INTEGER)
+              ) ||
               typeof visible !== "boolean" ||
               !Number.isInteger(opacity) ||
               opacity < 0 ||
@@ -121,7 +145,7 @@ export async function decode(text) {
                 "darken",
                 "lighten",
               ].includes(blend) ||
-              ![locked, alphaLock, groupHidden].every(
+              ![locked, alphaLock, groupHidden, clip, reference].every(
                 (v) => v === undefined || typeof v === "boolean",
               ) ||
               !(group === undefined || Number.isSafeInteger(group))
@@ -139,6 +163,12 @@ export async function decode(text) {
               group,
               folders,
               adjust,
+              item,
+              tag,
+              reference,
+              link,
+              fx,
+              clip,
               groupHidden,
             };
           },

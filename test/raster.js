@@ -1,3 +1,7 @@
+import { seamGroups } from "../src/seams.js";
+import { validItem } from "../src/items.js";
+import { tagValid } from "../src/organization.js";
+import { defaultEffects, validEffects } from "../src/effects.js";
 import { defaults, validAdjustment } from "../src/colors.js";
 import { zipSync, unzipSync } from "fflate";
 import { Vector2, Vector3, Line3 } from "three";
@@ -30,6 +34,37 @@ export async function verifyRaster() {
   const n = 32,
     canvas = surface(n),
     base = layer(canvas);
+  check(!tagValid("black") && tagValid("red"), "Layer tag validation");
+  const stamp = {
+    kind: "stamp",
+    x: 4,
+    y: 3,
+    width: 16,
+    height: 16,
+    rotation: 0,
+    sides: 5,
+    font: "serif",
+    bold: false,
+    text: "",
+    motif: "guild",
+    color: "#ababab",
+    image: canvas.toDataURL(),
+  };
+  check(validItem(stamp, n), "Stamp validation");
+  for (const image of [
+    null,
+    "https://invalid.invalid",
+    "data:image/png;base64,AAAA",
+    surface(257).toDataURL(),
+  ])
+    check(!validItem({ ...stamp, image }, n), "Bad stamp");
+  for (const projection of [
+    [1, 2],
+    [-1, 0, 0],
+    [n * n, 0, 0],
+    [0, 256, 1],
+  ])
+    check(!validItem({ ...stamp, projection }, n), "Bad projection");
   const opt = {
     tool: "pen",
     shape: "square",
@@ -37,6 +72,191 @@ export async function verifyRaster() {
     color: "#ff0000",
     alpha: 1,
   };
+  {
+    const source = surface(n),
+      dest = surface(n);
+    paint(source, 8, 8, 16, 16, "#ffffff");
+    const l = layer(source),
+      original = source.toDataURL();
+    const settings = {
+      ...defaultEffects,
+      amount: 100,
+      radius: 2,
+      color: "#ff0000",
+    };
+    const style = (fx) => {
+      l.fx = { ...settings, ...fx };
+      flatten(dest, [l]);
+    };
+    style({ outline: "outer" });
+    check(
+      pixel(dest, 6, 8)[0] === 255 &&
+        !pixel(dest, 6, 8)[1] &&
+        pixel(dest, 8, 8)[1] === 255,
+      "Outer border",
+    );
+    style({ outline: "inner" });
+    check(
+      !pixel(dest, 7, 8)[3] &&
+        !pixel(dest, 8, 8)[1] &&
+        pixel(dest, 11, 11)[1] === 255,
+      "Inner border",
+    );
+    style({ shadow: true });
+    check(pixel(dest, 24, 24)[3] > 0 && !pixel(dest, 24, 24)[0], "Drop shadow");
+    style({ reflection: true });
+    check(
+      pixel(dest, 10, 26)[3] > 0 &&
+        pixel(dest, 10, 26)[3] < 255 &&
+        !pixel(dest, 10, 30)[3],
+      "Fading reflection",
+    );
+    style({ glow: true });
+    check(
+      pixel(dest, 7, 15)[3] > pixel(dest, 5, 15)[3] &&
+        pixel(dest, 7, 15)[0] > 0,
+      "Glow falloff",
+    );
+    style({ tint: true });
+    check(
+      !pixel(dest, 12, 12)[1] && pixel(dest, 12, 12)[0] === 255,
+      "Color overlay",
+    );
+    check(original === source.toDataURL(), "Nondestructive styles");
+    delete l.fx;
+    const top = layer(surface(n));
+    paint(top.canvas, 0, 0, n, n, "red");
+    top.clip = true;
+    flatten(dest, [l, top]);
+    check(
+      !pixel(dest, 4, 4)[3] &&
+        pixel(dest, 10, 10)[0] === 255 &&
+        !pixel(dest, 10, 10)[1],
+      "Clip to lower layer",
+    );
+    l.visible = false;
+    flatten(dest, [l, top]);
+    check(!pixel(dest, 10, 10)[3], "Hidden clipping base");
+    l.visible = true;
+    l.mask = surface(n);
+    paint(l.mask, 10, 10, 2, 2, "white");
+    flatten(dest, [l, top]);
+    check(
+      !pixel(dest, 8, 8)[3] && pixel(dest, 10, 10)[0] === 255,
+      "Clipping follows mask",
+    );
+    check(
+      validEffects(settings) &&
+        !validEffects({ ...settings, radius: 150 }) &&
+        !validEffects({ ...settings, color: "xxx" }) &&
+        !validEffects({ ...settings, tint: 1 }),
+      "Validated layer styles",
+    );
+  }
+  {
+    const prints = new Set();
+    for (const material of ["scratch", "wear", "rust", "dust", "stitch"]) {
+      const apply = () => {
+        const c = surface(n),
+          point = { x: 16, y: 16 };
+        stroke(
+          c,
+          {
+            ...opt,
+            tool: "noise",
+            size: 32,
+            strength: 100,
+            color: "#858585",
+            material,
+          },
+          point,
+        )([point]);
+        return c;
+      };
+      const a = apply(),
+        b = apply();
+      check(
+        a.toDataURL() === b.toDataURL(),
+        "Texture anchored to the atlas " + material,
+      );
+      prints.add(a.toDataURL());
+      const rgba = context(a).getImageData(0, 0, n, n).data;
+      check(
+        new Set(rgba.filter((v, i) => i % 4 === 0)).size > 1,
+        "Pattern detail " + material,
+      );
+      if (material === "rust")
+        check(
+          rgba.some((v, i) => i % 4 === 0 && v > rgba[i + 2] + 12),
+          "Oxide tint",
+        );
+    }
+    check(prints.size === 5, "Distinct procedural brushes");
+    for (const matrix of [2, 4, 8]) {
+      const draw = (level) => {
+        const c = surface(n),
+          point = { x: 16, y: 16 };
+        stroke(
+          c,
+          {
+            ...opt,
+            size: 32,
+            tool: "dither",
+            matrix,
+            level,
+            secondary: "#0000ff",
+          },
+          point,
+        )([point]);
+        const data = context(c).getImageData(0, 0, n, n).data;
+        check(
+          data.every((v, i) => i % 4 !== 3 || v === 255),
+          "Dither opaque pixels",
+        );
+        return data.filter((v, i) => i % 4 === 0 && v === 255).length;
+      };
+      check(draw(25) === 256 && draw(75) === 768, "Dither density " + matrix);
+    }
+    for (const tool of ["linear", "radial"]) {
+      const c = surface(n),
+        point = { x: 0, y: 16 };
+      stroke(
+        c,
+        {
+          ...opt,
+          tool,
+          secondary: "#0000ff",
+          stops: [
+            { at: 0.5, color: "#00ff00" },
+            { at: 0.25, color: "#ffffff" },
+          ],
+        },
+        point,
+      )([{ x: 30, y: 16 }]);
+      const simple = surface(n);
+      stroke(
+        simple,
+        { ...opt, tool, secondary: "#0000ff" },
+        point,
+      )([{ x: 30, y: 16 }]);
+      const mid = pixel(simple, 15, 16);
+      check(
+        mid[0] > 100 && mid[2] > 100 && mid[1] === 0,
+        "Two-color gradient " + tool,
+      );
+      const green = pixel(c, 15, 16),
+        white = pixel(c, 7, 16);
+      check(
+        green[1] > 235 &&
+          green[0] < 20 &&
+          green[2] < 20 &&
+          white[0] > 230 &&
+          white[1] > 230 &&
+          white[2] > 230,
+        "Gradient stops " + tool,
+      );
+    }
+  }
   {
     const from = { x: 14, y: 14 },
       to = { x: 20, y: 16, shift: true, center: true };
@@ -180,6 +400,9 @@ export async function verifyRaster() {
   const edge = { start: v(0.25, 0), end: v(0.25, 0.5), line };
   a.adjacent.set(b, edge);
   b.adjacent.set(a, { start: v(0.75, 0.5), end: v(0.75, 0), line: rev });
+  b.adjacent.set(a, { ...edge });
+  check(!seamGroups([a, b], n).length, "Same winding on a continuous UV edge");
+  b.adjacent.set(a, { start: v(0.75, 0.5), end: v(0.75, 0), line: rev });
   const seam = bridge(from, to, n);
   check(seam[0].x === 8 && seam[1].x === 24, "UV correspondence");
   draw([{ x: 27, y: 8, seam }]);
@@ -285,6 +508,11 @@ export async function verifyRaster() {
     check(encode(await decode(value)) === value, "Filter round trip");
   }
   const legacy = JSON.parse(saved);
+  const linked = encode({
+    ...doc,
+    stacks: [[{ ...first, link: 2 }], ...doc.stacks.slice(1)],
+  });
+  check(encode(await decode(linked)) === linked, "Link round trip");
   delete legacy.version;
   delete legacy.areas;
   check(
@@ -293,6 +521,9 @@ export async function verifyRaster() {
   );
   for (const fields of [
     { version: 3 },
+    ...[-1, 1.5, Number.MAX_SAFE_INTEGER].map((link) => ({
+      stacks: [[{ ...legacy.stacks[0][0], link }], ...legacy.stacks.slice(1)],
+    })),
     { areas: null },
     { areas: Array(65).fill(null) },
     { areas: [{ name: 0 }] },

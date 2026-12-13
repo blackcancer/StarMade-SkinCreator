@@ -90,6 +90,8 @@ export function brushes(alert, select) {
     "strength",
     "tolerance",
     "sides",
+    "matrix",
+    "level",
   ];
   bank(
     "Brush",
@@ -107,7 +109,7 @@ export function brushes(alert, select) {
       }
       fields.forEach((id, i) => {
         const el = $(id);
-        el.value = preset.values[i];
+        el.value = preset.values[i] ?? el.value;
         el.dispatchEvent(new Event("input"));
       });
       $("brushShape").onchange();

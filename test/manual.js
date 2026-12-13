@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 43);
+    assert.equal(titles.length, 50);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -128,6 +128,13 @@ export async function manual(page) {
   await keys.press("F1");
   await $("close").click();
   for (const id of [
+    "matrix",
+    "addStop",
+    "placeItem",
+    "tipEditor",
+    "showSeams",
+    "organize",
+    "effects",
     "isanth",
     "outpost",
     "cameraSlot",
@@ -141,7 +148,28 @@ export async function manual(page) {
     await keys.press("F1");
     await page.locator('#topics [data-topic="' + id + '"]').click();
     await $("try").click();
-    if (id === "snapOptions") {
+    if (["matrix", "addStop", "placeItem"].includes(id)) {
+      assert.ok(await $(id).isVisible());
+      assert.equal(
+        await $("brushTool").inputValue(),
+        { matrix: "dither", addStop: "linear", placeItem: "pattern" }[id],
+      );
+      await $("pen").click();
+    } else if (id === "tipEditor") {
+      assert.ok(await $("tipDialog").isVisible());
+      await $("cancelTip").click();
+    } else if (["showSeams", "organize", "effects"].includes(id)) {
+      assert.ok(
+        await $(
+          {
+            showSeams: "fixSeams",
+            organize: "filterType",
+            effects: "fx-shadow",
+          }[id],
+        ).isVisible(),
+      );
+      await $(id).click();
+    } else if (id === "snapOptions") {
       assert.ok(await $("snapGrid").isVisible());
       await $("snapOptions").click();
     } else if (id === "layouts") {

@@ -137,6 +137,16 @@ try {
       "#opacity",
     );
     await shot("flat", "Symétrie 3D|Noms des zones UV", "#mirror", "#labels");
+    await click("showSeams");
+    await page.locator("#fixSeams").scrollIntoViewIfNeeded();
+    await shot(
+      "showSeams",
+      "Écarts aux coutures UV|Harmoniser les coutures",
+      "#showSeams",
+      "#fixSeams",
+    );
+    await click("showSeams");
+    await click("solid");
     await click("snapOptions");
     await page.locator("#clearGuides").scrollIntoViewIfNeeded();
     await shot(
@@ -197,7 +207,36 @@ try {
       await page.selectOption("#brushTool", tool);
       await shot(id, "Outil|" + label, "#brushTool", selector);
     }
+    await click("placeItem");
+    await page
+      .locator("#model")
+      .click({
+        position: await page
+          .locator("#model")
+          .evaluate((c) => ({
+            x: c.clientWidth / 2,
+            y: c.clientHeight * 0.47,
+          })),
+      });
+    await page.locator("#itemDialog").waitFor();
+    await shot("placeItem", "Largeur|Angle", "#itemWidth", "#itemRotation");
+    await click("discardItem");
+    await page.selectOption("#brushTool", "dither");
+    await shot("matrix", "Matrice|Densité", "#matrix", "#level");
+    await page.selectOption("#brushTool", "linear");
+    await click("addStop");
+    await shot(
+      "addStop",
+      "Position|Ajouter une étape",
+      "#stopList input[type=range]",
+      "#addStop",
+    );
+    await page.locator("#stopList button").click();
     await click("pen");
+    await click("tipEditor");
+    await page.locator("#brushSize").fill("16");
+    await shot("tipEditor", "Taille|Hauteur", "#brushSize", "#brushHeight");
+    await click("cancelTip");
     await click("solid");
     await click("selectTab");
     await shot("selectTab", "Rectangle|Tolérance", "#marquee", "#tolerance");
@@ -221,7 +260,21 @@ try {
     await click("partsLibrary");
     await click("layersTabButton");
     await shot("layersTabButton", "Fusion|Fusionner", "#blend", "#merge");
+    await click("organize");
+    await page.locator("#filterType").scrollIntoViewIfNeeded();
+    await shot(
+      "organize",
+      "Filtrer par nom|Filtrer par type",
+      "#filterName",
+      "#filterType",
+    );
+    await click("organize");
+    await click("effects");
+    await page.locator("#fx-shadow").scrollIntoViewIfNeeded();
+    await shot("effects", "Contour|Ombre portée", "#fx-outline", "#fx-shadow");
+    await click("effects");
     await click("addCorrection");
+    await page.locator("#gamma").scrollIntoViewIfNeeded();
     await shot("addCorrection", "Teinte|Gamma", "#toneHue", "#gamma");
     await click("delete");
     await click("sceneTab");

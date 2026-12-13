@@ -24,6 +24,11 @@ const chapters = {
   pick: "Palette et pipette",
   openColors: "Palettes",
   brushBank: "Brosses enregistrées",
+  tipEditor: "Éditeur de brosse",
+  matrix: "Tramage",
+  addStop: "Ajouter une étape",
+  placeItem: "Placer un objet",
+  showSeams: "Écarts aux coutures UV",
   fill: "",
   ellipse: "Formes géométriques",
   polyline: "Polyligne",
@@ -37,6 +42,8 @@ const chapters = {
   partsLibrary: "Composants",
   pen: "",
   layersTabButton: "Groupes, masques et fusion",
+  effects: "Effets du calque",
+  organize: "Organiser les calques",
   addCorrection: "Calque de réglage",
   emit: "",
   sceneTab: "Personnage",
@@ -264,6 +271,13 @@ export function installGuide(shortcuts) {
     go.onclick = () => {
       dialog.close();
       const pane = {
+        tipEditor: "paintTab",
+        matrix: "paintTab",
+        addStop: "paintTab",
+        placeItem: "paintTab",
+        showSeams: "paintTab",
+        organize: "layersTabButton",
+        effects: "layersTabButton",
         magnifier: "viewTab",
         snapOptions: "paintTab",
         layouts: "prefsTab",
@@ -283,7 +297,16 @@ export function installGuide(shortcuts) {
         ellipse: "paintTab",
       }[id];
       if (pane) $(pane).click();
-      if (target.matches("summary")) {
+      const tool = {
+        matrix: "dither",
+        addStop: "linear",
+        placeItem: "pattern",
+      }[id];
+      if (tool) {
+        $("brushTool").value = tool;
+        $("brushTool").onchange();
+        target.focus();
+      } else if (target.matches("summary")) {
         target.parentElement.open = true;
         target.scrollIntoView({ block: "center" });
       } else if (id === "addCorrection" || id === "magnifier") target.focus();

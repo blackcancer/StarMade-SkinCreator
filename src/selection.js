@@ -148,6 +148,24 @@ export function selectionEditor(overlay, update) {
           return;
         }
         c.drawImage(transform(source.image, n, area, op, params), 0, 0);
+        for (const other of params.layers || []) {
+          if (other.canvas === canvas) continue;
+          const original = clone(other.canvas),
+            dest = context(other.canvas);
+          dest.save();
+          dest.globalCompositeOperation = "destination-out";
+          dest.drawImage(mask, 0, 0);
+          dest.restore();
+          dest.drawImage(
+            transform(extract(original, mask), n, area, op, params),
+            0,
+            0,
+          );
+          constrain(other.canvas, original, {
+            ...params,
+            alphaLock: other.alphaLock,
+          });
+        }
         set(moved);
       }
       constrain(canvas, base, params);

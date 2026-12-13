@@ -1,3 +1,4 @@
+import { projectUV } from "./projection.js";
 import { articulated } from "./pose.js";
 import { environment } from "./environment.js";
 import { anatomy, regions } from "./anatomy.js";
@@ -218,6 +219,8 @@ export async function sceneView(canvas, maps) {
   return {
     reset,
     detach,
+    project: (part, x, y) =>
+      projectUV(renderer, scene, camera, active, part, x, y),
     focus(area) {
       pose.focus(area, camera, controls);
     },
@@ -337,7 +340,10 @@ export async function sceneView(canvas, maps) {
       controls.touches.ONE = active ? T.TOUCH.ROTATE : null;
     },
     refresh() {
-      for (const tex of textures) tex.needsUpdate = true;
+      textures.forEach((tex, i) => {
+        tex.image = maps[i];
+        tex.needsUpdate = true;
+      });
       render();
     },
     pick(x, y, symmetric) {

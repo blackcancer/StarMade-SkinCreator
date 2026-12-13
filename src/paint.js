@@ -142,23 +142,86 @@ function texture(x, y, material) {
     );
   return Math.random() * 2 - 1;
 }
+function pigment(x, y, material, strength, d, i) {
+  const random = grain(x, y),
+    cloud = grain(x >> 2, y >> 2);
+  let delta;
+  switch (material) {
+    case "scratch": {
+      const stripe = (x + 3 * y) % 29;
+      delta =
+        (stripe === 0 ? -0.95 : stripe === 1 ? 0.55 : 0) *
+        Math.max(0, grain(x >> 3, y >> 3) + 0.45);
+      break;
+    }
+    case "wear":
+      delta = Math.max(0, random + 0.4 * cloud - 0.35) * 0.86;
+      break;
+    case "rust": {
+      const amount = Math.max(
+        0,
+        Math.min(1, ((random * 0.32 + cloud * 0.53 + 0.38) * strength) / 80),
+      );
+      for (const [k, target] of [162, 71, 26].entries())
+        d[i + k] += (target + random * 18 - d[i + k]) * amount;
+      return;
+    }
+    case "dust":
+      delta = Math.max(0, random - 0.35) * 0.8 + cloud * 0.08;
+      break;
+    case "stitch":
+      delta = x % 7 < 5 ? [1, -0.75, 0, 0, 0, 0, 0, 0][y % 8] : 0;
+      break;
+    default:
+      delta = texture(x, y, material);
+  }
+  for (let k = i; k < i + 3; k++) d[k] += delta * strength;
+}
+// Bayer threshold from least significant coordinate bits to most significant.
+function bayer(x, y, n) {
+  let rank = 0;
+  for (let step = 1; step < n; step *= 2) {
+    rank = 4 * rank + 2 * (((x ^ y) & step) / step) + (y & step) / step;
+  }
+  return (rank + 0.5) / (n * n);
+}
+function dither(c, o) {
+  const matrix = surface(o.matrix),
+    ctx = context(matrix);
+  for (let y = 0; y < o.matrix; y++)
+    for (let x = 0; x < o.matrix; x++) {
+      ctx.fillStyle =
+        bayer(x, y, o.matrix) < o.level / 100 ? o.color : o.secondary;
+      ctx.fillRect(x, y, 1, 1);
+    }
+  const out = context(c);
+  out.fillStyle = out.createPattern(matrix, "repeat");
+  out.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+
 function filtered(base, o) {
+  if (o.tool === "dither") return dither(surface(base.width), o);
   const c = clone(base),
     ctx = context(c),
     img = ctx.getImageData(0, 0, c.width, c.height);
   const d = img.data;
   const tint = parseInt(o.color.slice(1), 16);
   for (let i = 0; i < d.length; i += 4) {
-    if (o.tool === "noise" && !d[i + 3])
-      d.set([tint >> 16, (tint >> 8) & 255, tint & 255, 255], i);
+    if (o.tool === "noise") {
+      if (!d[i + 3]) d.set([tint >> 16, (tint >> 8) & 255, tint & 255, 255], i);
+      pigment(
+        (i / 4) % c.width,
+        Math.floor(i / 4 / c.width),
+        o.material,
+        o.strength,
+        d,
+        i,
+      );
+      continue;
+    }
     const lum = 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
-    const delta =
-      o.tool === "noise"
-        ? texture((i / 4) % c.width, Math.floor(i / 4 / c.width), o.material) *
-          o.strength
-        : o.tool === "darken"
-          ? -o.strength
-          : o.strength;
+    const delta = o.tool === "darken" ? -o.strength : o.strength;
     for (let k = i; k < i + 3; k++)
       d[k] = o.tool === "gray" ? lum : d[k] + delta;
   }
@@ -215,6 +278,8 @@ function geometry(pen, start, point, o, stamp) {
             length,
           );
     gradient.addColorStop(0, o.color);
+    for (const stop of o.stops || [])
+      gradient.addColorStop(stop.at, stop.color);
     gradient.addColorStop(1, o.secondary);
     pen.fillStyle = gradient;
     pen.fillRect(0, 0, pen.canvas.width, pen.canvas.height);
@@ -282,7 +347,9 @@ export function stroke(canvas, o, start) {
     pen = context(mask),
     defaultBrush = tip(o);
   let brush = defaultBrush;
-  const effect = ["gray", "noise", "lighten", "darken"].includes(o.tool)
+  const effect = ["gray", "noise", "lighten", "darken", "dither"].includes(
+    o.tool,
+  )
     ? filtered(base, o)
     : null;
   let r = Math.floor(o.size / 2);

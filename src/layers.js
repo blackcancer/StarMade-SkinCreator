@@ -1,3 +1,5 @@
+import { organize } from "./organization.js";
+import { defaultEffects, styled } from "./effects.js";
 import { folders, hidden } from "./folders.js";
 import { adjust } from "./colors.js";
 import { clone, context, surface } from "./paint.js";
@@ -9,7 +11,10 @@ export function flatten(out, layers) {
   const c = context(out);
   c.clearRect(0, 0, out.width, out.height);
   c.save();
+  let base = null;
   for (const l of layers) {
+    if (l.reference) continue;
+    if (!l.clip && !l.adjust) base = null;
     if (l.visible && !hidden(l)) {
       if (l.adjust) {
         adjust(out, l);
@@ -17,7 +22,12 @@ export function flatten(out, layers) {
       }
       c.globalAlpha = l.opacity / 100;
       c.globalCompositeOperation = l.blend || "source-over";
-      c.drawImage(l.mask ? extract(l.canvas, l.mask) : l.canvas, 0, 0);
+      let image = l.mask ? extract(l.canvas, l.mask) : l.canvas;
+      if (l.clip) {
+        if (!base) continue;
+        image = extract(image, base);
+      } else base = image;
+      c.drawImage(l.fx ? styled(image, l.fx) : image, 0, 0);
     }
   }
   c.restore();
@@ -36,7 +46,9 @@ export function layerControls({
   const checked = new Set();
   const targets = () => stack().filter((l) => l === active() || checked.has(l));
   function locked(layers) {
-    if (layers.some((l) => l.locked || (l.adjust && l !== masking))) {
+    if (
+      layers.some((l) => l.locked || ((l.adjust || l.item) && l !== masking))
+    ) {
       alert(t("Calque verrouillé"));
       return true;
     }
@@ -52,6 +64,29 @@ export function layerControls({
   };
   $("blend").onchange = () => {
     active().blend = $("blend").value;
+    commit();
+  };
+  const controls = Object.keys(defaultEffects);
+  for (const name of controls) {
+    const el = $("fx-" + name);
+    el.onchange = () => {
+      const l = active();
+      const value =
+        el.type === "checkbox"
+          ? el.checked
+          : el.type === "range"
+            ? +el.value
+            : el.value;
+      l.fx = { ...defaultEffects, ...l.fx, [name]: value };
+      commit();
+    };
+  }
+  $("resetEffects").onclick = () => {
+    delete active().fx;
+    commit();
+  };
+  $("clipLayer").onchange = () => {
+    active().clip = $("clipLayer").checked;
     commit();
   };
   $("mask").onclick = () => {
@@ -72,6 +107,7 @@ export function layerControls({
     masking = null;
     commit();
   };
+  const organization = organize(stack, active, targets, commit);
   const tree = folders(stack, active, targets, checked, pick, commit);
   $("merge").onclick = () => {
     const layers = targets();
@@ -100,10 +136,26 @@ export function layerControls({
       "rename",
     ])
       $(id).disabled = !!l.locked;
+    const params = l.fx || defaultEffects;
+    for (const name of controls) {
+      const el = $("fx-" + name);
+      if (el.type === "checkbox") el.checked = params[name];
+      else el.value = params[name];
+      if (el.type === "range") el.dispatchEvent(new Event("input"));
+    }
+    $("effectFields").disabled = !!(l.locked || l.adjust);
+    $("clipLayer").checked = !!l.clip;
+    $("clipLayer").disabled = !!(
+      l.locked ||
+      l.adjust ||
+      (!l.clip && l === stack()[0])
+    );
     $("delete").disabled = !!l.locked || stack().length === 1;
     $("removeMask").disabled = l.locked || !l.mask;
     tree();
+    organization.sync();
     $("merge").disabled = $("groupLayers").disabled = targets().length < 2;
+    if (targets().some((item) => item.reference)) $("merge").disabled = true;
     $("blend").disabled = !!(l.adjust || l.locked);
     $("blend").value = l.blend || "source-over";
     for (const [id, on] of Object.entries({
@@ -116,6 +168,7 @@ export function layerControls({
   }
   return {
     sync,
+    linked: organization.linked,
     masking: () => !!masking,
     locked,
     decorate(row, l, i) {
@@ -137,6 +190,11 @@ export function layerControls({
         l.locked && "🔒",
         l.alphaLock && "α",
         l.mask && "◩",
+        l.item && "◇",
+        l.link && "↔",
+        l.reference && "◈",
+        l.clip && "↳",
+        l.fx && "fx",
       ]
         .filter(Boolean)
         .join(" ");

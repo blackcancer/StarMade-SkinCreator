@@ -1,3 +1,7 @@
+import { items } from "./items.js";
+import { seams } from "./seams.js";
+import { layerTools } from "./layer-tools.js";
+import { graphics } from "./graphics.js";
 import { docking } from "./docking.js";
 import { rulers } from "./rulers.js";
 import { precision } from "./precision.js";
@@ -89,7 +93,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 43);
+    assert.equal(await page.locator("#topics button").count(), 50);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -403,6 +407,10 @@ try {
   console.log("mapping OK");
   await gestures(page);
   console.log("gestures OK");
+  await graphics(page);
+  await layerTools(page);
+  await seams(page);
+  await items(page);
   await brushes(page);
   console.log("brushes OK");
   await colors(page);
@@ -444,6 +452,36 @@ try {
   const total = coverage.createCoverageMap(
     await page.evaluate(() => window.__coverage__),
   );
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "skin-Brush",
+      JSON.stringify([
+        [
+          "Legacy",
+          {
+            tool: "pen",
+            bold: false,
+            values: [
+              "13",
+              "100",
+              "square",
+              "90",
+              "100",
+              "0",
+              "off",
+              "guild",
+              "",
+              "serif",
+              "grain",
+              "25",
+              "0",
+              "6",
+            ],
+          },
+        ],
+      ]),
+    );
+  });
   await page.addInitScript(() => {
     const native = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
@@ -457,6 +495,13 @@ try {
   assert.equal(await page.inputValue("#name"), "Test 41");
   assert.ok(await page.isDisabled("#solid"));
   assert.equal(await page.inputValue("#locale"), "de");
+  await click("paintTab");
+  await click("brushBank");
+  const priorMatrix = await page.inputValue("#matrix");
+  await click("loadBrush");
+  assert.equal(await page.inputValue("#size"), "13");
+  assert.equal(await page.inputValue("#matrix"), priorMatrix);
+  await click("brushBank");
   await click("fileTab");
   await click("newTab");
   await ready();
