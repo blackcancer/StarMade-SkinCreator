@@ -1,7 +1,18 @@
 // One row per message. French, English, German, Spanish, Russian, Japanese.
 export const languages = ["fr", "en", "de", "es", "ru", "ja"];
 export const messages = new Map(
-  `Fichier|File|Datei|Archivo|Файл|ファイル
+  `Référence des commandes|Command reference|Befehlsreferenz|Referencia de comandos|Справочник команд|コマンド一覧
+Agrandir la capture|Enlarge screenshot|Bild vergrößern|Ampliar captura|Увеличить снимок|画像を拡大
+Précédent|Previous|Zurück|Anterior|Назад|前へ
+Suivant|Next|Weiter|Siguiente|Далее|次へ
+Teinte|Hue|Farbton|Tono|Тон|色相
+Palette et pipette|Palette and eyedropper|Palette und Pipette|Paleta y cuentagotas|Палитра и пипетка|パレットとスポイト
+Formes géométriques|Geometric shapes|Geometrische Formen|Formas geométricas|Геометрические фигуры|図形
+Dégradés|Gradients|Verläufe|Degradados|Градиенты|グラデーション
+Matières et effets|Materials and effects|Materialien und Effekte|Materiales y efectos|Материалы и эффекты|質感と効果
+Groupes, masques et fusion|Groups, masks and blending|Gruppen, Masken und Mischmodi|Grupos, máscaras y mezcla|Группы, маски и смешивание|グループ、マスクと合成
+Bibliothèque et historique|Library and history|Bibliothek und Verlauf|Biblioteca e historial|Библиотека и история|ライブラリと履歴
+Fichier|File|Datei|Archivo|Файл|ファイル
 Édition|Edit|Bearbeiten|Edición|Правка|編集
 3D|3D|3D|3D|3D|3D
 2D|2D|2D|2D|2D|2D

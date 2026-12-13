@@ -12,7 +12,7 @@
 - **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
-## Atelier et outils avancés de la version 0.6.0
+## Atelier et outils avancés de la version 0.7.0
 
 - **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
 - Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
@@ -80,9 +80,16 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 ## Langues et aide
 
-Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js et src/guide.js. Les tests contrôlent la présence des six variantes.
+Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **F1** ou **Aide** ouvre neuf rubriques. La recherche ignore les accents et privilégie les titres. **Essayer** active une vue ou un outil. Échap ferme le guide.
+- **Aide → Guide de SkinCreator** ouvre les 27 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
+- Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
+- **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.
+
+Pour actualiser les illustrations après une modification de l’interface, lancez `npm run build`, puis `node test/manual-images.js` avec Chromium Playwright et WebGL. Un profil vierge produit les PNG dans `public/manual` et les coordonnées des repères dans `src/screens.js`. Relancez le build avant la recette des trois moteurs. Le navigateur charge la capture de la rubrique consultée.
+
+### Autres commandes
 - Déposer un PNG, un .skinproj ou un .smskin sur l’éditeur ouvre le fichier. Alt + clic prélève une couleur en conservant l’outil de dessin.
 - Le crayon du panneau Calques renomme la sélection. Un nom vide rétablit le libellé automatique. Les noms personnalisés sont enregistrés dans le .skinproj.
 - Le bouton + près du code couleur mémorise une couleur personnalisée. Sélectionner une couleur mémorisée puis utiliser − pour la retirer.

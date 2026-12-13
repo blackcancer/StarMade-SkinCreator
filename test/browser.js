@@ -1,3 +1,4 @@
+import { manual } from "./manual.js";
 import { controls } from "./controls.js";
 import { details } from "./details.js";
 import { workspace } from "./workspace.js";
@@ -54,6 +55,7 @@ try {
   await shot();
   const state = () => page.evaluate(() => localStorage.getItem("skin-v1"));
   const initial = await state();
+  await manual(page);
   await page.selectOption("#locale", "de");
   assert.equal(await page.textContent("#head").then((s) => s.trim()), "Helm");
   assert.equal(await state(), initial);
@@ -72,7 +74,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 9);
+    assert.equal(await page.locator("#topics button").count(), 27);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {

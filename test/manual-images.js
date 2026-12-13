@@ -1,0 +1,213 @@
+// Capture real translated controls in an empty profile. Run after npm run build.
+import { format } from "prettier";
+import { chromium } from "playwright";
+import { preview } from "vite";
+import { mkdir, writeFile } from "node:fs/promises";
+import { languages } from "../src/strings.js";
+import assert from "node:assert/strict";
+const server = await preview({ preview: { host: "127.0.0.1", port: 0 } });
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader"],
+});
+const screens = {};
+try {
+  const page = await browser.newPage({
+    locale: "fr",
+    viewport: { width: 1540, height: 1100 },
+  });
+  await page.goto(server.resolvedUrls.local[0]);
+  await page.waitForSelector("body.ready");
+  assert.ok(await page.isEnabled("#solid"));
+  await page.addStyleTag({ content: "#manualTip{display:none!important}" });
+  for (const lang of languages) {
+    screens[lang] = {};
+    const dir = "public/manual/" + lang;
+    await mkdir(dir, { recursive: true });
+    await page.selectOption("#locale", lang);
+    const click = (id) =>
+      page.evaluate((id) => document.getElementById(id).click(), id);
+    const shot = async (id, labels, ...selectors) => {
+      const { clip, marks } = await page.evaluate((selectors) => {
+        const rects = selectors.map((selector) => {
+          const el = document.querySelector(selector);
+
+          const rect = el.getBoundingClientRect();
+          if (!rect.width || !rect.height) throw Error(selector);
+          return rect;
+        });
+        const panel = document.querySelector(selectors[0]).closest("aside");
+        const bounds = panel?.getBoundingClientRect();
+        const stage = document.getElementById("stage").getBoundingClientRect();
+        const menu = document
+          .querySelector(selectors[0])
+          .closest("#ribbon,nav")
+          ?.getBoundingClientRect();
+        const path = selectors[0] === "#finishPath";
+        const gutter = menu ? 5 : path ? 110 : 46;
+        const left =
+          bounds?.left ??
+          Math.max(
+            0,
+            Math.floor(Math.min(...rects.map((r) => r.left))) - gutter,
+          );
+        const top = Math.max(
+          menu?.top ?? bounds?.top ?? 0,
+          Math.floor(Math.min(...rects.map((r) => r.top))) - (path ? 275 : 28),
+        );
+        const right =
+          panel?.id === "tools"
+            ? document.querySelector("#studio").getBoundingClientRect().right
+            : (bounds?.right ??
+              Math.min(
+                innerWidth,
+                Math.ceil(Math.max(...rects.map((r) => r.right))) + gutter,
+              ));
+        const bottom = Math.min(
+          menu?.bottom ?? stage.bottom,
+          Math.ceil(Math.max(...rects.map((r) => r.bottom))) + 22,
+        );
+        const clip =
+          selectors[0] === "#model"
+            ? {
+                x: stage.x,
+                y: stage.y,
+                width: stage.width,
+                height: stage.height,
+              }
+            : { x: left, y: top, width: right - left, height: bottom - top };
+        return {
+          clip,
+          marks: rects.map((r) =>
+            [r.x - clip.x, r.y - clip.y, r.width, r.height].map(Math.round),
+          ),
+        };
+      }, selectors);
+      await page.screenshot({ path: dir + "/" + id + ".png", clip });
+      screens[lang][id] = {
+        width: clip.width,
+        height: clip.height,
+        marks,
+        labels: labels.split("|"),
+      };
+    };
+    await click("paintTab");
+    await click("pen");
+    await page.setViewportSize({ width: 1360, height: 736 });
+    await click("split");
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    await shot("split", "3D|2D", "#model", "#atlas");
+    await click("solid");
+    await page.setViewportSize({ width: 1540, height: 1100 });
+    await shot("hand", "Réduire|Agrandir", "#less", "#more");
+    await shot("pick", "Couleur|Code hexadécimal", "#spectrum", "#hex");
+    await shot("emit", "Casque|Émission", "#head", "#emit");
+    await shot(
+      "pen",
+      "Ajouter un calque|Opacité du calque",
+      "#add",
+      "#opacity",
+    );
+    await shot("flat", "Symétrie 3D|Noms des zones UV", "#mirror", "#labels");
+    await page.selectOption("#brushShape", "custom");
+    await shot("paintTab", "Forme|Hauteur", "#brushShape", "#ratio");
+    await page.selectOption("#brushShape", "round");
+    await shot("ellipse", "Ligne|Rectangle", "#line", "#rect");
+    await click("flat");
+    await click("polyline");
+    const box = await page.locator("#atlas").boundingBox();
+    for (const [x, y] of [
+      [0.38, 0.86],
+      [0.44, 0.705],
+      [0.56, 0.705],
+      [0.62, 0.86],
+    ])
+      await page.mouse.click(box.x + x * box.width, box.y + y * box.height);
+    await page.mouse.move(2, 2);
+    await shot(
+      "polyline",
+      "Valider|Relier au départ",
+      "#finishPath",
+      "#closePath",
+    );
+    await click("cancelPath");
+    await click("solid");
+    for (const [tool, id, selector, label] of [
+      ["fill", "fill", "#tolerance", "Tolérance"],
+      ["clone", "cloneTool", "#sampleClone", "Définir la source"],
+      ["linear", "gradientTool", "#secondary", "Seconde couleur"],
+      ["noise", "noiseTool", "#material", "Matière"],
+      ["pattern", "patternTool", "#factions", "Emblèmes de faction"],
+    ]) {
+      await page.selectOption("#brushTool", tool);
+      await shot(id, "Outil|" + label, "#brushTool", selector);
+    }
+    await click("pen");
+    await click("solid");
+    await click("selectTab");
+    await shot("selectTab", "Rectangle|Tolérance", "#marquee", "#tolerance");
+    await shot("lasso", "Miroir X|Déplacer", "#flipX", "#moveArea");
+    await click("layersTabButton");
+    await shot("layersTabButton", "Fusion|Fusionner", "#blend", "#merge");
+    await click("sceneTab");
+    await shot(
+      "sceneTab",
+      "Éclairage|Parties du corps",
+      "#lighting",
+      "#parts3d",
+    );
+    await click("toolsTab");
+    await shot(
+      "toolsTab",
+      "Bibliothèque|Vérifier le skin",
+      "#library",
+      "#validate",
+    );
+    await click("prefsTab");
+    await shot(
+      "prefsTab",
+      "Plein écran|Réinitialiser la disposition",
+      "#full",
+      "#restoreLayout",
+    );
+    await shot(
+      "shortcuts",
+      "Crayon|Réinitialiser les touches",
+      "#key-pen",
+      "#resetKeys",
+    );
+    await click("editTab");
+    await shot(
+      "editTab",
+      "Annuler|Coller",
+      "#undo",
+      '[data-command="pasteArea"]',
+    );
+    await click("fileTab");
+    await shot("open", "Ouvrir|Enregistrer", "#open", "#save");
+    await shot("game", "Export pour le jeu|Exporter", "#game", "#export");
+    await shot("fileTab", "Fichier|Enregistrer", "#fileTab", "#save");
+    await click("viewTab");
+    await shot(
+      "viewTab",
+      "3D|Tracé UV sur la texture",
+      '[data-command="solid"]',
+      '[data-command="uv"]',
+    );
+    await shot("reset", "Éclairage de nuit|Recentrer", "#light", "#reset");
+    console.log(lang, "OK");
+  }
+  await writeFile(
+    "src/screens.js",
+    await format("export const screens = " + JSON.stringify(screens) + ";", {
+      parser: "babel",
+    }),
+  );
+} finally {
+  await browser.close();
+  await server.close();
+}

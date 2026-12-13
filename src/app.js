@@ -1,3 +1,4 @@
+import { installGuide } from "./manual.js";
 import { ribbon } from "./ribbon.js";
 import { controls } from "./controls.js";
 import { workspace } from "./workspace.js";
@@ -7,7 +8,7 @@ import { bridge } from "./anatomy.js";
 let translateScene;
 import { selectionEditor, selectionPath, extract } from "./selection.js";
 import { layerControls, flatten } from "./layers.js";
-import { installLocale, installGuide, t, InputError } from "./locale.js";
+import { installLocale, t, InputError } from "./locale.js";
 import { sceneView } from "./view.js";
 import { polyline } from "./polyline.js";
 import { surface, clone, shapes, stroke, paths } from "./paint.js";
@@ -554,11 +555,11 @@ function showColor() {
     top: (1 - val) * 100 + "%",
   });
   for (const b of $("palette").children)
-    b.classList.toggle("on", b.title === hex);
+    b.classList.toggle("on", b.dataset.color === hex);
 }
 function swatch(hex) {
   const b = document.createElement("button");
-  b.title = hex;
+  b.title = b.dataset.color = hex;
   b.style.backgroundColor = hex;
   b.onclick = () => color(hex);
   $("palette").append(b);
@@ -636,9 +637,11 @@ const tools = [
 const resetKey = ["reset", null, "Recentrer", "r"];
 const bindings = [...tools, resetKey];
 const shortcutLabels = workspace(bindings, updateTools, message);
-installGuide(() => [
+const openGuide = installGuide(() => [
   ...bindings.map(([, , name, key]) => [key.toUpperCase(), name]),
 
+  ["Ctrl+Z", "Annuler"],
+  ["Ctrl+Y", "Rétablir (Ctrl+Y)"],
   ["Ctrl+S", "Enregistrer"],
   ["F1", "Aide"],
 ]);
@@ -1115,7 +1118,7 @@ document.onkeydown = (e) => {
   if (document.querySelector("dialog[open]") || document.body.inert) return;
   if (e.key === "F1") {
     e.preventDefault();
-    $("help").click();
+    openGuide(e.target, tool);
     return;
   }
   if (drag || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")

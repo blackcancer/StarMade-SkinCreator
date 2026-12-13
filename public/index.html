@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>StarMade • SkinCreator</title>
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.6.0" />
+    <link rel="stylesheet" href="style.css?v=0.7.0" />
   </head>
   <body>
     <header>
@@ -13,7 +13,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.6.0</span><i></i>
+      <span class="version">v0.7.0</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -407,6 +407,12 @@
             Guide de SkinCreator <kbd>F1</kbd></button
           ><button id="tutorial" data-i="book-open" title="Premiers pas">
             Premiers pas</button
+          ><button
+            id="referenceHelp"
+            data-i="layers"
+            title="Référence des commandes"
+          >
+            Référence des commandes</button
           ><button id="keyHelp" data-i="settings" title="Raccourcis">
             Raccourcis</button
           ><a href="notices.txt" target="_blank" rel="noopener">Licences</a>
@@ -453,8 +459,14 @@
             <option value="hand">Déplacer</option>
           </select>
           <div id="quickTools">
-            <button data-tool="clone" title="Tampon" data-i="stamp"></button>
             <button
+              id="cloneTool"
+              data-tool="clone"
+              title="Tampon"
+              data-i="stamp"
+            ></button>
+            <button
+              id="replaceTool"
               data-tool="replace"
               title="Remplacer la couleur"
               data-i="replace"
@@ -465,7 +477,12 @@
               title="Motifs"
               data-i="shapes"
             ></button>
-            <button data-tool="noise" title="Bruit" data-i="grid-3x3"></button>
+            <button
+              id="noiseTool"
+              data-tool="noise"
+              title="Bruit"
+              data-i="grid-3x3"
+            ></button>
             <button
               id="gradientTool"
               data-tool="linear"
@@ -473,13 +490,25 @@
               data-i="blend"
             ></button>
             <button
+              id="radialTool"
               data-tool="radial"
               title="Dégradé radial"
               data-i="circle-dot"
             ></button>
-            <button data-tool="lighten" title="Éclaircir" data-i="sun"></button>
-            <button data-tool="darken" title="Assombrir" data-i="moon"></button>
             <button
+              id="lightenTool"
+              data-tool="lighten"
+              title="Éclaircir"
+              data-i="sun"
+            ></button>
+            <button
+              id="darkenTool"
+              data-tool="darken"
+              title="Assombrir"
+              data-i="moon"
+            ></button>
+            <button
+              id="grayTool"
               data-tool="gray"
               title="Désaturer"
               data-i="droplet-off"
@@ -808,8 +837,8 @@
             >Couleur
             <button id="sample" title="Pipette (I)" data-i="pipette"></button>
           </h2>
-          <div id="spectrum"><em></em></div>
-          <div id="hue"><em></em></div>
+          <div aria-label="Couleur" id="spectrum"><em></em></div>
+          <div aria-label="Teinte" id="hue"><em></em></div>
           <div class="row">
             <input
               type="color"
@@ -946,23 +975,45 @@
         <span id="guideTitle">Guide de SkinCreator</span
         ><button id="close" title="Fermer" data-i="x"></button>
       </h2>
-      <input
-        type="search"
-        id="find"
-        placeholder="Rechercher dans le guide"
-        aria-label="Rechercher dans le guide"
-      />
-      <div class="manual">
-        <div id="topics"></div>
-        <div class="reading">
+      <div class="manualBody">
+        <div class="manualIndex">
+          <input
+            type="search"
+            autocomplete="off"
+            id="find"
+            placeholder="Rechercher dans le guide"
+            aria-label="Rechercher dans le guide"
+          />
+          <div id="manualContents">
+            <div id="topics"></div>
+            <strong id="divider">Référence des commandes</strong>
+            <div id="references"></div>
+          </div>
+        </div>
+        <div id="manualReader" tabindex="0">
           <p id="empty" hidden>Aucun résultat</p>
-          <article id="article">
+          <article id="article" aria-live="polite">
             <h3 id="heading"></h3>
-            <p id="instructions"></p>
+            <p id="manualContext" hidden></p>
+            <figure>
+              <button id="manualImage" aria-label="Agrandir la capture">
+                <span id="pictureFrame"
+                  ><img id="illustration" alt="" /><svg
+                    id="markers"
+                    aria-hidden="true"
+                  ></svg
+                ></span>
+              </button>
+              <figcaption id="legend"></figcaption>
+            </figure>
+            <div id="instructions"></div>
+            <div id="keys" hidden></div>
             <button id="try"></button>
           </article>
-          <h3>Raccourcis</h3>
-          <div id="keys"></div>
+          <div id="manualPager">
+            <button id="prevTopic">Précédent</button
+            ><button id="nextTopic">Suivant</button>
+          </div>
           <small
             >StarMade-Decoder · THREE.OgreMaxLoader © Blackcancer (CC BY 3.0) ·
             Three.js · Lucide ·
@@ -973,7 +1024,12 @@
         </div>
       </div>
     </dialog>
+    <dialog id="manualZoom" aria-labelledby="zoomClose">
+      <button id="zoomClose">Fermer</button>
+      <figure id="zoomContent"></figure>
+    </dialog>
+    <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.6.0"></script>
+    <script type="module" src="app.js?v=0.7.0"></script>
   </body>
 </html>

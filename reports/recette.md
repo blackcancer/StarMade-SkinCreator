@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.6.0
+# Recette du 13 décembre 2026 · SkinCreator 0.7.0
 
 La [matrice de recette](qol.md) relie les 40 évolutions à leurs contrôles.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les dix-sept modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 1 821/1 821 lignes, 657/657 branches, 393/393 fonctions et 2 064/2 064 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les vingt modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 1 969/1 969 lignes, 730/730 branches, 424/424 fonctions et 2 236/2 236 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -24,8 +24,12 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 229 libellés et des neuf rubriques. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Ouverture par F1, recherche par titre et contenu, recherche sans accent, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.
+- Six traductions pour chacun des 240 libellés, des 27 rubriques et des 62 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 162 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 162 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
+- `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
+- Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.
 - Comparaison de l’export avec pièces annexes et de l’export pour le jeu sur une archive contenant une entrée supplémentaire.
 
 ## Compatibilité native

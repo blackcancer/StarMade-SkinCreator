@@ -35,6 +35,16 @@ try {
         (await $("solid").isEnabled()) ? "3D" : "2D",
       );
       await shot("desktop");
+      await $("polyline").hover();
+      await $("manualTip").waitFor();
+      await page.keyboard.press("F1");
+      assert.match(await $("heading").textContent(), /Polyligne/);
+      await $("illustration").evaluate((el) => el.decode());
+      await shot("manual");
+      await $("manualImage").click();
+      assert.ok(await $("manualZoom").isVisible());
+      await $("zoomClose").click();
+      await $("close").click();
       for (const range of await page.locator('input[type="range"]').all()) {
         assert.ok(
           await range.evaluate(
@@ -74,6 +84,44 @@ try {
         await page.setViewportSize({ width, height: width > 800 ? 720 : 844 });
         for (const lang of ["fr", "en", "de", "es", "ru", "ja"]) {
           await $("locale").selectOption(lang);
+          if (width === 320 || width === 1440) {
+            await page.keyboard.press("F1");
+            await $("guideDialog").waitFor();
+            const broken = await page.evaluate(async () => {
+              const broken = [];
+              for (const button of document.querySelectorAll(
+                "#topics button",
+              )) {
+                button.click();
+                const image = document.getElementById("illustration");
+                await image.decode();
+                const box = document.getElementById("markers").viewBox.baseVal;
+                const reader = document.getElementById("manualReader");
+                if (
+                  box.width !== image.naturalWidth ||
+                  box.height !== image.naturalHeight ||
+                  reader.scrollWidth > reader.clientWidth + 1 ||
+                  !document.querySelector("#legend span+span") ||
+                  !image.src.endsWith(
+                    "/" +
+                      document.documentElement.lang +
+                      "/" +
+                      button.dataset.topic +
+                      ".png",
+                  )
+                )
+                  broken.push(button.dataset.topic);
+              }
+              return broken;
+            });
+            assert.deepEqual(
+              broken,
+              [],
+              name + " help " + width + " " + lang + " " + broken,
+            );
+            if (width === 320 && lang === "fr") await shot("help320");
+            await $("close").click();
+          }
           const clipped = await page.evaluate(() => {
             const errors = [];
             for (const tab of document.querySelectorAll(

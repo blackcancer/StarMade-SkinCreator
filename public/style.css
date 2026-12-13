@@ -759,58 +759,6 @@ a {
   font-size: 21px;
   border-radius: 12px;
 }
-#guideDialog {
-  width: min(870px, 96vw);
-  max-width: 96vw;
-  padding: 22px;
-  max-height: 92dvh;
-}
-#guideTitle {
-  font-size: 19px;
-}
-#find {
-  width: 100%;
-  margin: 4px 0 16px;
-  padding: 12px;
-}
-.manual {
-  display: grid;
-  grid-template-columns: 30% 1fr;
-  gap: 20px;
-}
-#topics {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-#topics button {
-  justify-content: flex-start;
-  text-align: left;
-  height: auto;
-  min-height: 37px;
-  line-height: 1.35;
-  padding: 9px 10px;
-}
-.reading {
-  border-left: 1px solid var(--line);
-  padding-left: 22px;
-  min-width: 0;
-}
-.reading h3 {
-  margin: 0 0 10px;
-  font-size: 16px;
-}
-#article {
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-}
-#instructions {
-  white-space: pre-line;
-  color: #c6d5e9;
-  line-height: 1.65;
-  margin: 10px 0 14px;
-}
 #try {
   background: var(--active);
   color: var(--blue);
@@ -839,9 +787,6 @@ kbd {
   border-radius: 4px;
   min-width: 30px;
   text-align: center;
-}
-.reading small {
-  color: var(--muted);
 }
 #maps button,
 #parts button {
@@ -884,24 +829,6 @@ kbd {
   }
   header .space {
     display: none;
-  }
-  .manual {
-    grid-template-columns: 100%;
-    gap: 12px;
-  }
-  #topics {
-    flex-direction: row;
-    overflow-x: auto;
-  }
-  #topics button {
-    max-width: 174px;
-  }
-  .reading {
-    border: 0;
-    padding: 0;
-  }
-  #guideDialog {
-    padding: 14px;
   }
   #keys {
     gap: 4px;
@@ -2525,5 +2452,279 @@ nav #studioTabs button:focus-visible {
   }
   #ribbon #fileTabCommands [data-command="png"] {
     font-size: 10px;
+  }
+}
+/* Indexed manual and callouts, following NPCCreator's reader. */
+#guideDialog,
+#manualZoom,
+#manualTip {
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 12px 40px #0006;
+}
+#guideDialog {
+  margin: auto;
+  padding: 0;
+  width: min(940px, 94vw);
+  max-width: 94vw;
+  height: min(660px, 88dvh);
+  overflow: hidden;
+}
+#guideDialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+#guideDialog::backdrop {
+  background: #040912b8;
+}
+#guideDialog > h2 {
+  display: flex;
+  padding: 8px 18px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  margin: 0;
+}
+#guideTitle {
+  font-size: 1rem;
+}
+.manualBody {
+  display: grid;
+  grid-template-columns: 29% 1fr;
+  min-height: 0;
+  flex: 1;
+}
+.manualIndex {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 8px 4px;
+  background: var(--base);
+  min-height: 0;
+  min-width: 0;
+}
+#find {
+  margin: 0;
+  flex: none;
+  width: 100%;
+  padding: 10px;
+}
+#manualContents {
+  overflow: auto;
+  position: relative;
+  font-size: 13px;
+}
+#manualContents button {
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  display: block;
+  padding: 9px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  width: 100%;
+  height: auto;
+  overflow-wrap: anywhere;
+}
+#manualContents button:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+#manualContents button[aria-current="true"] {
+  background: var(--active);
+  color: var(--blue);
+}
+#divider {
+  display: block;
+  color: var(--blue);
+  text-align: left;
+  padding: 18px 12px 8px;
+}
+#manualReader {
+  overflow: auto;
+  padding: 22px;
+  line-height: 1.65;
+  font-size: 14px;
+  color: #c6d5e9;
+  overflow-wrap: anywhere;
+}
+#heading {
+  font-size: 19px;
+  color: var(--text);
+  margin: 0 0 14px;
+}
+#manualContext {
+  padding: 10px 12px;
+  border-left: 3px solid #ffcd70;
+  background: #ffcd7012;
+  border-radius: 4px;
+}
+#manualReader figure {
+  margin: 0 0 18px;
+}
+#manualImage,
+#zoomContent {
+  background: #091321;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: white;
+}
+#manualImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  padding: 36px 8px;
+  cursor: zoom-in;
+}
+#manualImage:hover {
+  border-color: var(--blue);
+}
+#pictureFrame,
+#zoomContent > span {
+  display: block;
+  position: relative;
+  margin: auto;
+}
+#pictureFrame {
+  max-width: 100%;
+}
+#pictureFrame img,
+#zoomContent img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#pictureFrame svg,
+#zoomContent svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#manualReader figcaption,
+#zoomContent figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-size: 13px;
+  margin-top: 10px;
+}
+#legend span:before,
+#zoomContent figcaption span:before {
+  content: "1";
+  background: #60deff;
+  color: #091321;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 12px;
+  margin-right: 6px;
+}
+#legend span + span:before,
+#zoomContent figcaption span + span:before {
+  content: "2";
+  background: #ffcd70;
+}
+#manualZoom {
+  padding: 10px;
+  max-width: 96vw;
+  max-height: 94dvh;
+}
+#zoomClose {
+  margin-left: auto;
+  background: var(--raised);
+}
+#zoomContent {
+  overflow: auto;
+  max-height: 76dvh;
+  padding: 54px 12px 14px;
+  margin: 6px 0;
+}
+#zoomContent figcaption {
+  margin-top: 54px;
+}
+#manualPager {
+  display: flex;
+  justify-content: space-between;
+  margin: 18px 0 8px;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+#manualPager button {
+  color: var(--blue);
+  font-size: 13px;
+}
+#manualPager button:disabled {
+  visibility: hidden;
+}
+#manualReader small {
+  color: var(--muted);
+}
+#manualTip {
+  position: fixed;
+  z-index: 100000;
+  max-width: min(330px, 90vw);
+  padding: 8px 12px;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#manualTip strong {
+  display: block;
+  text-align: left;
+  color: #90d1ff;
+}
+#quickTools button[data-tip-label]::after {
+  content: attr(data-tip-label);
+}
+@media (max-width: 700px) {
+  .manualBody {
+    grid-template-columns: 100%;
+    grid-template-rows: 35% minmax(0, 1fr);
+  }
+  .manualIndex {
+    gap: 6px;
+    padding: 6px;
+  }
+  #manualReader {
+    padding: 14px;
+  }
+  #manualContents button {
+    padding: 6px 9px;
+  }
+  #keys {
+    grid-template-columns: 1fr;
+  }
+}
+#manualTip {
+  animation: tip-in 0.13s ease-out 0.24s both;
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (min-width: 900px) {
+  #article.portrait figure {
+    float: right;
+    width: 275px;
+    max-width: 48%;
+    margin-left: 18px;
+  }
+  #article::after {
+    content: "";
+    clear: both;
+    display: block;
+  }
+  #article.portrait #keys {
+    grid-template-columns: 1fr;
   }
 }

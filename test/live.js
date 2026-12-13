@@ -46,7 +46,13 @@ try {
   await page.selectOption("#locale", "fr");
   await page.click("#helpTab");
   await page.click("#help");
+  assert.equal(await page.locator("#topics button").count(), 27);
+  assert.ok((await page.locator("#references button").count()) >= 100);
+  await page.locator("#illustration").evaluate((el) => el.decode());
   await page.screenshot({ path: ".tmp/live-guide.png" });
+  await page.click("#manualImage");
+  await page.waitForSelector("#manualZoom");
+  await page.click("#zoomClose");
   await page.click("#close");
   assert.equal(
     await page
@@ -54,6 +60,11 @@ try {
       .evaluate((el) => getComputedStyle(el).backgroundImage),
     "none",
   );
+  await page.hover("#ellipse");
+  await page.waitForSelector("#manualTip");
+  await page.keyboard.press("F1");
+  assert.match(await page.textContent("#heading"), /géométriques/);
+  await page.click("#close");
   await page.click("#sceneTab");
   await page.click("#solo1");
   assert.equal(await page.locator("#parts3d [aria-pressed=true]").count(), 1);

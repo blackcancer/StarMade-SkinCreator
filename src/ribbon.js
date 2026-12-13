@@ -43,12 +43,4 @@ export function ribbon() {
   }
   $("language").onclick = () => $("locale").focus();
   $("shortcuts").onclick = () => $("key-pen").focus();
-  $("tutorial").onclick = () => {
-    $("help").click();
-    $("try").focus();
-  };
-  $("keyHelp").onclick = () => {
-    $("help").click();
-    $("keys").scrollIntoView();
-  };
 }
