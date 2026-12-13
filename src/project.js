@@ -1,3 +1,4 @@
+import { t, InputError } from "./locale.js";
 import {
   SkinDocument,
   SKIN_TEXTURE_FILES,
@@ -19,7 +20,7 @@ async function png(data, size) {
     buffer.readUInt32BE(16) !== size ||
     buffer.readUInt32BE(20) !== size
   )
-    throw Error("PNG attendu en " + size + " × " + size);
+    throw new InputError(t("PNG attendu en") + " " + size + " × " + size);
   const bitmap = await createImageBitmap(
     new Blob([data], { type: "image/png" }),
   );
@@ -39,7 +40,7 @@ export async function fresh() {
       },
     ),
   );
-  return { stacks, name: "Mon skin", archive: "" };
+  return { stacks, name: t("Mon skin"), archive: "" };
 }
 export function encode(project) {
   return JSON.stringify(project, (key, value) =>
@@ -53,24 +54,26 @@ export async function decode(text) {
     typeof archive !== "string" ||
     stacks.length !== 4
   )
-    throw Error("Projet invalide");
+    throw new InputError(t("Projet invalide"));
   if (archive) SkinDocument.fromBuffer(Buffer.from(archive, "base64"));
   const loaded = await Promise.all(
     stacks.map((stack, i) => {
-      if (!stack.length || stack.length > 32) throw Error("Calques invalides");
+      if (!stack.length || stack.length > 32)
+        throw new InputError(t("Calques invalides"));
       return Promise.all(
-        stack.map(async ({ visible, opacity, canvas }) => {
+        stack.map(async ({ visible, opacity, canvas, label }) => {
           if (
             typeof visible !== "boolean" ||
             !Number.isInteger(opacity) ||
             opacity < 0 ||
             opacity > 100
           )
-            throw Error("Calque invalide");
+            throw new InputError(t("Calque invalide"));
           return {
             canvas: await png(bytes(canvas), sizes[i]),
             visible,
             opacity,
+            label: typeof label === "string" ? label.slice(0, 40) : undefined,
           };
         }),
       );
@@ -79,7 +82,8 @@ export async function decode(text) {
   return { stacks: loaded, name, archive };
 }
 export async function openFile(file, project, index) {
-  if (file.size > 24 * 1024 * 1024) throw Error("Fichier trop volumineux");
+  if (file.size > 24 * 1024 * 1024)
+    throw new InputError(t("Fichier trop volumineux"));
   const name = file.name.replace(/\.[^.]*$/, "");
   if (/\.skinproj$/i.test(file.name)) return decode(await file.text());
   const data = new Uint8Array(await file.arrayBuffer());

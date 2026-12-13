@@ -10,6 +10,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
+    locale: "fr-FR",
   });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -25,6 +26,15 @@ try {
   assert.deepEqual(errors, []);
   assert.ok(await page.isVisible("#model"));
   await page.screenshot({ path: ".tmp/live.png" });
+  await page.selectOption("#locale", "en");
+  await page.keyboard.press("F1");
+  await page.fill("#find", "emission");
+  assert.match(await page.textContent("#heading"), /emission/);
+  await page.click("#close");
+  await page.selectOption("#locale", "fr");
+  await page.click("#help");
+  await page.screenshot({ path: ".tmp/live-guide.png" });
+  await page.click("#close");
   await page.click("#model");
   await page.waitForSelector("#undo:enabled");
   await page.click("#split");
@@ -34,12 +44,13 @@ try {
   const pending = page.waitForEvent("download");
   await page.click("#export");
   const file = await pending;
+  await file.saveAs(".tmp/export.smskin");
   const doc = SkinDocument.fromBuffer(await readFile(await file.path()));
   assert.equal(doc.files.size, 4);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.click("#solid");
   await page.screenshot({ path: ".tmp/live-mobile.png" });
-  for (const id of ["export", "help", "size", "alpha"]) {
+  for (const id of ["export", "game", "locale", "help", "size", "alpha"]) {
     const box = await page.locator("#" + id).boundingBox();
     assert.ok(box.x >= 0 && box.x + box.width <= 390, id);
   }

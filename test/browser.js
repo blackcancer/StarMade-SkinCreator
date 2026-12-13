@@ -1,3 +1,5 @@
+import { languages, messages } from "../src/strings.js";
+import { topics } from "../src/guide.js";
 import coverage from "istanbul-lib-coverage";
 import { report } from "./report.js";
 import { chromium } from "playwright";
@@ -5,6 +7,13 @@ import { execFileSync } from "node:child_process";
 import { preview } from "vite";
 import assert from "node:assert/strict";
 import { SkinDocument } from "../node_modules/starmade-decoder/dist/skin/SkinDocument.js";
+for (const row of [
+  ...messages.values(),
+  ...topics.flatMap((t) => t.slice(1)),
+]) {
+  assert.equal(row.length, languages.length);
+  assert.ok(row.every((text) => text.trim()));
+}
 execFileSync("node", ["build.js", "--coverage"], { stdio: "inherit" });
 const server = await preview({
   build: { outDir: ".tmp/site" },
@@ -16,6 +25,7 @@ const browser = await chromium.launch({
 try {
   const page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
+    locale: "fr-FR",
     acceptDownloads: true,
   });
   const errors = [];
@@ -39,6 +49,57 @@ try {
   await shot();
   const state = () => page.evaluate(() => localStorage.getItem("skin-v1"));
   const initial = await state();
+  await page.selectOption("#locale", "de");
+  assert.equal(await page.textContent("#head").then((s) => s.trim()), "Helm");
+  assert.equal(await state(), initial);
+  await page.selectOption("#locale", "fr");
+  // Changing locale must not touch the project, even in the middle of a session.
+  for (const [code, label] of Object.entries({
+    en: "Helmet",
+    es: "Casco",
+    ru: "Шлем",
+    ja: "ヘルメット",
+    fr: "Casque",
+  })) {
+    await page.selectOption("#locale", code);
+    assert.equal(await page.getAttribute("html", "lang"), code);
+    assert.equal((await page.textContent("#head")).trim(), label);
+    assert.equal(await state(), initial);
+    await page.keyboard.press("F1");
+    assert.ok(await page.isVisible("#guideDialog"));
+    assert.equal(await page.locator("#topics button").count(), 9);
+    await page.fill("#find", "UV");
+    assert.match(await page.textContent("#heading"), /UV/);
+    if (code === "fr") {
+      await page.fill("#find", "");
+      await page.screenshot({ path: ".tmp/guide.png" });
+    }
+    await page.fill("#find", "Ctrl+Z");
+    assert.ok(await page.isVisible("#article"));
+    await page.fill("#find", "wowthisdoesnotexist");
+    assert.ok(await page.isVisible("#empty"));
+    await page.fill("#find", ".smskin");
+    await page.locator("#topics button:visible").last().click();
+    assert.match(await page.textContent("#instructions"), /PNG/);
+    await page.keyboard.press("Escape");
+  }
+  await click("help");
+  await page.fill("#find", "emissive");
+  await click("try");
+  assert.ok(await page.isVisible("#emit.on"));
+  await click("diff");
+  await page.dispatchEvent("body", "dragover");
+  assert.ok(await page.isVisible("#drop"));
+  await page.dispatchEvent("body", "dragleave");
+  assert.ok(!(await page.isVisible("#drop")));
+  await page.evaluate(() => {
+    const dt = new DataTransfer();
+    document.dispatchEvent(new DragEvent("drop", { dataTransfer: dt }));
+    dt.items.add(new File(["x"], "bad.png"));
+    document.dispatchEvent(new DragEvent("drop", { dataTransfer: dt }));
+  });
+  await page.waitForFunction(() => !document.body.inert);
+  assert.match(await page.textContent("#message"), /impossible/);
   const box = await page.locator("#model").boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await page.waitForFunction(() => !document.querySelector("#undo").disabled);
@@ -94,6 +155,15 @@ try {
     await read(await download("export")),
   );
   assert.equal(repacked.files.get("note.txt").toString(), "abc");
+  const clean = SkinDocument.fromBuffer(await read(await download("game")));
+  assert.equal(clean.files.size, 4);
+  assert.equal(clean.files.has("note.txt"), false);
+  await click("erase");
+  await page.keyboard.down("Alt");
+  await page.locator("#atlas").click();
+  await page.keyboard.up("Alt");
+  assert.ok(await page.isVisible("#erase.on"));
+  await click("pen");
   await click("help");
   await click("close");
   await click("solid");
@@ -144,6 +214,26 @@ try {
   const png = await read(await download("png"));
   await upload("layer.png", png);
   assert.equal(await page.locator("#layers>div").count(), 2);
+  await click("rename");
+  await page.fill("#layerName", "Épaulette");
+  await page.press("#layerName", "Enter");
+  assert.equal(JSON.parse(await state()).stacks[0].at(-1).label, "Épaulette");
+  await click("undo");
+  await ready();
+  assert.equal(JSON.parse(await state()).stacks[0].at(-1).label, undefined);
+  await click("redo");
+  await ready();
+  assert.equal(
+    await page.locator("#layers span").first().textContent(),
+    "Épaulette",
+  );
+  await click("rename");
+  assert.equal(await page.inputValue("#layerName"), "Épaulette");
+  await click("cancel");
+  await click("rename");
+  await page.fill("#layerName", "");
+  await page.press("#layerName", "Enter");
+  assert.equal(JSON.parse(await state()).stacks[0].at(-1).label, undefined);
   await click("duplicate");
   await click("down");
   await click("up");
@@ -164,6 +254,11 @@ try {
   assert.equal(await page.inputValue("#color"), "#00ff00");
   await click("hue");
   await click("spectrum");
+  await value("hex", "#124578");
+  await click("addColor");
+  assert.equal(await page.locator("#palette button").count(), 19);
+  await click("addColor");
+  assert.equal(await page.locator("#palette button").count(), 18);
   await click("addColor");
   await value("size", "8");
   await value("alpha", "100");
@@ -242,6 +337,7 @@ try {
       name.dispatchEvent(new Event("change"));
     }
   });
+  await page.selectOption("#locale", "de");
   const total = coverage.createCoverageMap(
     await page.evaluate(() => window.__coverage__),
   );
@@ -254,10 +350,21 @@ try {
   });
   await page.reload();
   await page.waitForSelector("body.ready");
+  assert.ok(await page.isVisible('#palette button[title="#124578"]'));
   assert.equal(await page.inputValue("#name"), "Test 41");
   assert.ok(await page.isDisabled("#solid"));
+  assert.equal(await page.inputValue("#locale"), "de");
   total.merge(await page.evaluate(() => window.__coverage__));
   await page.evaluate(() => localStorage.setItem("skin-v1", "!"));
+  await page.addInitScript(() => {
+    const read = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (key === "skin-palette") return "broken";
+      if (key === "starmade-skincreator.locale") throw Error("blocked");
+      return read.call(this, key);
+    };
+    Object.defineProperty(navigator, "language", { value: "it-IT" });
+  });
   await page.addInitScript(
     () =>
       (Storage.prototype.setItem = () => {
@@ -267,6 +374,11 @@ try {
   await page.reload();
   await page.waitForSelector("body.ready");
   assert.equal(await state(), "!");
+  assert.equal(await page.inputValue("#locale"), "en");
+  await page.selectOption("#locale", "fr");
+  await value("hex", "#ac12da");
+  await click("addColor");
+  await msg(/Palette/);
   await value("name", "Test quota");
   assert.match(await page.textContent("#status"), /plein/);
   total.merge(await page.evaluate(() => window.__coverage__));

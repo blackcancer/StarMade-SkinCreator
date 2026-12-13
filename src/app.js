@@ -1,7 +1,9 @@
+import { installLocale, installGuide, t, InputError } from "./locale.js";
 import { sceneView } from "./view.js";
 import { surface, fill, stroke } from "./paint.js";
 import {
   createIcons,
+  Gamepad2,
   FilePlus2,
   FolderOpen,
   Save,
@@ -35,6 +37,7 @@ import {
   EyeOff,
 } from "lucide";
 const icons = {
+  Gamepad2,
   FilePlus2,
   FolderOpen,
   Save,
@@ -97,6 +100,20 @@ const key = "skin-v1";
 const action = (id, fn) => ($(id).onclick = fn);
 const toggle = (id, on) => $(id).classList.toggle("on", on);
 const clamp = (v, max = 1) => Math.max(0, Math.min(v, max));
+let status = "Initialisation";
+function report(label) {
+  status = label;
+  $("status").textContent = t(label);
+}
+installLocale(() => {
+  clearTimeout(timer);
+  $("message").textContent = "";
+  report(status);
+  panel();
+  updateTools();
+  updateHint();
+  showColor();
+});
 function message(text) {
   clearTimeout(timer);
   $("message").textContent = text;
@@ -151,9 +168,9 @@ function panel() {
   copy($("diff").firstElementChild, maps[index & 2]);
   copy($("emit").firstElementChild, maps[index | 1]);
   $("info").textContent =
-    (index < 2 ? "Corps" : "Casque") +
+    t(index < 2 ? "Corps" : "Casque") +
     " · " +
-    (index % 2 ? "Émission" : "Diffuse") +
+    t(index % 2 ? "Émission" : "Diffuse") +
     "　" +
     sizes[index] +
     " × " +
@@ -170,13 +187,19 @@ function panel() {
     const thumb = surface(sizes[index]);
     copy(thumb, l.canvas);
     const label = document.createElement("span");
-    label.textContent = i ? "Calque " + i : "Base";
+    label.textContent = l.label || (i ? t("Calque") + " " + i : t("Base"));
     row.append(thumb, label);
-    button(row, "eye" + i, l.visible ? "eye" : "eye-off", "Visibilité", (e) => {
-      e.stopPropagation();
-      l.visible = !l.visible;
-      commit();
-    });
+    button(
+      row,
+      "eye" + i,
+      l.visible ? "eye" : "eye-off",
+      t("Visibilité"),
+      (e) => {
+        e.stopPropagation();
+        l.visible = !l.visible;
+        commit();
+      },
+    );
     $("layers").prepend(row);
   });
   $("up").disabled = selected === stack().length - 1;
@@ -192,9 +215,9 @@ function panel() {
 function persist() {
   try {
     localStorage.setItem(key, current);
-    $("status").textContent = "Enregistré localement";
+    report("Enregistré localement");
   } catch {
-    $("status").textContent = "Stockage plein · téléchargez le projet";
+    report("Stockage plein · téléchargez le projet");
   }
 }
 // Keep at most 40 undo steps and cap their total encoded size.
@@ -261,6 +284,16 @@ function add(duplicate) {
   commit();
 }
 action("add", () => add(false));
+action("rename", () => {
+  $("layerName").value = active().label || "";
+  $("renameDialog").showModal();
+  $("layerName").select();
+});
+action("cancel", () => $("renameDialog").close());
+$("renameForm").onsubmit = () => {
+  active().label = $("layerName").value.trim() || undefined;
+  commit();
+};
 action("duplicate", () => add(true));
 function move(d) {
   const [l] = stack().splice(selected, 1);
@@ -296,13 +329,14 @@ action("save", () => download(current, ".skinproj"));
 action("png", () =>
   maps[index].toBlob((blob) => download(blob, "-" + roles[index] + ".png")),
 );
+action("game", () => download(pack("", maps), ".smskin"));
 action("export", () => download(pack(project.archive, maps), ".smskin"));
 action("open", () => $("file").click());
 async function replace(file) {
   document.body.inert = true;
   try {
     if (file && /\.png$/i.test(file.name)) {
-      if (stack().length >= 32) throw Error("Maximum 32 calques");
+      if (stack().length >= 32) throw new InputError(t("Maximum 32 calques"));
       await openFile(file, project, index);
       selected = stack().length - 1;
       commit();
@@ -314,7 +348,11 @@ async function replace(file) {
       load(p);
     }
   } catch (error) {
-    message("Ouverture impossible · " + error.message);
+    message(
+      t("Ouverture impossible") +
+        " · " +
+        (error instanceof InputError ? error.message : t("Format invalide")),
+    );
   } finally {
     document.body.inert = false;
   }
@@ -324,8 +362,25 @@ $("file").onchange = (e) => {
   e.target.value = "";
 };
 action("new", () => replace());
-action("help", () => document.querySelector("dialog").showModal());
-action("close", () => document.querySelector("dialog").close());
+document.ondragover = (e) => {
+  e.preventDefault();
+  $("drop").hidden = false;
+};
+document.ondragleave = () => {
+  $("drop").hidden = true;
+};
+document.ondrop = (e) => {
+  e.preventDefault();
+  $("drop").hidden = true;
+  const file = e.dataTransfer.files[0];
+  if (
+    file &&
+    !document.body.inert &&
+    !drag &&
+    !document.querySelector("dialog[open]")
+  )
+    replace(file);
+};
 const palette =
   "ffffff c2cddd 8698b2 53617a 30394b 161d2a 090b10 815648 e9ae7f ff4b55 ff9441 ffdb55 73d86c 2bd5b2 30d5ff 329dff 966bff f05aba"
     .split(" ")
@@ -359,6 +414,11 @@ function showColor() {
   };
   const hex = "#" + [5, 3, 1].map(component).join("");
   $("color").value = $("hex").value = hex;
+  $("addColor").disabled = palette.includes(hex);
+  $("addColor").classList.toggle("remove", favorites.includes(hex));
+  $("addColor").title = t(
+    favorites.includes(hex) ? "Retirer de la palette" : "Ajouter à la palette",
+  );
   $("hue").firstElementChild.style.left = hue * 100 + "%";
   $("spectrum").style.backgroundColor = "hsl(" + hue * 360 + " 100% 50%)";
   Object.assign($("spectrum").firstElementChild.style, {
@@ -375,9 +435,30 @@ function swatch(hex) {
   b.onclick = () => color(hex);
   $("palette").append(b);
 }
-palette.forEach(swatch);
+let favorites = [];
+try {
+  const saved = localStorage.getItem("skin-palette");
+  if (saved)
+    favorites = JSON.parse(saved).filter((v) => /^#[0-9a-f]{6}$/.test(v));
+} catch {
+  favorites = [];
+}
+function drawPalette() {
+  $("palette").replaceChildren();
+  [...palette, ...favorites].forEach(swatch);
+}
+drawPalette();
 action("addColor", () => {
-  swatch($("color").value);
+  const hex = $("color").value;
+  favorites = favorites.includes(hex)
+    ? favorites.filter((v) => v !== hex)
+    : [...favorites, hex];
+  try {
+    localStorage.setItem("skin-palette", JSON.stringify(favorites));
+  } catch {
+    message(t("Palette temporaire · stockage indisponible"));
+  }
+  drawPalette();
   showColor();
 });
 $("color").oninput = (e) => color(e.target.value);
@@ -420,12 +501,23 @@ const tools = [
   ["rect", "square", "Rectangle", "u"],
   ["hand", "hand", "Déplacer", "h"],
 ];
+installGuide([
+  ...tools.map(([, , name, key]) => [key.toUpperCase(), name]),
+  ["R", "Recentrer (R)"],
+  ["Ctrl+S", "Projet"],
+  ["F1", "Aide"],
+]);
+function updateTools() {
+  const id = tool;
+  for (const [name, , label, key] of tools) {
+    $(name).title = t(label) + " (" + key.toUpperCase() + ")";
+    toggle(name, id === name);
+    if (id === name) $("toolName").textContent = t(label);
+  }
+}
 function select(id) {
   tool = id;
-  for (const [name, , label] of tools) {
-    toggle(name, id === name);
-    if (id === name) $("toolName").textContent = label;
-  }
+  updateTools();
   view?.hand(id === "hand");
   $("model").style.cursor = $("paper").style.cursor =
     id === "hand" ? "grab" : "crosshair";
@@ -481,11 +573,15 @@ function switchMode(id) {
   mode = id;
   for (const m of ["solid", "split", "flat"]) toggle(m, id === m);
   $("stage").className = id;
-  $("tip").textContent =
-    id === "solid"
-      ? "Clic droit · Rotation　 /　 Molette · Zoom"
-      : "Clic droit · Déplacer　 /　 Molette · Zoom";
+  updateHint();
   fit();
+}
+function updateHint() {
+  $("tip").textContent = t(
+    mode === "solid"
+      ? "Clic droit · Rotation　 /　 Molette · Zoom"
+      : "Clic droit · Déplacer　 /　 Molette · Zoom",
+  );
 }
 for (const id of ["solid", "split", "flat"]) action(id, () => switchMode(id));
 action("uv", () => {
@@ -567,20 +663,20 @@ for (const id of ["model", "paper"]) {
       return;
     }
     if (!flat && ["rect", "line"].includes(tool)) {
-      message("Dessinez cette forme sur la texture 2D");
+      message(t("Dessinez cette forme sur la texture 2D"));
       return;
     }
     const p = locate(flat, e);
     if (!p) return;
     if (p.i !== index) choose(p.i);
-    if (tool === "pick") {
+    if (tool === "pick" || e.altKey) {
       const [r, g, b] = ctx(maps[index]).getImageData(p.x, p.y, 1, 1).data;
       color("#" + (0x1000000 + r * 65536 + g * 256 + b).toString(16).slice(1));
-      select("pen");
+      if (!e.altKey) select("pen");
       return;
     }
     if (!active().visible) {
-      message("Calque masqué");
+      message(t("Calque masqué"));
       return;
     }
     const alpha = $("alpha").value / 100,
@@ -634,7 +730,14 @@ for (const id of ["model", "paper"]) {
   };
 }
 document.onkeydown = (e) => {
-  if (drag || e.target.tagName === "INPUT") return;
+  if (document.querySelector("dialog[open]") || document.body.inert) return;
+  if (e.key === "F1") {
+    e.preventDefault();
+    $("help").click();
+    return;
+  }
+  if (drag || e.target.tagName === "INPUT" || e.target.tagName === "SELECT")
+    return;
   const k = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
     if (["z", "y", "s"].includes(k)) {
@@ -657,7 +760,7 @@ try {
   console.error(error);
   switchMode("flat");
   $("solid").disabled = $("split").disabled = $("uv").disabled = true;
-  message("3D indisponible · édition 2D active");
+  message(t("3D indisponible · édition 2D active"));
 }
 new ResizeObserver(fit).observe($("paper"));
 select("pen");
@@ -665,9 +768,9 @@ try {
   const saved = localStorage.getItem(key);
   load(saved ? await decode(saved) : await fresh());
 } catch (error) {
-  message("Brouillon illisible");
+  message(t("Brouillon illisible"));
   load(await fresh(), false);
-  $("status").textContent = "Brouillon illisible · nouveau skin";
+  report("Brouillon illisible · nouveau skin");
 }
 document.body.inert = false;
 document.body.classList.add("ready");

@@ -35,7 +35,13 @@
       >
         Projet
       </button>
-      <button id="export" title="Exporter en .smskin" data-i="download">
+      <button
+        id="game"
+        title="Exporter uniquement les quatre PNG standard"
+        data-i="gamepad-2"
+      >
+        Export pour le jeu</button
+      ><button id="export" title="Exporter en .smskin" data-i="download">
         Exporter <span>.smskin</span>
       </button>
     </header>
@@ -68,6 +74,13 @@
         ></label
       >
       <span class="space"></span
+      ><select id="locale" aria-label="Langue" title="Langue">
+        <option value="fr">Français</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="es">Español</option>
+        <option value="ru">Русский</option>
+        <option value="ja">日本語</option></select
       ><button id="help" data-i="circle-help">Aide</button>
     </nav>
     <main>
@@ -177,6 +190,11 @@
         <section>
           <h2>
             Calques <span class="space"></span
+            ><button
+              id="rename"
+              title="Renommer le calque"
+              data-i="pencil"
+            ></button
             ><button id="duplicate" title="Dupliquer" data-i="copy"></button
             ><button id="add" title="Ajouter un calque" data-i="plus"></button>
           </h2>
@@ -200,42 +218,54 @@
       <span id="status">Initialisation</span><span class="space"></span
       ><span id="coords"></span><i></i><span id="info"></span>
     </footer>
-    <dialog>
-      <h2>
-        Utiliser SkinCreator<button
-          id="close"
-          data-i="x"
-          title="Fermer"
-        ></button>
-      </h2>
-      <p>
-        Peignez au clic gauche. Le corps et le casque sont sélectionnés au
-        contact du pinceau. Les zones qui partagent les mêmes UV reçoivent la
-        même couleur.
-      </p>
-      <p>
-        Clic droit pour tourner ou déplacer la texture. Maj + clic droit pour
-        déplacer la caméra. Molette pour zoomer, R pour recentrer. La main
-        permet de naviguer au toucher.
-      </p>
-      <p>
-        B crayon · E gomme · I pipette · G remplissage contigu · L ligne · H
-        main. Les formes géométriques se dessinent à plat. Ctrl + Z / Y pour
-        annuler et rétablir.
-      </p>
-      <p>
-        Ouvrez un .smskin, un .skinproj ou un PNG de la taille indiquée pour la
-        texture active. Le projet conserve les calques. L’export pour le jeu les
-        fusionne. La grille apparaît au zoom. Dans la vue mixte, survolez le
-        modèle pour repérer les pixels sur la texture. Le navigateur conserve un
-        seul brouillon local.
-      </p>
-      <p>
-        StarMade-Decoder · THREE.OgreMaxLoader par Blackcancer (CC BY 3.0) ·
-        Three.js · Lucide ·
-        <a href="notices.txt" target="_blank" rel="noopener">Licences</a>
-      </p>
+    <dialog id="renameDialog">
+      <form method="dialog" id="renameForm">
+        <h2>Renommer le calque</h2>
+        <input
+          id="layerName"
+          aria-label="Nom du calque"
+          maxlength="40"
+          autofocus
+        />
+        <div class="row">
+          <button id="cancel" type="button">Annuler</button
+          ><button type="submit">Valider</button>
+        </div>
+      </form>
     </dialog>
+    <dialog id="guideDialog" aria-labelledby="guideTitle">
+      <h2>
+        <span id="guideTitle">Guide de SkinCreator</span
+        ><button id="close" title="Fermer" data-i="x"></button>
+      </h2>
+      <input
+        type="search"
+        id="find"
+        placeholder="Rechercher dans le guide"
+        aria-label="Rechercher dans le guide"
+      />
+      <div class="manual">
+        <div id="topics"></div>
+        <div class="reading">
+          <p id="empty" hidden>Aucun résultat</p>
+          <article id="article">
+            <h3 id="heading"></h3>
+            <p id="instructions"></p>
+            <button id="try"></button>
+          </article>
+          <h3>Raccourcis</h3>
+          <div id="keys"></div>
+          <small
+            >StarMade-Decoder · THREE.OgreMaxLoader © Blackcancer (CC BY 3.0) ·
+            Three.js · Lucide ·
+            <a href="notices.txt" target="_blank" rel="noopener"
+              >Licences</a
+            ></small
+          >
+        </div>
+      </div>
+    </dialog>
+    <div id="drop" hidden>Déposez un fichier</div>
     <script type="module" src="app.js"></script>
   </body>
 </html>

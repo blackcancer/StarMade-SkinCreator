@@ -9,7 +9,7 @@
 - En 3D, le contact avec le casque ou le corps sélectionne la texture correspondante et conserve le canal diffus ou émissif. Certaines surfaces partagent les mêmes pixels. Masquer le casque pour peindre le visage. La pose bras écartés facilite l’accès aux flancs.
 - Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique en mémoire conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
 - **Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
-- **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. La palette personnalisée et l’historique restent temporaires.
+- **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
 ## Environnement
@@ -30,3 +30,19 @@ npm start sert une prévisualisation HTTP locale sur le port 8007 si celui-ci es
 L’unité dédiée deploy/starmade-skincreator.service utilise /etc/starmade-skincreator.conf, issu de deploy/skincreator.conf. Sa racine /var/www/starmade-skincreator contient uniquement les fichiers du build. Le certificat existant starmade-3d-preview couvre initsysrev.net. Recharger l’unité SkinCreator après renouvellement du certificat. Ne pas lancer le serveur Vite sur ce port en parallèle.
 
 La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul et produit coverage/index.html et coverage/coverage-summary.json. Le seuil bloquant est de 100 % par fichier pour lignes, branches, fonctions et instructions. Le build, les tests et les dépendances externes ont un périmètre distinct. La recette HTTPS contrôle le bundle de production avec un profil Chromium vierge. Elle ne lance pas le client StarMade.
+
+## Langues et aide
+
+Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js et src/guide.js. Les tests contrôlent la présence des six variantes.
+
+- **F1** ou **Aide** ouvre neuf rubriques. La recherche ignore les accents et privilégie les titres. **Essayer** active une vue ou un outil. Échap ferme le guide.
+- Déposer un PNG, un .skinproj ou un .smskin sur l’éditeur ouvre le fichier. Alt + clic prélève une couleur en conservant l’outil de dessin.
+- Le crayon du panneau Calques renomme la sélection. Un nom vide rétablit le libellé automatique. Les noms personnalisés sont enregistrés dans le .skinproj.
+- Le bouton + près du code couleur mémorise une couleur personnalisée. Sélectionner une couleur mémorisée puis utiliser − pour la retirer.
+- La manette exporte une archive standard de quatre PNG sans fichiers annexes. Le bouton principal continue de préserver les entrées supplémentaires.
+
+## Recette native StarMade
+
+Exécuter `npm run test:game` avec JAVA_HOME pointant vers un JDK 24 graphique, Xvfb, xauth et les bibliothèques OpenGL logicielles. STARMADE_HOME désigne l’installation locale, par défaut /srv/StarMade. Ce test utilise la version HTTPS publiée, écrit dans .tmp et ne nécessite aucun compte de joueur.
+
+La recette extrait l’export Chromium avec FileUtil, vérifie les quatre PNG avec ImageUtil, crée les textures avec PlayerSkin.create et contrôle leurs identifiants et dimensions OpenGL. PlayerSkin.createSkinFile réécrit le skin. Le test compare les octets de chaque PNG, rouvre l’archive native dans l’éditeur et vérifie l’export standard. Le jeu et les ressources graphiques restent hors du dépôt.

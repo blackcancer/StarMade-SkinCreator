@@ -1,26 +1,26 @@
 {
   "total": {
     "lines": {
-      "total": 606,
-      "covered": 606,
+      "total": 752,
+      "covered": 752,
       "skipped": 0,
       "pct": 100
     },
     "statements": {
-      "total": 687,
-      "covered": 687,
+      "total": 843,
+      "covered": 843,
       "skipped": 0,
       "pct": 100
     },
     "functions": {
-      "total": 129,
-      "covered": 129,
+      "total": 162,
+      "covered": 162,
       "skipped": 0,
       "pct": 100
     },
     "branches": {
-      "total": 221,
-      "covered": 221,
+      "total": 268,
+      "covered": 268,
       "skipped": 0,
       "pct": 100
     },
@@ -33,26 +33,78 @@
   },
   "src/app.js": {
     "lines": {
-      "total": 391,
-      "covered": 391,
+      "total": 449,
+      "covered": 449,
       "skipped": 0,
       "pct": 100
     },
     "functions": {
-      "total": 89,
-      "covered": 89,
+      "total": 102,
+      "covered": 102,
       "skipped": 0,
       "pct": 100
     },
     "statements": {
-      "total": 451,
-      "covered": 451,
+      "total": 511,
+      "covered": 511,
       "skipped": 0,
       "pct": 100
     },
     "branches": {
-      "total": 149,
-      "covered": 149,
+      "total": 180,
+      "covered": 180,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/guide.js": {
+    "lines": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/locale.js": {
+    "lines": {
+      "total": 81,
+      "covered": 81,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 19,
+      "covered": 19,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 91,
+      "covered": 91,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 14,
+      "covered": 14,
       "skipped": 0,
       "pct": 100
     }
@@ -85,8 +137,8 @@
   },
   "src/project.js": {
     "lines": {
-      "total": 46,
-      "covered": 46,
+      "total": 48,
+      "covered": 48,
       "skipped": 0,
       "pct": 100
     },
@@ -103,8 +155,34 @@
       "pct": 100
     },
     "branches": {
-      "total": 32,
-      "covered": 32,
+      "total": 34,
+      "covered": 34,
+      "skipped": 0,
+      "pct": 100
+    }
+  },
+  "src/strings.js": {
+    "lines": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "functions": {
+      "total": 1,
+      "covered": 1,
+      "skipped": 0,
+      "pct": 100
+    },
+    "statements": {
+      "total": 4,
+      "covered": 4,
+      "skipped": 0,
+      "pct": 100
+    },
+    "branches": {
+      "total": 0,
+      "covered": 0,
       "skipped": 0,
       "pct": 100
     }
