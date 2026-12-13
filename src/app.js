@@ -193,9 +193,11 @@ function report(label) {
   status = label;
   $("status").textContent = t(label);
 }
+let offlineLabel;
 const media = graphics();
 installLocale(() => {
   media.labels();
+  if (offlineLabel) $("offlineState").textContent = t(offlineLabel);
   clearTimeout(timer);
   $("message").textContent = "";
   report(status);
@@ -1562,9 +1564,8 @@ try {
   report("Brouillon illisible · nouveau skin");
 }
 document.body.inert = false;
-register(
-  navigator.serviceWorker,
-  $("installOffline"),
-  (text) => ($("offlineState").textContent = t(text)),
-);
+register(navigator.serviceWorker, $("installOffline"), (text) => {
+  offlineLabel = text;
+  $("offlineState").textContent = t(text);
+});
 document.body.classList.add("ready");

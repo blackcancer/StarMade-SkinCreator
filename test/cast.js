@@ -38,7 +38,11 @@ export async function cast(page) {
   await click("rig");
   await click("motion");
   await $("duration").fill("1");
+  const width = () => $("model").evaluate((c) => c.width);
+  const full = await width();
+  await $("motionScale").selectOption("0.5");
   await click("walk");
+  assert.equal(await width(), Math.floor(full * 0.5));
   const download = page.waitForEvent("download", { timeout: 30000 });
   await click("record");
   const video = await download;
@@ -49,9 +53,14 @@ export async function cast(page) {
   await $("duration").fill("20");
   const early = page.waitForEvent("download");
   await click("record");
+  assert.equal(await width(), full);
+  assert.ok(await $("motionScale").isDisabled());
   await page.waitForTimeout(600);
   await click("stopMotion");
   assert.ok(readFileSync(await (await early).path()).length > 1000);
+  assert.ok(await $("motionScale").isEnabled());
+  assert.equal(await width(), Math.floor(full * 0.5));
+  await $("motionScale").selectOption("1");
   await page.evaluate(() => {
     const backup = window.MediaRecorder;
     window.MediaRecorder = undefined;

@@ -15,7 +15,8 @@ export async function sceneView(canvas, maps) {
     antialias: true,
   });
   renderer.toneMapping = T.LinearToneMapping;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const fullRatio = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(fullRatio);
   const scene = new T.Scene(),
     camera = new T.PerspectiveCamera(32, 1, 0.01, 1000),
     group = new T.Group();
@@ -151,7 +152,10 @@ export async function sceneView(canvas, maps) {
     render,
     showModel,
   });
-  controls.addEventListener("change", render);
+  let deferred = false;
+  controls.addEventListener("change", () => {
+    if (!deferred) render();
+  });
   function resize() {
     const width = Math.max(1, canvas.clientWidth || remote?.innerWidth || 1),
       height = Math.max(1, canvas.clientHeight || remote?.innerHeight || 1);
@@ -196,13 +200,32 @@ export async function sceneView(canvas, maps) {
   function tick(now) {
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
-    if (controls.autoRotate) controls.update();
+    if (controls.autoRotate) {
+      // The pose update renders the new camera and skeleton together.
+      deferred = animating;
+      controls.update();
+      deferred = false;
+    }
     if (animating) updatePose(dt);
     frame = requestAnimationFrame(tick);
   }
+  const scale = document.getElementById("motionScale");
+  function motionResolution() {
+    const ratio =
+      fullRatio *
+      ((animating || controls.autoRotate) && !scale.disabled
+        ? Number(scale.value)
+        : 1);
+    if (renderer.getPixelRatio() !== ratio) {
+      renderer.setPixelRatio(ratio);
+      render();
+    }
+  }
+  scale.onchange = motionResolution;
   function playback(play, spin) {
     animating = play;
     controls.autoRotate = spin;
+    motionResolution();
     cancelAnimationFrame(frame);
     if (play || spin) {
       last = performance.now();
@@ -252,6 +275,7 @@ export async function sceneView(canvas, maps) {
   return {
     reset,
     showModel,
+    motionResolution,
     detach,
     backdrop,
     project: (part, x, y) =>

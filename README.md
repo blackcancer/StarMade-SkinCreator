@@ -2,6 +2,14 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
+## Version candidate 1.0.0-rc.1
+
+- **Aide → Premiers pas** propose deux parcours de cinq étapes. Choisissez Peinture pour découvrir la texture à plat, le crayon, les formes et l’émission. Éclairage vous emmène dans la soute de l’Isanth et la salle de la station avant de régler la lumière et la caméra. Vous travaillez sur le projet actif. Pour essayer sans le modifier, ouvrez d’abord un nouvel onglet dans le menu Fichier.
+- Chaque étape affiche une capture annotée. Cliquez sur **Essayer**, utilisez l’outil dans l’éditeur et avancez avec **Suivant**. Le nom de l’étape rouvre la fiche. La croix quitte le parcours.
+- **Personnage → Résolution en mouvement** ajuste la définition de l’aperçu pendant la lecture et la rotation. La valeur initiale de 100 % préserve la qualité. Essayez 50 % si l’animation saccade. La pause et la vidéo WebM utilisent la pleine résolution. Les textures conservent leurs dimensions d’origine.
+- **Aide → Rapport technique** permet de choisir un sujet, relire les informations et télécharger un fichier JSON. Pour un retour utile, précisez le navigateur et l’appareil, les étapes, le résultat attendu et le résultat observé. Joignez le rapport si vous le souhaitez. Aucun envoi automatique. Le fichier porte un nom fixe et ne contient ni chemin, nom de projet, image, identifiant utilisateur, adresse réseau ou contenu de la bibliothèque.
+- La compression du ZIP des onglets ouverts utilise un Web Worker, y compris hors connexion. Si le navigateur empêche sa création, la compression se fait sur le thread principal.
+
 ## Dessiner
 
 - Choisir **3D**, **Mixte** ou **2D**. Clic gauche pour dessiner. Clic droit pour tourner le modèle ou déplacer la texture. Maj + clic droit déplace la caméra. Molette pour zoomer, R pour recentrer, H pour naviguer au toucher.
@@ -126,6 +134,10 @@ npm run test:offline
 npm run build
 ```
 
+Deux essais plus longs complètent la recette. `npm run test:endurance` enchaîne pendant 30 minutes les changements de document, la peinture, l’annulation et le rétablissement avant de recharger les huit projets et de lire le ZIP exporté. `npm run test:performance` mesure la fréquence des mises à jour rendues dans trois environnements en résolution normale et réduite. Il enregistre la configuration dans `.tmp/performance.json` et échoue si une mesure est sous 60 images par seconde. Exécuter ces commandes séparément pour limiter les interférences de charge.
+
+Pour simuler une mise à jour, indiquez le dossier du build précédent avec `PREVIOUS_BUILD=/chemin/vers/le/build/précédent npm run test:update`. Le test change de version à adresse constante, ferme le dernier onglet de l’ancienne version et contrôle la reprise des deux documents et de l’historique sans réseau. En usage courant, fermez toutes les fenêtres de l’éditeur pour que le navigateur puisse activer la nouvelle version mise en cache.
+
 Pour contrôler les trois moteurs, installez aussi les navigateurs Firefox et WebKit de Playwright avec leurs dépendances Linux, puis exécutez `npm run test:engines`. Les captures de chaque moteur sont produites dans .tmp.
 
 npm start sert une prévisualisation HTTP locale sur le port 8007 si celui-ci est libre. Sur l’hôte de production, utiliser npm run test:live. Les tests instrumentés utilisent leur propre port local et ne dépendent pas du service public.
@@ -140,7 +152,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 67 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 69 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

@@ -1,3 +1,4 @@
+import { workshops, support } from "./support.js";
 import { t } from "./locale.js";
 import { topics } from "./guide.js";
 import { instructions } from "./reference.js";
@@ -74,6 +75,8 @@ const chapters = {
   commandButton: "Commandes",
   layouts: "Espaces de travail",
   auditSkin: "Diagnostic",
+  tutorial: "Parcours guidés",
+  support: "Rapport technique",
   shortcuts: "Raccourcis",
   reset: "",
 };
@@ -382,6 +385,7 @@ export function installGuide(shortcuts) {
     }
   }
   function open(id, context = "") {
+    $("routes").hidden = true;
     tips.hide();
     const i = index();
     entries = [];
@@ -460,7 +464,13 @@ export function installGuide(shortcuts) {
   $("nextTopic").onclick = () => show(matches[matches.indexOf(current) + 1]);
   search.oninput = () => filter();
   $("close").onclick = () => dialog.close();
-  $("help").onclick = $("tutorial").onclick = () => open("split");
+  workshops(open, (id) =>
+    chapters[id]
+      ? t(chapters[id])
+      : topics.find((row) => row[0] === id)[1][index()],
+  );
+  support();
+  $("help").onclick = () => open("split");
   $("referenceHelp").onclick = () => {
     open("split");
     $("references").firstElementChild.click();

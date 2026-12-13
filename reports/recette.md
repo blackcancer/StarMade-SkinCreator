@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 0.9.9
+# Recette du 13 décembre 2026 · SkinCreator 1.0.0-rc.1
 
-Les points 42 à 53 de la [feuille de route](roadmap-1.0.md) constituent le périmètre de la 0.9.9. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
+Les points 54 à 63 de la [feuille de route](roadmap-1.0.md) font l’objet de la [validation de la candidate](validation-1.0.md). La couverture du code ne vaut pas validation de la version stable. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 47 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 870/4 870 lignes, 1 916/1 916 branches, 1 021/1 021 fonctions et 5 492/5 492 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 49 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 956/4 956 lignes, 1 942/1 942 branches, 1 047/1 047 fonctions et 5 585/5 585 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,13 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Aucun essai multijoueur, sur téléphone physique ou depuis un réseau tiers.
+
+## Version candidate · 1.0.0-rc.1
+
+- Migration de la version publiée 0.9.9 avec `PREVIOUS_BUILD=/var/www/starmade-skincreator npm run test:update`. Attente de l’installation complète de la candidate et comparaison de la page précachée avec le build. Le cache de 437 ressources a pris le relais après la fermeture du dernier onglet. Deux documents sont restaurés sans réseau, y compris l’historique d’annulation et de rétablissement du projet actif.
+- `test/offline.js` vérifie le démarrage du worker dédié et les octets de la texture du corps après extraction du ZIP hors connexion. `test/raster.js` vérifie le transfert des données et le repli en cas de worker absent ou défaillant.
+- `test/model.js` et `test/cast.js` mesurent la largeur de rendu lors de la lecture, de la rotation et de la capture. La pause et le WebM restaurent la résolution d’origine. La mesure de cadence reste un contrôle distinct.
+- Les contrôles du clavier, du tactile et du stylet simulés, des parcours guidés et du rapport technique sont détaillés dans le document de validation.
 
 ## Collections et reprise · 0.9.9
 
@@ -64,9 +71,9 @@ Les références locales sont le logo long de NPCCreator et la vue de l’édite
 
 ## Interface multilingue et confort
 
-- Six traductions pour chacun des 466 libellés, des 67 rubriques et des 145 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
-- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 402 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
-- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 402 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
+- Six traductions pour chacun des 473 libellés, des 69 rubriques et des 148 explications partagées entre guide et infobulles. Contrôle du changement de langue sans mutation du document, du choix mémorisé et du repli en anglais. La vérification automatique porte sur la présence des traductions et les interactions. Pas de relecture linguistique indépendante.
+- Le manuel suit les conventions de NPCCreator dans `ui/src/authoringManual.js`, `ui/src/authoringIllustrations.js` et `ui/style.css`. Les 414 captures de SkinCreator sont produites avec le profil vierge de `test/manual-images.js`. Chaque capture comporte deux repères calculés à partir des dimensions des commandes de la langue concernée.
+- Contrôle HTTPS du port 8007 depuis l’hôte de production. Les 414 réponses PNG ont le type image/png, le statut 200 et le même contenu octet par octet que le build.
 - `test/manual.js` vérifie F1 au survol, au clavier et depuis l’outil actif, la restauration de la description accessible, la fermeture des bulles, le zoom, la référence, les raccourcis et les recherches de plusieurs mots sans accents. Le document reste inchangé pendant la consultation.
 - `test/engines.js` parcourt chaque rubrique à 320 et 1 440 pixels dans les six langues. Il vérifie le décodage du PNG, ses dimensions par rapport aux repères SVG, la langue, les légendes et la largeur du lecteur. Le premier essai Firefox lisait encore la taille de l’image précédente pendant un changement rapide de rubrique. Le lecteur crée désormais une image par rubrique.
 - Ouverture par F1, recherche par titre et contenu, état sans résultat, raccourcis et action contextuelle. Test de la pipette temporaire, du renommage et de son annulation, des favoris au rechargement et du stockage indisponible.

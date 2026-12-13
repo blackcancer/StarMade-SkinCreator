@@ -68,6 +68,15 @@ await build({
       ]
     : [],
 });
+await build({
+  stdin: {
+    contents: 'import {attach} from "./src/collection.js";attach(self);',
+    resolveDir: process.cwd(),
+  },
+  bundle: true,
+  minify: true,
+  outfile: dir + "/collection.js",
+});
 const licenses = [
   "three",
   "starmade-3d",

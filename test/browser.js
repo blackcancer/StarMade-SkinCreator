@@ -1,3 +1,6 @@
+import { inputs } from "./inputs.js";
+import { accessibility } from "./accessibility.js";
+import { assistance } from "./support.js";
 import { variants } from "./variants.js";
 import { sessions } from "./sessions.js";
 import { shelves } from "./shelf.js";
@@ -100,7 +103,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 67);
+    assert.equal(await page.locator("#topics button").count(), 69);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -515,6 +518,13 @@ try {
   assert.ok(await page.isVisible('#palette button[title="#124578"]'));
   assert.equal(await page.inputValue("#name"), "Test 41");
   assert.ok(await page.isDisabled("#solid"));
+  await click("helpTab");
+  await click("support");
+  assert.equal(
+    JSON.parse(await page.textContent("#supportPreview")).mode,
+    "2D",
+  );
+  await click("supportClose");
   assert.equal(await page.inputValue("#locale"), "de");
   await click("paintTab");
   await click("brushBank");
@@ -599,8 +609,10 @@ try {
   await click("homeClose");
   total.merge(await page.evaluate(() => window.__coverage__));
   assert.deepEqual(errors, []);
-  for (const suite of [shelves, variants]) {
+  await page.close();
+  for (const suite of [shelves, variants, inputs, accessibility, assistance]) {
     const fresh = await browser.newPage({
+      hasTouch: suite === inputs,
       locale: "fr",
       viewport: { width: 1440, height: 900 },
     });

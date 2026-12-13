@@ -32,6 +32,9 @@ export async function shelves(page) {
   assert.ok(await $("installOffline").isEnabled());
   await click("installOffline");
   assert.match(await $("offlineState").textContent(), /prêt/);
+  await $("locale").selectOption("en");
+  assert.equal(await $("offlineState").textContent(), "Offline access ready");
+  await $("locale").selectOption("fr");
   await click("pin");
   await page.waitForFunction(() =>
     document.querySelector("#message").textContent.includes("bibliothèque"),

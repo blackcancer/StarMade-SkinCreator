@@ -7,7 +7,7 @@
     <link rel="manifest" href="manifest.webmanifest" />
     <meta name="theme-color" content="#111a27" />
     <link rel="icon" href="logo.svg" />
-    <link rel="stylesheet" href="style.css?v=0.9.9" />
+    <link rel="stylesheet" href="style.css?v=1.0.0-rc.1" />
   </head>
   <body>
     <header>
@@ -15,7 +15,7 @@
         ><source media="(max-width: 800px)" srcset="logo.svg" />
         <img src="skincreator.svg" alt="StarMade SkinCreator"
       /></picture>
-      <span class="version">v0.9.9</span><i></i>
+      <span class="version">v1.0.0-rc.1</span><i></i>
       <input
         id="name"
         value="Mon skin"
@@ -473,6 +473,8 @@
             title="Référence des commandes"
           >
             Référence des commandes</button
+          ><button id="support" title="Rapport technique">
+            Rapport technique</button
           ><button id="keyHelp" data-i="settings" title="Raccourcis">
             Raccourcis</button
           ><a href="notices.txt" target="_blank" rel="noopener">Licences</a>
@@ -1173,6 +1175,14 @@
             /><button id="nextFrame" title="Image suivante">+</button>
           </div>
           <output id="frameNumber"></output>
+          <label
+            >Résolution en mouvement<select id="motionScale">
+              <option value="1">100 %</option>
+              <option value="0.75">75 %</option>
+              <option value="0.5">50 %</option>
+              <option value="0.33">33 %</option>
+            </select></label
+          >
           <details>
             <summary id="rig">Pose et personnages</summary>
             <label>Articulation<select id="bone"></select></label>
@@ -1589,8 +1599,8 @@
         </section>
       </aside>
     </main>
-    <dialog id="itemDialog">
-      <h2>Objet</h2>
+    <dialog id="itemDialog" aria-labelledby="itemDialogHeading">
+      <h2 id="itemDialogHeading">Objet</h2>
       <canvas id="itemPreview"></canvas>
       <label
         >Forme<select id="itemShape">
@@ -1644,8 +1654,8 @@
         ><button id="applyItem">Valider</button>
       </div>
     </dialog>
-    <dialog id="tipDialog">
-      <h2>Éditeur de brosse</h2>
+    <dialog id="tipDialog" aria-labelledby="tipDialogHeading">
+      <h2 id="tipDialogHeading">Éditeur de brosse</h2>
       <canvas id="brushSample" width="320" height="104"></canvas>
       <label
         >Taille<input id="brushSize" type="range" min="1" max="40"
@@ -1674,8 +1684,10 @@
       suspendue.<button id="keepBoth">Garder les deux</button
       ><button id="keepMine">Conserver ma version</button>
     </aside>
-    <dialog id="homeDialog">
-      <h2>Accueil<button id="homeClose" data-i="x" title="Fermer"></button></h2>
+    <dialog id="homeDialog" aria-labelledby="homeDialogHeading">
+      <h2 id="homeDialogHeading">
+        Accueil<button id="homeClose" data-i="x" title="Fermer"></button>
+      </h2>
       <img src="skincreator.svg" alt="StarMade SkinCreator" />
       <label
         >Modèle de départ<select id="template">
@@ -1691,17 +1703,19 @@
       <h3>Projets récents</h3>
       <div id="recentProjects"></div>
     </dialog>
-    <dialog id="closeDocument">
+    <dialog id="closeDocument" aria-labelledby="closeDocumentHeading">
       <form method="dialog">
-        <p>Enregistrez le projet avant de fermer cet onglet.</p>
+        <p id="closeDocumentHeading">
+          Enregistrez le projet avant de fermer cet onglet.
+        </p>
         <div class="commands">
           <button>Annuler</button
           ><button id="confirmClose" type="button">Fermer l’onglet</button>
         </div>
       </form>
     </dialog>
-    <dialog id="auditDialog">
-      <h2>
+    <dialog id="auditDialog" aria-labelledby="auditDialogHeading">
+      <h2 id="auditDialogHeading">
         Diagnostic<button id="auditClose" title="Fermer" data-i="x"></button>
       </h2>
       <table>
@@ -1717,8 +1731,8 @@
         <tbody id="auditRows"></tbody>
       </table>
     </dialog>
-    <dialog id="pair">
-      <h2>
+    <dialog id="pair" aria-labelledby="pairHeading">
+      <h2 id="pairHeading">
         Comparer les projets<button
           id="pairClose"
           title="Fermer"
@@ -1806,8 +1820,8 @@
         </section>
       </div>
     </dialog>
-    <dialog id="storageDialog">
-      <h2>Gérer le stockage</h2>
+    <dialog id="storageDialog" aria-labelledby="storageDialogHeading">
+      <h2 id="storageDialogHeading">Gérer le stockage</h2>
       <output id="usage"></output>
       <div id="storageRows"></div>
       <div class="commands">
@@ -1815,16 +1829,16 @@
         ><button id="storageClose">Fermer</button>
       </div>
     </dialog>
-    <dialog id="cleanDialog">
-      <h2>Confirmer la suppression</h2>
+    <dialog id="cleanDialog" aria-labelledby="cleanDialogHeading">
+      <h2 id="cleanDialogHeading">Confirmer la suppression</h2>
       <p>Éléments sélectionnés <output id="cleanCount"></output></p>
       <div class="commands">
         <button id="cancelClean">Annuler</button
         ><button id="confirmClean">Supprimer</button>
       </div>
     </dialog>
-    <dialog id="cardDialog">
-      <h2>Classer</h2>
+    <dialog id="cardDialog" aria-labelledby="cardDialogHeading">
+      <h2 id="cardDialogHeading">Classer</h2>
       <label>Dossier<input id="shelfFolder" maxlength="64" /></label>
       <label>Étiquettes<input id="shelfTags" maxlength="128" /></label>
       <label><input type="checkbox" id="shelfStar" />Favori</label>
@@ -1833,9 +1847,9 @@
         ><button id="applyCard">Valider</button>
       </div>
     </dialog>
-    <dialog id="shelf">
-      <h2>
-        <span id="shelfTitle"></span
+    <dialog id="shelf" aria-labelledby="shelfTitle">
+      <h2 id="shelfHeading">
+        <span id="shelfTitle">Bibliothèque</span
         ><button id="shelfClose" data-i="x" title="Fermer"></button>
       </h2>
       <div id="shelfTools">
@@ -1856,8 +1870,8 @@
       <p id="noItems">Aucun élément</p>
       <div id="cards"></div>
     </dialog>
-    <dialog id="compareDialog">
-      <h2>
+    <dialog id="compareDialog" aria-labelledby="compareDialogHeading">
+      <h2 id="compareDialogHeading">
         Avant / après<button
           id="compareClose"
           data-i="x"
@@ -1877,9 +1891,9 @@
         value="50"
       />
     </dialog>
-    <dialog id="renameDialog">
+    <dialog id="renameDialog" aria-labelledby="renameDialogHeading">
       <form method="dialog" id="renameForm">
-        <h2>Renommer le calque</h2>
+        <h2 id="renameDialogHeading">Renommer le calque</h2>
         <input
           id="layerName"
           aria-label="Nom du calque"
@@ -1891,6 +1905,33 @@
           ><button type="submit">Valider</button>
         </div>
       </form>
+    </dialog>
+    <div id="workshop" hidden role="group" aria-label="Parcours guidés">
+      <button id="backStep" title="Précédent">‹</button>
+      <button id="stepName" title="Guide de SkinCreator"></button>
+      <button id="nextStep">Suivant</button>
+      <button id="endSteps" title="Fermer" data-i="x"></button>
+    </div>
+    <dialog id="supportDialog" aria-labelledby="reportTitle">
+      <h2 id="reportTitle">Rapport technique</h2>
+      <label
+        >Sujet<select id="issueTopic">
+          <option value="paint">Peinture</option>
+          <option value="model">Personnage</option>
+          <option value="library">Bibliothèque</option>
+          <option value="export">Exporter</option>
+          <option value="help">Aide</option>
+        </select></label
+      >
+      <p>
+        Ce fichier ne contient ni nom ni texture. Vérifiez le contenu avant de
+        le joindre à votre retour. Aucun envoi automatique.
+      </p>
+      <pre id="supportPreview"></pre>
+      <div class="commands">
+        <button id="supportClose">Fermer</button
+        ><button id="saveReport">Enregistrer</button>
+      </div>
     </dialog>
     <dialog id="guideDialog" aria-labelledby="guideTitle">
       <h2>
@@ -1915,6 +1956,15 @@
         <div id="manualReader" tabindex="0">
           <p id="empty" hidden>Aucun résultat</p>
           <article id="article" aria-live="polite">
+            <div id="routes" hidden>
+              <p>
+                Choisissez un parcours. Après chaque illustration, cliquez sur
+                Essayer, pratiquez dans votre projet puis passez à l’étape
+                suivante.
+              </p>
+              <button id="paintRoute">Peinture</button
+              ><button id="lightRoute">Éclairage</button>
+            </div>
             <h3 id="heading"></h3>
             <p id="manualContext" hidden></p>
             <figure>
@@ -1950,8 +2000,8 @@
       <button id="zoomClose">Fermer</button>
       <figure id="zoomContent"></figure>
     </dialog>
-    <dialog id="tour">
-      <h2>Caméra libre</h2>
+    <dialog id="tour" aria-labelledby="tourHeading">
+      <h2 id="tourHeading">Caméra libre</h2>
       <canvas id="tourCanvas"></canvas>
       <label><input type="checkbox" id="eyeView" />Première personne</label>
       <div class="commands">
@@ -1967,8 +2017,8 @@
         ><button id="tourClose">Fermer</button>
       </div>
     </dialog>
-    <dialog id="lightPair">
-      <h2>Comparer les éclairages</h2>
+    <dialog id="lightPair" aria-labelledby="lightPairHeading">
+      <h2 id="lightPairHeading">Comparer les éclairages</h2>
       <div class="lightColumns">
         <label
           >A<select id="lightA"></select
@@ -1982,6 +2032,6 @@
     </dialog>
     <div id="manualTip" role="tooltip" hidden></div>
     <div id="drop" hidden>Déposez un fichier</div>
-    <script type="module" src="app.js?v=0.9.9"></script>
+    <script type="module" src="app.js?v=1.0.0-rc.1"></script>
   </body>
 </html>

@@ -38,7 +38,7 @@ try {
           });
           const panel = document
             .querySelector(selectors[0])
-            .closest("aside,dialog");
+            .closest("aside,dialog,#routes");
           const bounds = panel?.getBoundingClientRect();
           const stage = document
             .getElementById("stage")
@@ -73,7 +73,7 @@ try {
             Math.ceil(Math.max(...rects.map((r) => r.bottom))) + 22,
           );
           const clip =
-            panel?.tagName === "DIALOG"
+            panel?.tagName === "DIALOG" || panel?.id === "routes"
               ? {
                   x: bounds.x,
                   y: bounds.y,
@@ -437,12 +437,7 @@ try {
     await click("homeClose");
     await shot("open", "Ouvrir|Enregistrer", "#open", "#save");
     await shot("game", "Export pour le jeu|Exporter", "#game", "#export");
-    await shot(
-      "newTab",
-      "Nouvel onglet|Nouveau",
-      "#newTab",
-      "#new",
-    );
+    await shot("newTab", "Nouvel onglet|Nouveau", "#newTab", "#new");
     await shot("fileTab", "Fichier|Enregistrer", "#fileTab", "#save");
     await click("viewTab");
     await shot(
@@ -459,6 +454,13 @@ try {
       "#popView",
     );
     await shot("reset", "Éclairage de nuit|Recentrer", "#light", "#reset");
+    await click("helpTab");
+    await click("tutorial");
+    await shot("tutorial", "Peinture|Éclairage", "#paintRoute", "#lightRoute");
+    await click("close");
+    await click("support");
+    await shot("support", "Sujet|Enregistrer", "#issueTopic", "#saveReport");
+    await click("supportClose");
     console.log(lang, "OK");
   }
   await writeFile(

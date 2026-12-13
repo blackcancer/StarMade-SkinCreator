@@ -603,6 +603,24 @@ export const screens = {
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
     },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 72, 34],
+        [15, 102, 78, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 541,
+      marks: [
+        [69, 57, 116, 32],
+        [223, 482, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
+    },
   },
   en: {
     split: {
@@ -1207,6 +1225,24 @@ export const screens = {
         [46, 62, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 70, 34],
+        [15, 102, 71, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 541,
+      marks: [
+        [68, 57, 98, 32],
+        [223, 482, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
     },
   },
   de: {
@@ -1813,6 +1849,24 @@ export const screens = {
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
     },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 57, 34],
+        [15, 102, 49, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 541,
+      marks: [
+        [81, 57, 110, 32],
+        [223, 482, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
+    },
   },
   es: {
     split: {
@@ -2417,6 +2471,24 @@ export const screens = {
         [46, 62, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 64, 34],
+        [15, 102, 93, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 541,
+      marks: [
+        [70, 57, 98, 32],
+        [223, 482, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
     },
   },
   ru: {
@@ -3023,6 +3095,24 @@ export const screens = {
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
     },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 90, 34],
+        [15, 102, 50, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 541,
+      marks: [
+        [69, 57, 116, 32],
+        [223, 482, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
+    },
   },
   ja: {
     split: {
@@ -3627,6 +3717,24 @@ export const screens = {
         [46, 62, 36, 31],
       ],
       labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    tutorial: {
+      width: 621,
+      height: 148,
+      marks: [
+        [15, 68, 70, 34],
+        [15, 102, 44, 34],
+      ],
+      labels: ["Peinture", "Éclairage"],
+    },
+    support: {
+      width: 440,
+      height: 519,
+      marks: [
+        [61, 57, 110, 32],
+        [223, 460, 193, 34],
+      ],
+      labels: ["Sujet", "Enregistrer"],
     },
   },
 };

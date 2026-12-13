@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { unzipSync } from "fflate";
 import { preview } from "vite";
 import { chromium } from "playwright";
 import { readFileSync } from "node:fs";
@@ -61,7 +62,22 @@ try {
     readFileSync(await (await download).path()),
   );
   assert.ok(skin.texture("mainDiffuse").length > 100);
-  console.log("Offline paint, guide and export OK");
+  const worker = page.waitForEvent("worker", {
+    predicate: (worker) => worker.url().endsWith("/collection.js"),
+  });
+  const archive = page.waitForEvent("download");
+  await click("exportAll");
+  await worker;
+  const entries = Object.values(
+    unzipSync(readFileSync(await (await archive).path())),
+  );
+  assert.equal(entries.length, 1);
+  const reopened = SkinDocument.fromBuffer(Buffer.from(entries[0]));
+  assert.deepEqual(
+    reopened.texture("mainDiffuse"),
+    skin.texture("mainDiffuse"),
+  );
+  console.log("Offline paint, guide, export and worker ZIP OK");
 } finally {
   await browser.close();
   await server.close();

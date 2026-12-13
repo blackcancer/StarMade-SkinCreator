@@ -1,3 +1,4 @@
+import { attach, collection } from "../src/collection.js";
 import { offline, register } from "../src/offline.js";
 import { readShip } from "../src/rooms.js";
 import os, { inflateSync } from "../src/zip.js";
@@ -34,7 +35,43 @@ function paint(canvas, x, y, w, h, color) {
   c.fillRect(x, y, w, h);
 }
 
+async function checkCollection() {
+  const files = { "sample.smskin": new Uint8Array([0, 44, 55]) };
+  let stopped = false;
+  const scope = {
+    postMessage(data, transfer) {
+      check(
+        transfer[0] === data.buffer,
+        "Worker should transfer compressed bytes",
+      );
+      this.message = data;
+    },
+  };
+  attach(scope);
+  scope.onmessage({ data: files });
+  class Failing {
+    postMessage() {
+      this.onerror(new Error("worker unavailable"));
+    }
+    terminate() {
+      stopped = true;
+    }
+  }
+  for (const buffer of [
+    scope.message,
+    await collection(files, null),
+    await collection(files, Failing),
+  ]) {
+    check(
+      unzipSync(buffer)["sample.smskin"].join() === "0,44,55",
+      "ZIP fallback preserves files",
+    );
+  }
+  check(stopped, "Failed worker released");
+}
+
 async function checkOffline() {
+  await checkCollection();
   const hooks = {},
     stored = [],
     removed = [];

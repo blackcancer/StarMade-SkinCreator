@@ -226,6 +226,8 @@ export function movies(view, download, alert) {
   record.onclick = () => {
     if (!supported()) return alert(t("WebM indisponible"));
     view.showModel();
+    $("motionScale").disabled = true;
+    view.motionResolution();
     const stream = $("model").captureStream(30);
     const encoder = new MediaRecorder(stream, { mimeType: "video/webm" });
     const chunks = [];
@@ -239,6 +241,8 @@ export function movies(view, download, alert) {
     encoder.onstop = () => {
       for (const track of stream.getTracks()) track.stop();
       download(new Blob(chunks, { type: "video/webm" }), ".webm");
+      $("motionScale").disabled = false;
+      view.motionResolution();
       record.disabled = false;
       stop.disabled = true;
     };

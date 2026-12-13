@@ -1,6 +1,6 @@
 import { variants } from "./variants.js";
 import { session } from "./session.js";
-import { zipSync } from "fflate";
+import { collection } from "./collection.js";
 import { fresh, decode, pack, validate, layer, sizes } from "./project.js";
 import { flatten } from "./layers.js";
 import { context, surface } from "./paint.js";
@@ -223,7 +223,7 @@ export function documents({
       document.body.inert = false;
     }
   };
-  $("exportAll").onclick = () => {
+  $("exportAll").onclick = async () => {
     const files = {},
       roster = [];
     tabs.forEach(({ project }, i) => {
@@ -242,7 +242,7 @@ export function documents({
       files["npc-skins.json"] = new TextEncoder().encode(
         JSON.stringify(roster, null, 2),
       );
-    download(zipSync(files), "-variants.zip");
+    download(await collection(files), "-variants.zip");
   };
   $("auditClose").onclick = () => $("auditDialog").close();
   $("auditSkin").onclick = () => diagnostics(textures(read().project), view);

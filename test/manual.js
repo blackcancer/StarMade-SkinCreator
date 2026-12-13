@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 67);
+    assert.equal(titles.length, 69);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -128,6 +128,8 @@ export async function manual(page) {
   await keys.press("F1");
   await $("close").click();
   for (const id of [
+    "tutorial",
+    "support",
     "newTab",
     "wardrobe",
     "library",
@@ -165,7 +167,13 @@ export async function manual(page) {
     await keys.press("F1");
     await page.locator('#topics [data-topic="' + id + '"]').click();
     await $("try").click();
-    if (id === "wardrobe") {
+    if (id === "tutorial") {
+      assert.ok(await $("routes").isVisible());
+      await $("close").click();
+    } else if (id === "support") {
+      assert.ok(await $("supportDialog").isVisible());
+      await $("supportClose").click();
+    } else if (id === "wardrobe") {
       assert.ok(await $("propagate").isVisible());
       await $("wardrobe").click();
     } else if (id === "library") {

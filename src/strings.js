@@ -1,7 +1,14 @@
 // One row per message. French, English, German, Spanish, Russian, Japanese.
 export const languages = ["fr", "en", "de", "es", "ru", "ja"];
 export const messages = new Map(
-  `Référence des commandes|Command reference|Befehlsreferenz|Referencia de comandos|Справочник команд|コマンド一覧
+  `Résolution en mouvement|Playback resolution|Auflösung bei Bewegung|Resolución en movimiento|Разрешение в движении|再生時の解像度
+Terminer|Finish|Fertig|Finalizar|Завершить|完了
+Parcours guidés|Guided tutorials|Geführte Übungen|Tutoriales guiados|Пошаговые уроки|ガイド付き練習
+Choisissez un parcours. Après chaque illustration, cliquez sur Essayer, pratiquez dans votre projet puis passez à l’étape suivante.|Choose a tutorial. After each illustration, click Try it, practise in your project and go to the next step.|Wähle eine Übung. Klicke nach jedem Bild auf „Ausprobieren“, übe in deinem Projekt und gehe zum nächsten Schritt.|Elige un tutorial. Tras cada ilustración, pulsa Probar, practica en tu proyecto y pasa al siguiente paso.|Выберите урок. После каждой иллюстрации нажмите «Попробовать», потренируйтесь в своём проекте и перейдите к следующему шагу.|練習を選びます。各イラストを見て「試す」を押し、プロジェクトで練習してから次の手順へ進んでください。
+Rapport technique|Technical report|Technischer Bericht|Informe técnico|Технический отчёт|技術レポート
+Sujet|Topic|Thema|Tema|Тема|項目
+Ce fichier ne contient ni nom ni texture. Vérifiez le contenu avant de le joindre à votre retour. Aucun envoi automatique.|This file contains no names or textures. Review it before attaching it to feedback. Nothing is sent automatically.|Die Datei enthält keine Namen oder Texturen. Prüfe den Inhalt vor dem Anhängen an dein Feedback. Kein automatischer Versand.|Este archivo no incluye nombres ni texturas. Revísalo antes de adjuntarlo a tus comentarios. No se envía automáticamente.|В файле нет имён и текстур. Проверьте его перед отправкой с отзывом. Автоматической отправки нет.|名前やテクスチャは含まれません。内容を確認してからフィードバックに添付してください。自動送信はされません。
+Référence des commandes|Command reference|Befehlsreferenz|Referencia de comandos|Справочник команд|コマンド一覧
 Agrandir la capture|Enlarge screenshot|Bild vergrößern|Ampliar captura|Увеличить снимок|画像を拡大
 Précédent|Previous|Zurück|Anterior|Назад|前へ
 Suivant|Next|Weiter|Siguiente|Далее|次へ
@@ -169,7 +176,7 @@ Annuler (Ctrl+Z)|Undo (Ctrl+Z)|Rückgängig (Ctrl+Z)|Deshacer (Ctrl+Z)|Отме�
 Rétablir (Ctrl+Y)|Redo (Ctrl+Y)|Wiederholen (Ctrl+Y)|Rehacer (Ctrl+Y)|Повторить (Ctrl+Y)|やり直す (Ctrl+Y)
 Taille|Size|Größe|Tamaño|Размер|サイズ
 Opacité|Opacity|Deckkraft|Opacidad|Непрозрачность|不透明度
-Aide|Help|Hilfe|Ayuda|Справка|ヘルプ
+Aide|Help|Hilfe|Ayuda|Помощь|ヘルプ
 Mixte|Split|Geteilt|Mixta|Оба вида|分割
 Afficher ou masquer le casque|Toggle helmet|Helm ein- oder ausblenden|Mostrar u ocultar el casco|Показать или скрыть шлем|ヘルメットの表示切替
 Écarter les bras|Spread arms|Arme ausbreiten|Separar los brazos|Развести руки|腕を広げる
