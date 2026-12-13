@@ -2,7 +2,9 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
-## Version candidate 1.0.0-rc.2
+## Version candidate 1.0.0-rc.3
+
+Les projets enregistrés dans Firefox conservent une représentation stable des calques, masques et sélections après fermeture du navigateur. Les anciens fichiers restent lisibles. Cette correction concerne les images internes du projet et de l’historique. Elle ne modifie pas le format des skins StarMade.
 
 Dans **Personnage**, saisissez le pourcentage à côté du curseur de luminosité. La valeur 0 permet d’isoler les pixels émissifs du personnage. **Réglages de lumière** permet aussi de saisir l’exposition, l’intensité de l’émission, le halo et l’atténuation. Les réglages de la scène laissent les textures exportées intactes.
 
@@ -141,6 +143,8 @@ npm run build
 ```
 
 Deux essais plus longs complètent la recette. `npm run test:endurance` enchaîne pendant 30 minutes les changements de document, la peinture, l’annulation et le rétablissement avant de recharger les huit projets et de lire le ZIP exporté. `npm run test:performance` mesure la fréquence des mises à jour rendues dans trois environnements en résolution normale et réduite. Il enregistre la configuration dans `.tmp/performance.json` et échoue si une mesure est sous 60 images par seconde. Exécuter ces commandes séparément pour limiter les interférences de charge.
+
+Pour vérifier le redémarrage complet, exécutez `npm run test:desktop` sur un poste disposant de Chrome stable, Edge stable et Firefox de Playwright. Sous Linux sans écran, utilisez `xvfb-run -a npm run test:desktop`. Les variables `CHROME_BIN` et `EDGE_BIN` permettent de désigner les exécutables hors des chemins habituels. Le test ouvre un profil temporaire par navigateur et ferme le serveur local avant de redémarrer chaque navigateur. Il écrit les empreintes des pixels dans `.tmp/desktop-chrome-edge-firefox.json`. Pour reproduire un échec isolé, utilisez par exemple `npm run test:desktop -- firefox`. Un essai individuel couvre uniquement le navigateur choisi.
 
 Pour simuler une mise à jour, indiquez le dossier du build précédent avec `PREVIOUS_BUILD=/chemin/vers/le/build/précédent npm run test:update`. Le test change de version à adresse constante, ferme le dernier onglet de l’ancienne version et contrôle la reprise des deux documents et de l’historique sans réseau. En usage courant, fermez toutes les fenêtres de l’éditeur pour que le navigateur puisse activer la nouvelle version mise en cache.
 

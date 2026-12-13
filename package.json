@@ -2,7 +2,7 @@
   "name": "starmade-skincreator",
   "private": true,
   "type": "module",
-  "version": "1.0.0-rc.2",
+  "version": "1.0.0-rc.3",
   "scripts": {
     "build": "node build.js",
     "start": "npm run build && vite preview --host 127.0.0.1 --port 8007 --strictPort",
@@ -10,6 +10,7 @@
     "test:visual": "npm run build && node test/visual.js",
     "test:engines": "npm run build && node test/engines.js",
     "test:renderers": "npm run build && node test/renderers.js",
+    "test:desktop": "npm run build && node test/desktop.js",
     "test:game": "npm run test:live && bash test/game.sh && node test/interop.js",
     "test:live": "node test/live.js",
     "test:performance": "npm run build && node test/performance.js",

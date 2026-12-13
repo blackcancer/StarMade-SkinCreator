@@ -1,8 +1,8 @@
-# Recette du 13 décembre 2026 · SkinCreator 1.0.0-rc.2
+# Recette du 13 décembre 2026 · SkinCreator 1.0.0-rc.3
 
 Les points 54 à 63 de la [feuille de route](roadmap-1.0.md) font l’objet de la [validation de la candidate](validation-1.0.md). La couverture du code ne vaut pas validation de la version stable. La [matrice de recette](qol-54.md) relie les 54 améliorations aux tests. Les scénarios des [40 évolutions précédentes](qol.md) restent inclus.
 
-Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 49 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 983/4 983 lignes, 1 956/1 956 branches, 1 049/1 049 fonctions et 5 615/5 615 instructions.
+Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle bloquant par fichier sur les 49 modules applicatifs de src. Le [résultat Istanbul](coverage.json) donne 4 987/4 987 lignes, 1 960/1 960 branches, 1 050/1 050 fonctions et 5 620/5 620 instructions.
 
 - Peinture directe à la souris sur PlayerMdl, changement de texture au contact, annulation et rétablissement du brouillon, édition de l’atlas, tracé UV, pose, lumière et casque.
 - Vérification des pixels après remplissage puis gomme, gestion des calques, test des limites de taille, sauvegarde et reprise, erreurs de fichiers, conservation d’une entrée auxiliaire d’archive.
@@ -10,6 +10,14 @@ Chromium Playwright 1.63.0 avec SwiftShader sous Linux, Node 20.20.2. Contrôle 
 - Seconde recette sur le bundle minifié servi depuis https://initsysrev.net:8007/ avec validation TLS, HTTP 200, profil vierge, dessin dans les deux vues avec polyligne et ellipse sur l’atlas et relecture des quatre textures du téléchargement .smskin par SkinDocument sous Node. Contrôle des commandes et des onglets à 390 × 844. Service systemd actif et activé au démarrage. Comparaison des fichiers déployés et du build sans différence.
 
 La recette HTTPS a été effectuée depuis l’hôte. Le [test multijoueur isolé](validation-1.0.md#essai-dans-starmade-du-13-décembre-2026) couvre un client et un serveur dédié. Les essais avec un second joueur, sur téléphone physique ou depuis un réseau tiers restent ouverts.
+
+## Version candidate · 1.0.0-rc.3
+
+- Firefox 155 changeait la représentation PNG des calques au redémarrage. Les instantanés du projet sont désormais stables dans le scénario de migration. La [recette de bureau](validation-1.0.md#navigateurs-de-bureau--100-rc3) détaille les comparaisons des pixels et les limites des essais.
+- Chrome stable 159 et Edge stable 159 sous Linux, ainsi que Firefox 155 de Playwright, ont réussi le cycle en ligne et le cycle hors ligne avec le serveur local arrêté. Rendu 3D actif dans les trois cas. Les [résultats par navigateur](desktop-rc3.json) incluent les signatures des quatre textures et de l’émission masquée.
+- La mise à jour des 437 ressources depuis la copie du build public 1.0.0-rc.2 a restauré les deux projets et l’historique hors connexion. Le test distinct de peinture, aide et export ZIP hors réseau avec worker a réussi.
+- Test de production après déploiement. Le chargeur natif a lu les quatre textures de la rc.3, puis les a réexportées octet pour octet. La comparaison de l’archive HTTPS avec les fichiers conservés de la partie rc.1 donne la même empreinte.
+- Les mesures de cadence de la rc.2 restent sous le seuil. La rc.3 modifie les sauvegardes de projet. Les essais sur GPU, sur appareils physiques, dans Safari et avec un second joueur ainsi que les retours du public restent à obtenir.
 
 ## Version candidate · 1.0.0-rc.2
 

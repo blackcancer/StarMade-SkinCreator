@@ -659,6 +659,35 @@ export async function verifyRaster() {
     name: "QA",
   };
   const saved = encode(doc);
+  // Firefox can append a different 16-byte deBG field on each launch.
+  const source = canvases[0].toDataURL();
+  const png = atob(source.split(",")[1]);
+  const withChunk = (chunk) =>
+    "data:image/png;base64," +
+    btoa(png.slice(0, -12) + atob(chunk) + png.slice(-12));
+  for (const [chunk, debug] of [
+    ["AAAAEGRlQkcwMTIzNDU2Nzg5QUJDREVGjTDp8w==", true],
+    ["AAAAEHRlU1QwMTIzNDU2Nzg5QUJDREVG6Mxq1g==", false],
+  ]) {
+    const url = withChunk(chunk);
+    const canvas = { toDataURL: () => url };
+    const result = JSON.parse(
+      encode({
+        ...doc,
+        stacks: [[{ ...first, canvas, mask: canvas }], ...doc.stacks.slice(1)],
+        areas: [{ name: "A", map: 0, mask: canvas }],
+      }),
+    );
+    for (const data of [
+      result.stacks[0][0].canvas,
+      result.stacks[0][0].mask,
+      result.areas[0].mask,
+    ])
+      check(
+        data === (debug ? source : url),
+        "Stable PNG snapshots preserve all but Firefox diagnostic data",
+      );
+  }
   check(encode(await decode(saved)) === saved, "Project round trip");
   for (const adjust of [defaults, { palette: ["#123456"] }]) {
     const value = encode({

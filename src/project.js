@@ -48,6 +48,17 @@ export async function fresh() {
   );
   return { stacks, name: t("Mon skin"), archive: "", areas: [] };
 }
+// Only canvas-generated snapshots pass here. Firefox may append a variable
+// 16-byte deBG chunk directly before IEND. It otherwise changes the undo key
+// across browser launches even when every pixel and project field is unchanged.
+function snapshot(canvas) {
+  const url = canvas.toDataURL();
+  // 56 base64 characters cover both chunks (28 + 12 bytes) and any padding.
+  const tail = atob(url.slice(-56));
+  if (tail.slice(-40, -32) !== "\x00\x00\x00\x10deBG") return url;
+  return url.slice(0, -56) + btoa(tail.slice(0, -40) + tail.slice(-12));
+}
+
 // Stable field ordering keeps an undo/redo cycle byte-identical.
 export function encode({ stacks, name, archive, family, areas = [] }) {
   return JSON.stringify({
@@ -56,15 +67,15 @@ export function encode({ stacks, name, archive, family, areas = [] }) {
     areas: areas.map(({ map, name, mask }) => ({
       map,
       name,
-      mask: mask.toDataURL(),
+      mask: snapshot(mask),
     })),
     stacks: stacks.map((layers) =>
       layers.map((l) => ({
-        canvas: l.canvas.toDataURL(),
+        canvas: snapshot(l.canvas),
         visible: l.visible,
         opacity: l.opacity,
         label: l.label,
-        mask: l.mask?.toDataURL(),
+        mask: l.mask ? snapshot(l.mask) : undefined,
         locked: l.locked,
         alphaLock: l.alphaLock,
         blend: l.blend,

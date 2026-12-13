@@ -1,4 +1,4 @@
-# Recette de la version candidate 1.0.0-rc.2
+# Recette de la version candidate 1.0.0-rc.3
 
 La version candidate sert à recueillir les retours sur le port 8007. La décision de publier une version stable reste ouverte. Les preuves obtenues dans un navigateur automatisé, avec les classes du jeu ou sous affichage virtuel ne suffisent pas à certifier les usages sur matériel physique.
 
@@ -98,3 +98,27 @@ La capture prise dans StarMade avec l’export de la rc.1 a été rapprochée d�
 | Cyan dominant du tracé | 81, 211, 255 | 57, 173, 255 | 70, 211, 255 |
 
 Le carré de tissu mesure 16 × 16 pixels et commence en (502, 509) dans le jeu et (502, 367) dans les aperçus. Le motif reste légèrement différent sur le canal rouge. Une seule vue ne permet pas de généraliser ces réglages aux autres scènes.
+
+## Navigateurs de bureau · 1.0.0-rc.3
+
+Essais du 13 décembre 2026 sur Ubuntu 25.10 avec Xvfb et rendu logiciel. Le test ouvre chaque navigateur dans son propre profil temporaire. Chrome et Edge proviennent des dépôts stables Linux de leurs éditeurs. Les index InRelease ont été vérifiés avec les clés de signature publiées par chaque éditeur, puis les empreintes des index Packages et des paquets ont été contrôlées avant extraction locale. Aucun paquet installé sur le système.
+
+| Navigateur | Distribution | SHA-256 du paquet .deb |
+| --- | --- | --- |
+| Google Chrome 159.0.8154.58 | google-chrome-stable | `5ab9d93f3a84a2b1d9b5f40ef0561a5f67a242c073988054654f97ba2fa98e9a` |
+| Microsoft Edge 159.0.4402.55 | microsoft-edge-stable | `8795ce60b8125b5d9c8d8a9a2e87553f9fee923de8231ff2eacba2f423f214bb` |
+| Firefox 155.0 | Playwright, build 1543 | Sans objet |
+
+Le scénario `test/desktop.js` crée un exemple synthétique conforme à la structure non versionnée du commit `62a9de3` (0.1.0). Le projet contient quatre textures, un coin transparent et un cinquième calque masqué à 35 % d’opacité. Le premier cycle se déroule avec le serveur en service. Le second active le cache puis ferme le navigateur et arrête le serveur. Le test exige une connexion refusée sur le port local avant de redémarrer le navigateur avec le même profil et de retrouver le projet migré. Le port 8007 reste indépendant de cet essai.
+
+Pour chaque cycle, le test peint sur le modèle, annule et rétablit, peint sur l’atlas, recharge la page, ouvre l’aide illustrée avec F1 et vérifie l’enregistrement puis la réouverture des deux formats. Il compare chaque texture du .smskin aux pixels RGBA du calque visible. Une étape supplémentaire masque la moitié droite de l’émission du corps et vérifie séparément le calque original, le masque du projet et le rendu aplati.
+
+### Correction Firefox
+
+Sur la rc.2, deux essais Firefox ont échoué sur l’égalité stricte du projet au redémarrage. Les cinq images décodées n’avaient aucun pixel différent. Dans chaque PNG généré par le navigateur, les octets du bloc auxiliaire `deBG` de 16 octets situé juste avant `IEND` changeaient entre lancements. Le test conserve l’égalité stricte. La rc.3 retire ce bloc lors de la sérialisation des calques, des masques et des sélections nommées du projet. Les archives source et les PNG exportés pour le jeu suivent leur chemin habituel. Le test raster vérifie également la conservation d’un bloc auxiliaire de type différent et de même longueur.
+
+### Résultats de la rc.3
+
+Les trois navigateurs ont terminé les deux cycles, avec comparaison stricte du projet avant et après redémarrage. Les [empreintes SHA-256 et positions des clics](desktop-rc3.json) concordent en ligne et hors ligne dans chaque navigateur. Aucun profil de test conservé. Les contrôles sont automatisés sur affichage virtuel. Ils ne couvrent ni Safari ni les périphériques physiques.
+
+Le centre de l’atlas de 582 pixels de large, placé à l’abscisse 431,5, est à 722,5 pixels CSS. Chrome et Edge ont transmis cette abscisse et Firefox a transmis 722. Le clic est tombé sur la colonne 128 dans les deux premiers navigateurs et 127 dans Firefox. Le test vérifie les 16 pixels du pinceau selon les coordonnées reçues. En répétant à (723, 503), les trois navigateurs donnent la même empreinte pour la texture du corps après peinture 3D et 2D. Le masque et les autres cartes sont également identiques.
