@@ -33,7 +33,13 @@ export function projectUV(renderer, scene, camera, meshes, part, x, y) {
   });
   const pixels = new Uint8Array(side * side * 4);
   try {
-    for (const mesh of meshes) mesh.material = materials[mesh.userData.part];
+    for (const mesh of meshes) {
+      // The address pass must apply the same post-skinning spread as the
+      // visible mesh, including when a single limb is isolated.
+      const material = materials[mesh.userData.part];
+      material.onBeforeCompile = mesh.material.onBeforeCompile;
+      mesh.material = material;
+    }
     scene.background = null;
     renderer.setRenderTarget(target);
     renderer.render(scene, lens);

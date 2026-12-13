@@ -31,7 +31,22 @@ export async function gestures(page) {
   await page.mouse.click(...at(40, 40));
   await keys.up("e");
   assert.ok(await page.locator("#pen.on").count());
-  await keys.press("e");
+  // Send a short tap in one browser task. A Playwright round trip between
+  // events can exceed the 300 ms hold threshold on a busy machine.
+  const tap = await page.evaluate(() => {
+    const start = performance.now();
+    for (const type of ["keydown", "keyup"])
+      document.activeElement.dispatchEvent(
+        new KeyboardEvent(type, {
+          key: "e",
+          code: "KeyE",
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    return performance.now() - start;
+  });
+  assert.ok(tap < 300, "Expected a short eraser tap");
   assert.ok(await page.locator("#erase.on").count());
   await click("pen");
   await $("stabilize").fill("80");

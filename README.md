@@ -2,7 +2,11 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
-## Version candidate 1.0.0-rc.3
+## Version 1.0.0
+
+La [note de livraison](reports/validation-1.0.md) détaille les contrôles effectués et les limites de qualification. En mode hors ligne, reconnectez-vous et fermez les onglets de l’éditeur après chargement de la mise à jour. Rouvrez l’éditeur pour activer la nouvelle version. Conservez une copie de vos créations au format `.skinproj` avant tout effacement des données du navigateur.
+
+En **vue éclatée**, les motifs, formes, textes et tampons modifiables suivent désormais la position des membres au moment de la projection. Pour décorer une manche, isolez le bras, réglez la séparation puis placez l’objet sur la zone visible en 3D. Les objets déjà enregistrés conservent leurs coordonnées de texture.
 
 Les projets enregistrés dans Firefox conservent une représentation stable des calques, masques et sélections après fermeture du navigateur. Les anciens fichiers restent lisibles. Cette correction concerne les images internes du projet et de l’historique. Elle ne modifie pas le format des skins StarMade.
 
@@ -189,14 +193,14 @@ Ouvrir le [projet modifiable](examples/Signal-12.skinproj) dans l’éditeur ou 
 
 Avec les mêmes prérequis que la recette native, `npm run test:witness` régénère la tenue dans Chromium sur la compilation locale, vérifie les exemples, les trois vues et les quatre textures après passage dans le jeu. Les résultats se trouvent dans `.tmp/validation/`. Les fichiers d’exemple restent inchangés.
 
-Pour vérifier directement la candidate HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
+Pour vérifier directement la version HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
 
-## Reproduire et contrôler la candidate
+## Reproduire et contrôler la version publiée
 
-`bash test/reproduce.sh` reconstruit les trois bibliothèques liées à partir de leurs révisions Git de référence et compile l’éditeur dans un dossier unique sous `.tmp/`. La commande requiert les dépôts locaux avec leurs dépendances de développement installées, les ressources du jeu et Python 3. Elle conserve le dossier affiché au démarrage. Aucun dépôt voisin n’est modifié. `python3 test/release.py chemin/vers/dist` contrôle les noms et le contenu de tous les fichiers par rapport à [l’empreinte de la candidate](reports/release.json). Une différence arrête le contrôle.
+`bash test/reproduce.sh` reconstruit les trois bibliothèques liées à partir de leurs révisions Git de référence et compile l’éditeur dans un dossier unique sous `.tmp/`. La commande requiert les dépôts locaux avec leurs dépendances de développement installées, les ressources du jeu et Python 3. Elle conserve le dossier affiché au démarrage. Aucun dépôt voisin n’est modifié. `python3 test/release.py chemin/vers/dist` contrôle les noms et le contenu de tous les fichiers par rapport à [l’empreinte de la version publiée](reports/release.json). Une différence arrête le contrôle.
 
 ### Safari sur macOS
 
-La recette native utilise Python 3, le pilote fourni par macOS et une copie de la candidate. Elle ne requiert ni Node ni StarMade sur le Mac. Depuis la racine du dépôt, après [activation de WebDriver dans Safari](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver), la commande est `python3 -B test/safari.py --site chemin/vers/dist`. Elle vérifie la compilation puis sert le site uniquement sur la boucle locale. Le pilote doit annoncer Safari sur Mac. Le résultat est écrit dans `.tmp/webdriver-safari.json` après réussite des deux cycles.
+La recette native utilise Python 3, le pilote fourni par macOS et une copie de la version publiée. Elle ne requiert ni Node ni StarMade sur le Mac. Depuis la racine du dépôt, après [activation de WebDriver dans Safari](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver), la commande est `python3 -B test/safari.py --site chemin/vers/dist`. Elle vérifie la compilation puis sert le site uniquement sur la boucle locale. Le pilote doit annoncer Safari sur Mac. Le résultat est écrit dans `.tmp/webdriver-safari.json` après réussite des deux cycles.
 
 Le scénario charge une variante de Signal-12 au format historique, contrôle la migration, peint sur les deux vues, annule, rétablit, restaure, consulte l’aide et vérifie les deux formats. Il intercepte les données préparées pour le téléchargement avant la boîte de dialogue du système. Le deuxième cycle ouvre une URL inédite après arrêt du serveur local. La commande `node test/desktop.js webkit` couvre séparément le redémarrage du navigateur et les fichiers effectivement téléchargés dans WebKit Playwright.

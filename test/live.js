@@ -1,3 +1,4 @@
+import { projected } from "./projected.js";
 import { screens } from "../src/screens.js";
 import { PNG } from "pngjs";
 import { chromium } from "playwright";
@@ -171,6 +172,16 @@ try {
   assert.equal(await page.locator("#layers>div").count(), 2);
   assert.deepEqual(errors, []);
   console.log(res.status(), res.url(), file.suggestedFilename(), doc.toJSON());
+  await page.close();
+  const arm = await browser.newPage({
+    locale: "fr",
+    viewport: { width: 1440, height: 900 },
+  });
+  arm.on("pageerror", (e) => errors.push(e.message));
+  await arm.goto(res.url());
+  await arm.waitForSelector("body.ready");
+  await projected(arm);
+  assert.deepEqual(errors, []);
 } finally {
   await browser.close();
 }

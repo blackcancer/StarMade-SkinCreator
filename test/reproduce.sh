@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the editor with the precise local SDK revisions used by rc.3.
+# Build the editor with the precise local SDK revisions used by rc.3 and 1.0.0.
 set -euo pipefail
 root=$PWD
 mkdir -p .tmp

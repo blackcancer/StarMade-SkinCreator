@@ -1,6 +1,26 @@
-# Recette de la version candidate 1.0.0-rc.3
+# StarMade SkinCreator 1.0.0 · Livraison du 13 décembre 2026
 
-La version candidate sert à recueillir les retours sur le port 8007. La décision de publier une version stable reste ouverte. Les preuves obtenues dans un navigateur automatisé, avec les classes du jeu ou sous affichage virtuel ne suffisent pas à certifier les usages sur matériel physique.
+La version publiée sur [le port 8007](https://initsysrev.net:8007/) succède directement à la 1.0.0-rc.3. Les résultats des versions précédentes sont conservés ci-dessous avec leurs conditions de mesure.
+
+## Changements et migration
+
+La vue éclatée déplaçait les membres pour le rendu et le pinceau, tandis que les objets modifiables étaient projetés sur le personnage assemblé. La projection utilise désormais le même déplacement après animation que le modèle affiché. Les projets existants conservent leurs objets enregistrés et leurs coordonnées UV.
+
+Dans [le scénario de régression](../test/projected.js), la rc.3 ne permettait pas d’appliquer un rectangle de 20 × 20 sur la manche gauche isolée à 100 % de séparation. Avec la correction, le pixel UV (47, 155) correspond au centre (128, 128) de la projection et devient opaque. Résultat identique dans Chrome et Edge stables, Chromium, Firefox et WebKit sous Linux sur le même fichier `app.js` que la version livrée. L’empreinte SHA-256 de ce fichier est `2a696f032eee25a882981ac8eab64fa9c3d93c0ff48c72809b33bab0a8718948`.
+
+La migration de la rc.3 publiée vers la 1.0.0 a été vérifiée sur une origine locale. Les 437 entrées du nouveau cache sont disponibles hors connexion. Les deux onglets et le projet actif ont été retrouvés. L’annulation et le rétablissement ont restitué les états attendus. L’[empreinte de livraison](release.json) couvre les chemins et le contenu du site complet.
+
+## Contrôles de livraison
+
+La suite `npm test` de la 1.0.0 s’est terminée avec le code 0. Le [rapport de couverture](coverage.json) donne 4 990 lignes, 1 960 branches, 1 050 fonctions et 5 622 instructions couvertes à 100 % par fichier sur les 49 modules de `src/`. Le test de pose attend la disparition des notifications avant de comparer les captures à l’identique. Le test du raccourci de gomme mesure la durée de l’appui bref dans la page et exige moins de 300 ms. La recette de la passerelle utilise le fichier d’exemple `delivery.json` de NPCCreator.
+
+Les 437 fichiers de la distribution correspondent au répertoire publié. Le 13 décembre 2026, la page d’accueil HTTPS a affiché `v1.0.0`. Les contenus de `app.js`, `index.html` et `worker.js` reçus sur le port 8007 sont identiques aux fichiers de livraison.
+
+## Limites de qualification
+
+- Les périphériques physiques et Safari sur macOS restent non qualifiés. Les essais WebKit sous Linux et les gestes simulés sont détaillés séparément.
+- Les 60 images par seconde ne sont pas garanties. Les mesures sur le rendu logiciel de cette machine sont sous le seuil. Le contrôle de performance reste en échec.
+- La réception par le serveur dédié a été vérifiée sur la rc.1. La vue depuis un second client et la comparaison en jeu dans les deux intérieurs restent ouvertes. Aucun retour externe supplémentaire n’est présumé.
 
 ## Contrôles de la feuille de route
 

@@ -1,3 +1,4 @@
+import { projected } from "./projected.js";
 import { darkness } from "./darkness.js";
 import { backdrop } from "./backdrop.js";
 import { inputs } from "./inputs.js";
@@ -618,6 +619,7 @@ try {
     inputs,
     accessibility,
     assistance,
+    projected,
     backdrop,
     darkness,
   ]) {

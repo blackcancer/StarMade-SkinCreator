@@ -9,7 +9,18 @@ export async function cast(page) {
   await click("reset");
   await click("sceneTab");
   await click("rig");
-  const model = () => $("model").screenshot();
+  const model = async () => {
+    // Capture the same unobstructed viewport after the GPU frame is presented.
+    await page.mouse.move(0, 0);
+    await page.locator("#message").waitFor({ state: "hidden" });
+    await page.evaluate(
+      () =>
+        new Promise((resolve) =>
+          requestAnimationFrame(() => requestAnimationFrame(resolve)),
+        ),
+    );
+    return $("model").screenshot();
+  };
   const start = await model();
   await $("bone").selectOption("PlSkelLArmUpper");
   await $("axisZ").fill("65");
