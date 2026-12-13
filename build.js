@@ -1,0 +1,78 @@
+import { build } from "esbuild";
+import {
+  writeFileSync,
+  cpSync,
+  copyFileSync,
+  readFileSync,
+  mkdirSync,
+} from "node:fs";
+import instrument from "istanbul-lib-instrument";
+const testing = process.argv.includes("--coverage");
+const dir = testing ? ".tmp/site" : "dist";
+mkdirSync(dir + "/assets", { recursive: true });
+cpSync("public", dir, { recursive: true });
+const base =
+  process.env.STARMADE_CHARACTER || "/srv/StarMade/data/models/character";
+for (const name of ["PlayerMdl", "AccHelmet"])
+  for (const ext of ["scene", "mesh.xml", "skeleton.xml", "material"])
+    copyFileSync(
+      base + "/" + name + "." + ext,
+      dir + "/assets/" + name + "." + ext,
+    );
+for (const name of ["playertex", "playerhelm"])
+  for (const ext of ["", "_em"])
+    copyFileSync(
+      base + "/" + name + ext + ".png",
+      dir + "/assets/" + name + ext + ".png",
+    );
+await build({
+  entryPoints: ["src/app.js"],
+  bundle: true,
+  format: "esm",
+  outfile: dir + "/app.js",
+  minify: !testing,
+  preserveSymlinks: true,
+  alias: {
+    "three/addons": "./node_modules/three/examples/jsm",
+    three: "./node_modules/three",
+    "node:zlib": "./src/zip.js",
+    "node:os": "./src/zip.js",
+  },
+  inject: ["./buffer.js"],
+  plugins: testing
+    ? [
+        {
+          name: "coverage",
+          setup(api) {
+            api.onLoad({ filter: /\.js$/ }, ({ path }) => {
+              if (path.startsWith(process.cwd() + "/src/"))
+                return {
+                  contents: instrument
+                    .createInstrumenter({ esModules: true })
+                    .instrumentSync(readFileSync(path, "utf8"), path),
+                };
+            });
+          },
+        },
+      ]
+    : [],
+});
+const licenses = [
+  "three",
+  "three-ogremax-loader",
+  "starmade-decoder",
+  "fflate",
+  "buffer",
+  "base64-js",
+  "ieee754",
+  "lucide",
+];
+writeFileSync(
+  dir + "/notices.txt",
+  licenses
+    .map(
+      (name) =>
+        name + "\n" + readFileSync("node_modules/" + name + "/LICENSE", "utf8"),
+    )
+    .join("\n\n"),
+);

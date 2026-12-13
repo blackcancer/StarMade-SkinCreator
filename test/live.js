@@ -1,0 +1,56 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFile, mkdir } from "node:fs/promises";
+import { SkinDocument } from "../node_modules/starmade-decoder/dist/skin/SkinDocument.js";
+
+await mkdir(".tmp", { recursive: true });
+const browser = await chromium.launch({
+  args: ["--enable-unsafe-swiftshader", "--no-proxy-server"],
+});
+try {
+  const page = await browser.newPage({
+    viewport: { width: 1440, height: 900 },
+  });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("response", (r) => {
+    if (r.status() >= 400) errors.push(r.url());
+  });
+  const res = await page.goto("https://initsysrev.net:8007/");
+  assert.equal(res.status(), 200);
+  await page.waitForSelector("body.ready");
+  assert.deepEqual(errors, []);
+  assert.ok(await page.isVisible("#model"));
+  await page.screenshot({ path: ".tmp/live.png" });
+  await page.click("#model");
+  await page.waitForSelector("#undo:enabled");
+  await page.click("#split");
+  await page.click("#uv");
+  await page.click("#atlas");
+  await page.screenshot({ path: ".tmp/live-split.png" });
+  const pending = page.waitForEvent("download");
+  await page.click("#export");
+  const file = await pending;
+  const doc = SkinDocument.fromBuffer(await readFile(await file.path()));
+  assert.equal(doc.files.size, 4);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.click("#solid");
+  await page.screenshot({ path: ".tmp/live-mobile.png" });
+  for (const id of ["export", "help", "size", "alpha"]) {
+    const box = await page.locator("#" + id).boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= 390, id);
+  }
+  await page.locator("#tabs label").nth(1).click();
+  await page.click("#head");
+  assert.match(await page.textContent("#info"), /Casque/);
+  await page.locator("#tabs label").nth(2).click();
+  await page.click("#add");
+  assert.equal(await page.locator("#layers>div").count(), 2);
+  assert.deepEqual(errors, []);
+  console.log(res.status(), res.url(), file.suggestedFilename(), doc.toJSON());
+} finally {
+  await browser.close();
+}

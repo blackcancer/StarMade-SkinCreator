@@ -1,0 +1,19 @@
+[Unit]
+Description=StarMade SkinCreator HTTPS on port 8007
+After=network.target
+
+[Service]
+Type=simple
+RuntimeDirectory=starmade-skincreator
+LogsDirectory=starmade-skincreator
+ExecStartPre=/usr/sbin/apache2 -t -f /etc/starmade-skincreator.conf
+ExecStart=/usr/sbin/apache2 -DFOREGROUND -f /etc/starmade-skincreator.conf
+ExecReload=/usr/sbin/apache2 -k graceful -f /etc/starmade-skincreator.conf
+Restart=on-failure
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

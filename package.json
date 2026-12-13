@@ -1,0 +1,30 @@
+{
+  "name": "starmade-skincreator",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.js",
+    "start": "npm run build && vite preview --host 127.0.0.1 --port 8007 --strictPort",
+    "test": "node test/browser.js",
+    "test:live": "node test/live.js"
+  },
+  "dependencies": {
+    "buffer": "6.0.3",
+    "fflate": "0.8.2",
+    "lucide": "^0.468.0",
+    "starmade-decoder": "file:../StarMade-Decoder",
+    "three": "0.160.0",
+    "three-ogremax-loader": "file:../THREE.OgreMaxLoader"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "istanbul-lib-coverage": "3.2.2",
+    "istanbul-lib-instrument": "6.0.3",
+    "istanbul-lib-report": "3.0.1",
+    "istanbul-reports": "3.2.0",
+    "playwright": "1.63.0",
+    "prettier": "3.8.3",
+    "vite": "7.3.8"
+  }
+}

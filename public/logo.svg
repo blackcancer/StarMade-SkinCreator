@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112">
+<title>StarMade SkinCreator</title>
+<path fill="#91efff" d="M5 42 46 21 87 42 46 63Z"/>
+<path fill="#31d4ff" d="M5 47 44 67V110L5 90Z"/>
+<path fill="#408aff" d="M48 67 87 47V90L48 110Z"/>
+<path fill="#101823" transform="translate(12 57) skewY(27.15) scale(.74 .91)" d="M0 5 5 0H32V7H9V12H27L32 17V27L27 32H0V25H23V20H5L0 15Z"/>
+<path fill="#101823" transform="translate(54 70) skewY(-27.15) scale(.94 .93)" d="M6 0H29V7H10L8 9V23L10 25H29V32H6L0 26V6Z"/>
+<path fill="#ff9e38" stroke="#101823" stroke-width="4" d="M46 57Q45 33 60 34L91 3Q100 -2 108 12L77 46Q77 60 46 57Z"/><path stroke="#101823" stroke-width="5" d="m60 34 17 12"/>
+</svg>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StarMade • SkinCreator</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <img src="logo.svg" alt="" />
+      <h1>StarMade <b>SkinCreator</b></h1>
+      <i></i>
+      <input
+        id="name"
+        value="Mon skin"
+        maxlength="48"
+        aria-label="Nom du skin"
+      /><span class="space"></span>
+      <button id="new" title="Nouveau skin" data-i="file-plus-2">
+        Nouveau
+      </button>
+      <button
+        id="open"
+        title="Ouvrir un skin, un projet ou un PNG"
+        data-i="folder-open"
+      >
+        Ouvrir</button
+      ><input id="file" type="file" accept=".smskin,.png,.skinproj" hidden />
+      <button
+        id="save"
+        title="Enregistrer le projet avec ses calques"
+        data-i="save"
+      >
+        Projet
+      </button>
+      <button id="export" title="Exporter en .smskin" data-i="download">
+        Exporter <span>.smskin</span>
+      </button>
+    </header>
+    <nav>
+      <button
+        id="undo"
+        data-i="undo-2"
+        title="Annuler (Ctrl+Z)"
+        disabled
+      ></button
+      ><button
+        id="redo"
+        data-i="redo-2"
+        title="Rétablir (Ctrl+Y)"
+        disabled
+      ></button
+      ><i></i> <strong id="toolName">Crayon</strong><i></i>
+      <label
+        >Taille
+        <input id="size" type="range" min="1" max="40" value="4" /><output
+          id="sizeOut"
+          >4 px</output
+        ></label
+      >
+      <label
+        >Opacité
+        <input id="alpha" type="range" min="1" max="100" value="100" /><output
+          id="alphaOut"
+          >100 %</output
+        ></label
+      >
+      <span class="space"></span
+      ><button id="help" data-i="circle-help">Aide</button>
+    </nav>
+    <main>
+      <aside id="tools"></aside>
+      <section id="stage" class="solid">
+        <div id="views">
+          <div id="world"><canvas id="model"></canvas></div>
+          <div id="paper">
+            <div id="sheet">
+              <canvas id="atlas"></canvas><canvas id="guide"></canvas>
+              <div id="pixels"></div>
+              <div id="cursor" hidden></div>
+            </div>
+          </div>
+        </div>
+        <div class="seg" id="modes">
+          <button id="solid" data-i="box" class="on">3D</button
+          ><button id="split" data-i="columns-2">Mixte</button
+          ><button id="flat" data-i="grid-2x2">2D</button>
+        </div>
+        <div id="camera" class="seg">
+          <button
+            id="helmet"
+            data-i="hard-hat"
+            class="on"
+            title="Afficher ou masquer le casque"
+          ></button
+          ><button
+            id="pose"
+            data-i="person-standing"
+            title="Écarter les bras"
+          ></button
+          ><button id="light" data-i="sun" title="Éclairage de nuit"></button
+          ><button
+            id="uv"
+            data-i="waypoints"
+            title="Tracé UV sur la texture"
+          ></button
+          ><button id="reset" data-i="scan" title="Recentrer (R)"></button>
+        </div>
+        <div id="zoom" class="seg">
+          <button id="less" data-i="minus" title="Réduire"></button
+          ><output id="scale">100 %</output
+          ><button id="more" data-i="plus" title="Agrandir"></button>
+        </div>
+        <div id="tip">Clic droit · Rotation　 /　 Molette · Zoom</div>
+        <div id="message" role="status">Chargement du personnage…</div>
+      </section>
+      <aside id="panel">
+        <div id="tabs">
+          <label
+            ><input
+              type="radio"
+              name="tab"
+              id="colorsTab"
+              checked
+            />Couleur</label
+          >
+          <label><input type="radio" name="tab" id="mapsTab" />Texture</label>
+          <label><input type="radio" name="tab" id="layersTab" />Calques</label>
+        </div>
+        <section>
+          <h2>
+            Couleur
+            <button id="sample" title="Pipette (I)" data-i="pipette"></button>
+          </h2>
+          <div id="spectrum"><em></em></div>
+          <div id="hue"><em></em></div>
+          <div class="row">
+            <input
+              type="color"
+              id="color"
+              value="#329dff"
+              aria-label="Couleur"
+            /><input
+              id="hex"
+              maxlength="7"
+              aria-label="Code hexadécimal"
+            /><button
+              id="addColor"
+              data-i="plus"
+              title="Ajouter à la palette"
+            ></button>
+          </div>
+          <div id="palette"></div>
+        </section>
+        <section>
+          <h2>
+            Texture
+            <button
+              id="png"
+              data-i="download"
+              title="Exporter la texture active en PNG"
+            >
+              PNG
+            </button>
+          </h2>
+          <div class="seg" id="parts">
+            <button id="main" class="on" data-i="person-standing">Corps</button
+            ><button id="head" data-i="hard-hat">Casque</button>
+          </div>
+          <div id="maps">
+            <button id="diff" class="on"><canvas></canvas>Diffuse</button
+            ><button id="emit"><canvas></canvas>Émission</button>
+          </div>
+        </section>
+        <section>
+          <h2>
+            Calques <span class="space"></span
+            ><button id="duplicate" title="Dupliquer" data-i="copy"></button
+            ><button id="add" title="Ajouter un calque" data-i="plus"></button>
+          </h2>
+          <div id="layers"></div>
+          <div class="row">
+            <input
+              id="opacity"
+              aria-label="Opacité du calque"
+              type="range"
+              min="0"
+              max="100"
+            /><output id="opacityOut"></output>
+            <button id="up" title="Monter" data-i="chevron-up"></button
+            ><button id="down" title="Descendre" data-i="chevron-down"></button
+            ><button id="delete" title="Supprimer" data-i="trash-2"></button>
+          </div>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <span id="status">Initialisation</span><span class="space"></span
+      ><span id="coords"></span><i></i><span id="info"></span>
+    </footer>
+    <dialog>
+      <h2>
+        Utiliser SkinCreator<button
+          id="close"
+          data-i="x"
+          title="Fermer"
+        ></button>
+      </h2>
+      <p>
+        Peignez au clic gauche. Le corps et le casque sont sélectionnés au
+        contact du pinceau. Les zones qui partagent les mêmes UV reçoivent la
+        même couleur.
+      </p>
+      <p>
+        Clic droit pour tourner ou déplacer la texture. Maj + clic droit pour
+        déplacer la caméra. Molette pour zoomer, R pour recentrer. La main
+        permet de naviguer au toucher.
+      </p>
+      <p>
+        B crayon · E gomme · I pipette · G remplissage contigu · L ligne · H
+        main. Les formes géométriques se dessinent à plat. Ctrl + Z / Y pour
+        annuler et rétablir.
+      </p>
+      <p>
+        Ouvrez un .smskin, un .skinproj ou un PNG de la taille indiquée pour la
+        texture active. Le projet conserve les calques. L’export pour le jeu les
+        fusionne. La grille apparaît au zoom. Dans la vue mixte, survolez le
+        modèle pour repérer les pixels sur la texture. Le navigateur conserve un
+        seul brouillon local.
+      </p>
+      <p>
+        StarMade-Decoder · THREE.OgreMaxLoader par Blackcancer (CC BY 3.0) ·
+        Three.js · Lucide ·
+        <a href="notices.txt" target="_blank" rel="noopener">Licences</a>
+      </p>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
