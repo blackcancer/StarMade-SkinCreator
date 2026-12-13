@@ -1,8 +1,23 @@
+import { workspace } from "./workspace.js";
+import { library } from "./library.js";
+import { sceneTools } from "./scene-tools.js";
+import { bridge } from "./anatomy.js";
+let translateScene;
+import { selectionEditor, selectionPath, extract } from "./selection.js";
+import { layerControls, flatten } from "./layers.js";
 import { installLocale, installGuide, t, InputError } from "./locale.js";
 import { sceneView } from "./view.js";
-import { surface, fill, stroke } from "./paint.js";
+import { surface, clone, shapes, stroke } from "./paint.js";
 import {
   createIcons,
+  SlidersHorizontal,
+  Maximize,
+  BookOpen,
+  Brush,
+  Lasso,
+  Layers,
+  Settings,
+  Lock,
   Gamepad2,
   FilePlus2,
   FolderOpen,
@@ -37,6 +52,14 @@ import {
   EyeOff,
 } from "lucide";
 const icons = {
+  SlidersHorizontal,
+  Maximize,
+  BookOpen,
+  Brush,
+  Lasso,
+  Layers,
+  Settings,
+  Lock,
   Gamepad2,
   FilePlus2,
   FolderOpen,
@@ -80,6 +103,7 @@ import {
   fresh,
   openFile,
   pack,
+  validate,
 } from "./project.js";
 import { Color } from "three";
 const maps = sizes.map(surface);
@@ -112,6 +136,9 @@ installLocale(() => {
   panel();
   updateTools();
   updateHint();
+  shortcutLabels();
+  translateScene?.();
+  guide();
   showColor();
 });
 function message(text) {
@@ -142,18 +169,23 @@ function copy(dest, src) {
   dest.width = dest.height = src.width;
   ctx(dest).drawImage(src, 0, 0);
 }
+const selection = selectionEditor($("selection"), commit);
+const layerUI = layerControls({
+  stack,
+  active,
+  pick: (i) => (selected = i),
+  commit,
+  selection,
+  alert: message,
+});
+const protection = () => ($("guard").checked ? view.uv[index >> 1].mask : null);
+const number = (id) => Math.min(+$(id).max, Math.max(+$(id).min, +$(id).value));
 function compose(i) {
-  const c = ctx(maps[i]);
-  c.clearRect(0, 0, sizes[i], sizes[i]);
-  for (const l of project.stacks[i]) {
-    if (l.visible) {
-      c.globalAlpha = l.opacity / 100;
-      c.drawImage(l.canvas, 0, 0);
-    }
-  }
+  flatten(maps[i], project.stacks[i]);
 }
 function preview() {
   compose(index);
+  compose(index ^ 1);
   copy($("atlas"), maps[index]);
   view?.refresh();
 }
@@ -200,6 +232,7 @@ function panel() {
         commit();
       },
     );
+    layerUI.decorate(row, l, i);
     $("layers").prepend(row);
   });
   $("up").disabled = selected === stack().length - 1;
@@ -208,11 +241,41 @@ function panel() {
   $("add").disabled = $("duplicate").disabled = stack().length >= 32;
   $("opacity").value = active().opacity;
   $("opacityOut").value = active().opacity + " %";
+  layerUI.sync();
+  $("compare").disabled = $("history").disabled = !history.length;
   $("undo").disabled = !history.length;
   $("redo").disabled = !future.length;
   decorate();
 }
+const schedule = library({
+  read: () => ({
+    current,
+    history,
+    index,
+    map: maps[index],
+    name: project.name,
+    thumbnail: () => (view ? view.thumbnail() : maps[index].toDataURL()),
+  }),
+  restore: async (text, pos) => {
+    document.body.inert = true;
+    try {
+      const p = await decode(text);
+      if (pos === null) {
+        remember();
+        future = [];
+      } else {
+        future.push(current, ...history.splice(pos).slice(1).reverse());
+      }
+      load(p);
+    } finally {
+      document.body.inert = false;
+    }
+  },
+  alert: message,
+});
 function persist() {
+  schedule();
+  $("validation").textContent = "";
   try {
     localStorage.setItem(key, current);
     report("Enregistré localement");
@@ -244,6 +307,8 @@ function commit() {
   panel();
 }
 function choose(i) {
+  selection.set(null);
+  source = null;
   index = i;
   selected = stack().length - 1;
   preview();
@@ -280,6 +345,7 @@ function add(duplicate) {
   const canvas = surface(sizes[index]);
   if (duplicate) copy(canvas, active().canvas);
   const l = duplicate ? { ...active(), canvas } : layer(canvas);
+  if (l.mask) l.mask = clone(l.mask);
   stack().splice(++selected, 0, l);
   commit();
 }
@@ -329,8 +395,22 @@ action("save", () => download(current, ".skinproj"));
 action("png", () =>
   maps[index].toBlob((blob) => download(blob, "-" + roles[index] + ".png")),
 );
-action("game", () => download(pack("", maps), ".smskin"));
-action("export", () => download(pack(project.archive, maps), ".smskin"));
+function checkedExport(id) {
+  try {
+    const strict = id === "game";
+    const data = pack(strict ? "" : project.archive, maps);
+    const extras = validate(data, strict);
+    $("validation").textContent =
+      t("Archive vérifiée") +
+      " · 2 × 256² + 2 × 128² PNG" +
+      (extras ? " · " + t("Fichiers annexes") + " " + extras : "");
+    if (id !== "validate") download(data, ".smskin");
+  } catch {
+    message(t("Format invalide"));
+  }
+}
+for (const id of ["game", "export", "validate"])
+  action(id, () => checkedExport(id));
 action("open", () => $("file").click());
 async function replace(file) {
   document.body.inert = true;
@@ -364,7 +444,9 @@ $("file").onchange = (e) => {
 action("new", () => replace());
 document.ondragover = (e) => {
   e.preventDefault();
-  $("drop").hidden = false;
+  $("drop").hidden =
+    !!e.dataTransfer?.types.includes("text/plain") &&
+    !e.dataTransfer.types.includes("Files");
 };
 document.ondragleave = () => {
   $("drop").hidden = true;
@@ -501,27 +583,109 @@ const tools = [
   ["rect", "square", "Rectangle", "u"],
   ["hand", "hand", "Déplacer", "h"],
 ];
-installGuide([
-  ...tools.map(([, , name, key]) => [key.toUpperCase(), name]),
-  ["R", "Recentrer (R)"],
+const resetKey = ["reset", null, "Recentrer", "r"];
+const bindings = [...tools, resetKey];
+const shortcutLabels = workspace(bindings, updateTools, message);
+installGuide(() => [
+  ...bindings.map(([, , name, key]) => [key.toUpperCase(), name]),
+
   ["Ctrl+S", "Projet"],
   ["F1", "Aide"],
 ]);
+const selectionTools = ["marquee", "wand", "lasso"];
+const tabs = [
+  "paintTab",
+  "selectTab",
+  "layersTabButton",
+  "sceneTab",
+  "prefsTab",
+];
+tabs.forEach((tab, i) =>
+  action(tab, () => {
+    if (tab === "paintTab" && selectionTools.includes(tool)) select("pen");
+    for (const [j, el] of [
+      ...$("studio").querySelectorAll(":scope > section"),
+    ].entries()) {
+      el.hidden = i !== j;
+      toggle(tabs[j], i === j);
+    }
+  }),
+);
+for (const id of selectionTools) action(id, () => select(id));
+action("deselect", () => {
+  selection.set(null);
+  select("pen");
+});
+for (const id of [
+  "copyArea",
+  "cutArea",
+  "pasteArea",
+  "moveArea",
+  "resizeArea",
+  "rotateArea",
+  "flipX",
+  "flipY",
+  "duplicateArea",
+]) {
+  action(id, () => {
+    const l = active();
+    if (id === "duplicateArea") {
+      if (stack().length >= 32) return message(t("Maximum 32 calques"));
+      const c = extract(l.canvas, selection.get());
+      stack().splice(++selected, 0, layer(c));
+      commit();
+      return;
+    }
+    if (id !== "copyArea" && layerUI.locked([l])) return;
+    selection.operate(id, l.canvas, {
+      alphaLock: l.alphaLock,
+      protection: protection(),
+      scale: number("scaleArea") / 100,
+      dx: number("offsetX"),
+      dy: number("offsetY"),
+    });
+  });
+}
+action("makeEmission", () => {
+  const target = index | 1,
+    em = project.stacks[target];
+  if (em.length >= 32) return message(t("Maximum 32 calques"));
+  em.push(layer(extract(maps[index & 2], selection.get())));
+  if (target === index) selected = em.length - 1;
+  commit();
+  message(t("Émission") + " ✓");
+});
+$("brushTool").onchange = () => select($("brushTool").value);
+$("brushShape").onchange = () =>
+  ($("customTip").hidden = $("brushShape").value !== "custom");
+action("sampleClone", () => $("sampleClone").classList.add("on"));
 function updateTools() {
+  $("reset").title = t("Recentrer (R)").replace(
+    "(R)",
+    "(" + resetKey[3].toUpperCase() + ")",
+  );
   const id = tool;
+  for (const name of selectionTools) toggle(name, id === name);
+  $("brushTool").value = id;
+  $("patterns").hidden = id !== "pattern";
+  $("corners").hidden = id !== "polygon";
+  $("cloneOptions").hidden = id !== "clone";
+  $("toolName").textContent =
+    $("brushTool").selectedOptions[0]?.textContent || $(id).textContent;
   for (const [name, , label, key] of tools) {
     $(name).title = t(label) + " (" + key.toUpperCase() + ")";
     toggle(name, id === name);
     if (id === name) $("toolName").textContent = t(label);
   }
 }
+const flatOnly = (id) => shapes.includes(id) || selectionTools.includes(id);
 function select(id) {
   tool = id;
   updateTools();
   view?.hand(id === "hand");
   $("model").style.cursor = $("paper").style.cursor =
     id === "hand" ? "grab" : "crosshair";
-  if ((id === "rect" || id === "line") && mode === "solid") switchMode("split");
+  if (flatOnly(id) && mode === "solid") switchMode("split");
 }
 for (const [id, icon, label, shortcut] of tools) {
   if (["line", "hand"].includes(id))
@@ -567,7 +731,11 @@ function fit() {
 function guide() {
   const g = $("guide");
   g.width = g.height = 1024;
-  if (view && $("uv").classList.contains("on")) view.trace(ctx(g), index >> 1);
+  const wire = $("uv").classList.contains("on"),
+    shade = $("unused").checked,
+    names = $("labels").checked;
+  $("sheet").classList.toggle("guides", wire || shade || names);
+  if (view) view.uv[index >> 1].guide(ctx(g), wire, shade, names);
 }
 function switchMode(id) {
   mode = id;
@@ -586,19 +754,21 @@ function updateHint() {
 for (const id of ["solid", "split", "flat"]) action(id, () => switchMode(id));
 action("uv", () => {
   $("uv").classList.toggle("on");
-  $("sheet").classList.toggle("guides");
+
   guide();
 });
-action("pose", () => view.pose($("pose").classList.toggle("on")));
-action("helmet", () => view.helmet($("helmet").classList.toggle("on")));
-action("light", () => view.night($("light").classList.toggle("on")));
+for (const id of ["unused", "labels"])
+  $(id).onchange = () => {
+    if (mode === "solid") switchMode("split");
+    guide();
+  };
 action("reset", () => {
   zoom = 1;
   dx = dy = 0;
   view?.reset();
   fit();
 });
-function magnify(factor) {
+function magnify(factor, anchor = [0, 0]) {
   if (mode === "solid") {
     const { camera, controls } = view;
     camera.position
@@ -609,8 +779,8 @@ function magnify(factor) {
   } else {
     const old = zoom;
     zoom = Math.max(0.4, Math.min(32, zoom * factor));
-    dx *= zoom / old;
-    dy *= zoom / old;
+    dx = anchor[0] + ((dx - anchor[0]) * zoom) / old;
+    dy = anchor[1] + ((dy - anchor[1]) * zoom) / old;
     fit();
   }
 }
@@ -618,7 +788,11 @@ action("less", () => magnify(0.8));
 action("more", () => magnify(1.25));
 $("paper").onwheel = (e) => {
   e.preventDefault();
-  magnify(e.deltaY < 0 ? 1.25 : 0.8);
+  const r = $("paper").getBoundingClientRect();
+  magnify(e.deltaY < 0 ? 1.25 : 0.8, [
+    e.clientX - r.left - r.width / 2,
+    e.clientY - r.top - r.height / 2,
+  ]);
 };
 function locate(flat, e) {
   let hit;
@@ -633,18 +807,75 @@ function locate(flat, e) {
     )
       return;
     hit = [index >> 1, ...relative(el, e)];
-  } else hit = view.pick(...relative($("model"), e));
+  } else hit = view.pick(...relative($("model"), e), $("mirror").checked);
   if (!hit) return;
-  const [part, u, v] = hit,
+  const [part, u, v, samples] = hit,
     i = part * 2 + (index % 2),
     n = sizes[i];
   return {
     i,
+    samples,
     x: clamp(Math.floor(u * n), n - 1),
     y: clamp(Math.floor(v * n), n - 1),
   };
 }
-let drag;
+function pathPoints(p, last) {
+  if (!p.samples) return [p];
+  const n = sizes[index];
+  return p.samples.map((sample, i) => {
+    const prior = last?.samples[i];
+    return {
+      x: clamp(Math.floor(sample.uv.x * n), n - 1),
+      y: clamp(Math.floor(sample.uv.y * n), n - 1),
+      join: p.join,
+      seam: prior && bridge(prior, sample, n),
+    };
+  });
+}
+let drag, source;
+function options() {
+  return {
+    tool,
+    size: number("size"),
+    alpha: number("alpha") / 100,
+    color: $("color").value,
+    secondary: $("secondary").value,
+    tolerance: number("tolerance"),
+    shape: $("brushShape").value,
+    ratio: number("ratio"),
+    hardness: number("hardness"),
+    sides: number("sides"),
+    strength: number("strength"),
+    motif: $("motif").value,
+    selection: selection.get(),
+    protection: protection(),
+    source,
+  };
+}
+function startPaint(p) {
+  const l = active(),
+    destinations = [l];
+  if ($("dual").checked && !layerUI.masking())
+    destinations.push(project.stacks[index ^ 1].at(-1));
+  if (layerUI.locked(destinations)) return;
+  if (destinations.some((d) => !d.visible || d.groupHidden)) {
+    message(t("Calque masqué"));
+    return;
+  }
+  const brushes = destinations.map((target) => {
+    const o = options();
+    if (layerUI.masking()) {
+      o.tool = tool === "erase" ? "pen" : "erase";
+      return stroke(l.mask, o, p);
+    }
+    o.alphaLock = target.alphaLock;
+    return stroke(target.canvas, o, p);
+  });
+  return (points) => {
+    for (const brush of brushes) brush(points);
+  };
+}
+
 for (const id of ["model", "paper"]) {
   const el = $(id),
     flat = id === "paper";
@@ -655,6 +886,14 @@ for (const id of ["model", "paper"]) {
   el.oncontextmenu = (e) => e.preventDefault();
   el.onpointerdown = (e) => {
     if (drag) return;
+    if (
+      tool === "clone" &&
+      (e.button === 2 || $("sampleClone").classList.contains("on"))
+    ) {
+      source = locate(flat, e);
+      $("sampleClone").classList.remove("on");
+      return;
+    }
     if (e.button !== 0 || tool === "hand") {
       if (flat) {
         drag = { pan: true };
@@ -662,7 +901,7 @@ for (const id of ["model", "paper"]) {
       }
       return;
     }
-    if (!flat && ["rect", "line"].includes(tool)) {
+    if (!flat && flatOnly(tool)) {
       message(t("Dessinez cette forme sur la texture 2D"));
       return;
     }
@@ -675,21 +914,29 @@ for (const id of ["model", "paper"]) {
       if (!e.altKey) select("pen");
       return;
     }
-    if (!active().visible) {
-      message(t("Calque masqué"));
+    if (tool === "wand") {
+      selection.wand(maps[index], p, number("tolerance"));
       return;
     }
-    const alpha = $("alpha").value / 100,
-      hex = $("color").value;
-    if (tool === "fill") {
-      fill(ctx(active().canvas), p.x, p.y, hex, alpha);
+    if (selectionTools.includes(tool)) {
+      drag = { area: selectionPath(sizes[index], tool, p) };
+      el.setPointerCapture(e.pointerId);
+      selection.set(drag.area(p));
+      return;
+    }
+    if (tool === "clone" && !source) {
+      message(t("Définir la source"));
+      return;
+    }
+    const draw = startPaint(p);
+    if (!draw) return;
+    draw(pathPoints(p, null));
+    if (tool === "fill" || tool === "replace") {
       commit();
       return;
     }
-    const draw = stroke(active().canvas, tool, +$("size").value, hex, alpha, p);
-    drag = { draw, last: p };
+    drag = { draw, last: p, x: e.clientX, y: e.clientY };
     el.setPointerCapture(e.pointerId);
-    draw(p, false);
     preview();
   };
   el.onpointermove = (e) => {
@@ -715,13 +962,35 @@ for (const id of ["model", "paper"]) {
     }
     $("coords").textContent = p ? "X " + p.x + "　Y " + p.y : "";
     if (!drag) return;
-    if (!p || p.i !== index) {
-      drag.last = null;
+    if (drag.area) {
+      if (p) selection.set(drag.area(p));
       return;
     }
-    const last = drag.last;
-    drag.draw(p, flat || (last && Math.hypot(last.x - p.x, last.y - p.y) < 12));
-    drag.last = p;
+    const stepX = e.clientX - drag.x,
+      stepY = e.clientY - drag.y;
+    const steps = flat
+      ? 1
+      : Math.max(1, Math.ceil(Math.hypot(stepX, stepY) / 3));
+    for (let i = 1; i <= steps; i++) {
+      const hit =
+        i === steps
+          ? p
+          : locate(false, {
+              clientX: drag.x + (stepX * i) / steps,
+              clientY: drag.y + (stepY * i) / steps,
+            });
+      if (!hit || hit.i !== index) {
+        drag.last = null;
+        continue;
+      }
+      const last = drag.last;
+      hit.join =
+        flat || (last && Math.hypot(last.x - hit.x, last.y - hit.y) < 12);
+      drag.draw(pathPoints(hit, last));
+      drag.last = hit;
+    }
+    drag.x = e.clientX;
+    drag.y = e.clientY;
     preview();
   };
   el.onlostpointercapture = () => {
@@ -746,19 +1015,23 @@ document.onkeydown = (e) => {
     }
     return;
   }
-  if (k === "r") $("reset").click();
+  if (k === resetKey[3]) $("reset").click();
   for (const [id, , , shortcut] of tools) if (shortcut === k) select(id);
 };
 document.body.inert = true;
 decorate();
 try {
   view = await sceneView($("model"), maps);
+  translateScene = sceneTools(view);
+  translateScene();
   dist = view.controls.getDistance();
   view.controls.addEventListener("change", fit);
   $("message").textContent = "";
 } catch (error) {
   console.error(error);
   switchMode("flat");
+  for (const id of ["mirror", "guard", "unused", "labels", "sceneTab"])
+    $(id).disabled = true;
   $("solid").disabled = $("split").disabled = $("uv").disabled = true;
   message(t("3D indisponible · édition 2D active"));
 }

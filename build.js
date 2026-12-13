@@ -26,10 +26,12 @@ for (const name of ["playertex", "playerhelm"])
       dir + "/assets/" + name + ext + ".png",
     );
 await build({
-  entryPoints: ["src/app.js"],
+  entryPoints: testing
+    ? { app: "src/app.js", raster: "test/raster.js" }
+    : { app: "src/app.js" },
   bundle: true,
   format: "esm",
-  outfile: dir + "/app.js",
+  outdir: dir,
   minify: !testing,
   preserveSymlinks: true,
   alias: {

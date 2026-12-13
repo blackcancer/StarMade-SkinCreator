@@ -35,12 +35,29 @@ try {
   await page.click("#help");
   await page.screenshot({ path: ".tmp/live-guide.png" });
   await page.click("#close");
+  await page.click("#sceneTab");
+  await page.click("#solo1");
+  assert.equal(await page.locator("#parts3d [aria-pressed=true]").count(), 1);
+  await page.click("#showAll");
+  await page.click("#paintTab");
+  await page.click("#mirror");
+  await page.click("#dual");
   await page.click("#model");
   await page.waitForSelector("#undo:enabled");
   await page.click("#split");
   await page.click("#uv");
   await page.click("#atlas");
   await page.screenshot({ path: ".tmp/live-split.png" });
+  await page.click("#prefsTab");
+  await page.click("#validate");
+  assert.match(await page.textContent("#validation"), /256/);
+  await page.click("#pin");
+  await page.waitForFunction(() =>
+    document.querySelector("#message").textContent.includes("Ajouté"),
+  );
+  await page.click("#library");
+  await page.waitForSelector("#cards img");
+  await page.click("#shelfClose");
   const pending = page.waitForEvent("download");
   await page.click("#export");
   const file = await pending;

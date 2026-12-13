@@ -1,7 +1,124 @@
 // One row per message. French, English, German, Spanish, Russian, Japanese.
 export const languages = ["fr", "en", "de", "es", "ru", "ja"];
 export const messages = new Map(
-  `Langue|Language|Sprache|Idioma|Язык|言語
+  `Peinture|Painting|Malen|Pintura|Рисование|ペイント
+Sélection|Selection|Auswahl|Selección|Выделение|選択
+Scène|Scene|Szene|Escena|Сцена|シーン
+Atelier|Workspace|Arbeitsbereich|Espacio de trabajo|Рабочая область|作業環境
+Outil|Tool|Werkzeug|Herramienta|Инструмент|ツール
+Remplacer la couleur|Replace color|Farbe ersetzen|Sustituir color|Заменить цвет|色の置換
+Tampon|Clone stamp|Kopierstempel|Clonar|Штамп|コピースタンプ
+Dégradé linéaire|Linear gradient|Linearer Verlauf|Degradado lineal|Линейный градиент|線形グラデーション
+Dégradé radial|Radial gradient|Radialer Verlauf|Degradado radial|Радиальный градиент|円形グラデーション
+Éclaircir|Lighten|Aufhellen|Aclarar|Осветлить|明るく
+Assombrir|Darken|Abdunkeln|Oscurecer|Затемнить|暗く
+Désaturer|Desaturate|Entsättigen|Desaturar|Обесцветить|彩度を下げる
+Bruit|Noise|Rauschen|Ruido|Шум|ノイズ
+Ellipse|Ellipse|Ellipse|Elipse|Эллипс|楕円
+Cercle|Circle|Kreis|Círculo|Круг|円
+Polygone|Polygon|Vieleck|Polígono|Многоугольник|多角形
+Motifs|Patterns|Muster|Patrones|Узоры|パターン
+Choisissez la source au clic droit ou avec le bouton ci-dessous.|Right-click or use the button below to set the source.|Quelle per Rechtsklick oder Schaltfläche wählen.|Elige el origen con clic derecho o con el botón.|Выберите источник правой кнопкой или кнопкой ниже.|右クリックまたは下のボタンでコピー元を指定します。
+Définir la source|Set source|Quelle wählen|Fijar origen|Задать источник|コピー元を設定
+Forme|Shape|Form|Forma|Форма|形状
+Carré|Square|Quadrat|Cuadrado|Квадрат|四角
+Rond|Round|Rund|Redondo|Круглая|丸
+Personnalisé|Custom|Eigene|Personalizado|Своя|カスタム
+Dureté|Hardness|Härte|Dureza|Жёсткость|硬さ
+Hauteur|Height|Höhe|Altura|Высота|高さ
+Seconde couleur|Second color|Zweitfarbe|Segundo color|Второй цвет|副色
+Tolérance|Tolerance|Toleranz|Tolerancia|Допуск|許容値
+Intensité|Strength|Stärke|Intensidad|Сила|強さ
+Côtés|Sides|Seiten|Lados|Стороны|辺の数
+Bandes|Stripes|Streifen|Franjas|Полосы|縞
+Étoile|Star|Stern|Estrella|Звезда|星
+Blason|Crest|Wappen|Escudo|Герб|紋章
+Ailes|Wings|Flügel|Alas|Крылья|翼
+Insigne|Badge|Abzeichen|Insignia|Знак|バッジ
+Chevrons|Chevrons|Winkel|Galones|Шевроны|山形
+Surface|Surface|Oberfläche|Superficie|Поверхность|表面
+Symétrie 3D|3D symmetry|3D-Symmetrie|Simetría 3D|3D-симметрия|3D 対称
+Protéger hors UV|Protect outside UVs|Außerhalb UV sperren|Proteger fuera de UV|Защита вне UV|UV 外を保護
+Voir les pixels inutilisés|Show unused pixels|Freie Pixel anzeigen|Ver píxeles sin usar|Свободные пиксели|未使用ピクセルを表示
+Noms des zones UV|UV region names|UV-Bereiche benennen|Nombres de áreas UV|Названия зон UV|UV 領域名
+Canaux|Channels|Kanäle|Canales|Каналы|チャンネル
+Diffuse + émission|Diffuse + emission|Diffus + Emission|Difusa + emisión|Цвет + свечение|拡散色 + 発光
+Alt + clic pour prélever une couleur.|Alt-click to sample a color.|Alt + Klick nimmt eine Farbe auf.|Alt + clic para tomar un color.|Alt + щелчок берёт цвет.|Alt + クリックで色を取得。
+Lasso|Lasso|Lasso|Lazo|Лассо|投げ縄
+Baguette|Magic wand|Zauberstab|Varita|Палочка|自動選択
+Désélectionner|Deselect|Aufheben|Deseleccionar|Снять|選択解除
+La baguette utilise la tolérance de peinture.|The wand uses paint tolerance.|Der Zauberstab nutzt die Maltoleranz.|La varita usa la tolerancia de pintura.|Палочка использует допуск рисования.|自動選択はペイントの許容値を使用します。
+Copier|Copy|Kopieren|Copiar|Копировать|コピー
+Couper|Cut|Ausschneiden|Cortar|Вырезать|切り取り
+Coller|Paste|Einfügen|Pegar|Вставить|貼り付け
+Transformation|Transform|Transformieren|Transformar|Преобразование|変形
+Miroir X|Flip X|Spiegeln X|Espejo X|Отразить X|左右反転
+Miroir Y|Flip Y|Spiegeln Y|Espejo Y|Отразить Y|上下反転
+Échelle (%)|Scale (%)|Skalierung (%)|Escala (%)|Масштаб (%)|倍率 (%)
+Redimensionner|Resize|Skalieren|Redimensionar|Изменить размер|サイズ変更
+Créer une émission|Create emission|Leuchten erzeugen|Crear emisión|Создать свечение|発光を作成
+Fusion|Blend|Modus|Fusión|Режим|合成
+Normal|Normal|Normal|Normal|Обычный|通常
+Multiplier|Multiply|Multiplizieren|Multiplicar|Умножение|乗算
+Addition|Add|Addieren|Sumar|Сложение|加算
+Superposition|Overlay|Überlagern|Superponer|Перекрытие|オーバーレイ
+Écran|Screen|Negativ multiplizieren|Trama|Экран|スクリーン
+Verrouiller|Lock layer|Sperren|Bloquear|Заблокировать|ロック
+Calque verrouillé|Locked layer|Ebene gesperrt|Capa bloqueada|Слой заблокирован|ロックされたレイヤー
+Verrouiller la transparence|Lock transparency|Transparenz sperren|Bloquear transparencia|Блокировать альфа-канал|透明度をロック
+Masque|Mask|Maske|Máscara|Маска|マスク
+Modifier le masque|Edit mask|Maske bearbeiten|Editar máscara|Изменить маску|マスク編集
+Retirer le masque|Remove mask|Maske entfernen|Quitar máscara|Удалить маску|マスク削除
+Crayon pour masquer, gomme pour révéler. Cliquez à nouveau pour terminer.|Pencil hides, eraser reveals. Click again to finish.|Stift verdeckt, Radierer zeigt. Erneut klicken zum Beenden.|El lápiz oculta y el borrador muestra. Pulsa de nuevo para terminar.|Карандаш скрывает, ластик открывает. Нажмите снова для завершения.|鉛筆で隠し、消しゴムで表示。再度押すと終了します。
+Sélection multiple|Multi-select|Mehrfachauswahl|Selección múltiple|Выбор слоёв|複数選択
+Cochez les calques à associer au calque actif. Glissez une ligne pour la déplacer.|Check layers to include with the active layer. Drag rows to reorder.|Weitere Ebenen markieren. Zum Sortieren Zeilen ziehen.|Marca las capas que acompañan a la activa. Arrastra para reordenar.|Отметьте слои вместе с активным. Перетаскивайте строки для сортировки.|現在のレイヤーと一緒に扱う行にチェックし、ドラッグで並べ替えます。
+Grouper|Group|Gruppieren|Agrupar|Группа|グループ化
+Dissocier|Ungroup|Auflösen|Desagrupar|Разделить|グループ解除
+Visibilité du groupe|Group visibility|Gruppe anzeigen|Ver grupo|Видимость группы|グループの表示
+Fusionner|Merge|Vereinen|Combinar|Объединить|結合
+Vue|View|Ansicht|Vista|Вид|表示
+Face|Front|Vorne|Frente|Спереди|正面
+Dos|Back|Hinten|Atrás|Сзади|背面
+Droite|Right|Rechts|Derecha|Справа|右
+Gauche|Left|Links|Izquierda|Слева|左
+Dessus|Top|Oben|Arriba|Сверху|上
+Dessous|Bottom|Unten|Abajo|Снизу|下
+Tête|Head|Kopf|Cabeza|Голова|頭
+Torse|Torso|Rumpf|Torso|Туловище|胴体
+Bras gauche|Left arm|Linker Arm|Brazo izq.|Левая рука|左腕
+Bras droit|Right arm|Rechter Arm|Brazo der.|Правая рука|右腕
+Jambe gauche|Left leg|Linkes Bein|Pierna izq.|Левая нога|左脚
+Jambe droite|Right leg|Rechtes Bein|Pierna der.|Правая нога|右脚
+Studio|Studio|Studio|Estudio|Студия|スタジオ
+Éclairage|Lighting|Licht|Iluminación|Свет|照明
+Crépuscule|Sunset|Abendrot|Atardecer|Закат|夕暮れ
+Polaire|Arctic|Polar|Polar|Полярный|極地
+Luminosité|Brightness|Helligkeit|Brillo|Яркость|明るさ
+Animation|Animation|Animation|Animación|Анимация|アニメーション
+Lecture|Play|Abspielen|Reproducir|Воспроизвести|再生
+Rotation automatique|Auto-rotate|Automatisch drehen|Giro automático|Автовращение|自動回転
+Parties du corps|Body parts|Körperteile|Partes del cuerpo|Части тела|部位
+Isoler|Isolate|Isolieren|Aislar|Только|単独表示
+Tout afficher|Show all|Alle zeigen|Mostrar todo|Показать всё|すべて表示
+Bibliothèque|Library|Bibliothek|Biblioteca|Библиотека|ライブラリ
+Ajouter à la bibliothèque|Add to library|Zur Bibliothek hinzufügen|Añadir a biblioteca|Добавить в библиотеку|ライブラリに追加
+Ajouté à la bibliothèque|Added to library|Zur Bibliothek hinzugefügt|Añadido a biblioteca|Добавлено в библиотеку|ライブラリに追加しました
+Versions|Versions|Versionen|Versiones|Версии|バージョン
+Historique|History|Verlauf|Historial|История|履歴
+Avant / après|Before / after|Vorher / nachher|Antes / después|До / после|変更前と変更後
+Aucun élément|No items|Keine Einträge|Sin elementos|Нет записей|項目なし
+Stockage indisponible|Storage unavailable|Speicher nicht verfügbar|Almacenamiento no disponible|Хранилище недоступно|保存できません
+Vérifier le skin|Validate skin|Skin prüfen|Validar skin|Проверить скин|スキンを検証
+Archive vérifiée|Archive verified|Archiv geprüft|Archivo verificado|Архив проверен|アーカイブ検証済み
+Fichiers annexes|Extra files|Zusatzdateien|Archivos extra|Другие файлы|追加ファイル
+Affichage|Display|Anzeige|Pantalla|Отображение|表示
+Plein écran|Full screen|Vollbild|Pantalla completa|Во весь экран|全画面
+Inverser les panneaux|Swap panels|Seiten tauschen|Intercambiar paneles|Поменять панели|パネルを入れ替え
+Réinitialiser la disposition|Reset layout|Layout zurücksetzen|Restablecer diseño|Сбросить панели|配置をリセット
+Réinitialiser les touches|Reset keys|Tasten zurücksetzen|Restablecer teclas|Сбросить клавиши|キーをリセット
+Touche indisponible|Key unavailable|Taste nicht verfügbar|Tecla no disponible|Клавиша недоступна|使用できないキー
+Panneaux|Panels|Bedienfelder|Paneles|Панели|パネル
+Langue|Language|Sprache|Idioma|Язык|言語
 Mon skin|My skin|Mein Skin|Mi skin|Мой скин|マイスキン
 Nom du skin|Skin name|Skinname|Nombre de la skin|Название скина|スキン名
 Nouveau|New|Neu|Nueva|Создать|新規
@@ -22,6 +139,7 @@ Afficher ou masquer le casque|Toggle helmet|Helm ein- oder ausblenden|Mostrar u 
 Écarter les bras|Spread arms|Arme ausbreiten|Separar los brazos|Развести руки|腕を広げる
 Éclairage de nuit|Night lighting|Nachtlicht|Iluminación nocturna|Ночное освещение|夜間照明
 Tracé UV sur la texture|Show UV wireframe|UV-Gitter anzeigen|Mostrar malla UV|Показать UV-сетку|UV ワイヤーを表示
+Recentrer|Reset view|Ansicht zurücksetzen|Centrar|Сбросить вид|視点をリセット
 Recentrer (R)|Reset view (R)|Ansicht zurücksetzen (R)|Centrar (R)|Сбросить вид (R)|視点をリセット (R)
 Réduire|Zoom out|Verkleinern|Alejar|Уменьшить|縮小
 Agrandir|Zoom in|Vergrößern|Acercar|Увеличить|拡大

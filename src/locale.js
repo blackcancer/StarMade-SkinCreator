@@ -16,7 +16,7 @@ export function installLocale(refresh) {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const node = walker.currentNode,
-      source = node.data.trim();
+      source = node.data.trim().replace(/\s+/gu, " ");
     if (messages.has(source)) bindings.push(() => (node.data = t(source)));
   }
   for (const attr of ["title", "aria-label", "placeholder"]) {
@@ -71,6 +71,10 @@ export function installGuide(shortcuts) {
         target
       ] || "Essayer",
     );
+    go.textContent = go.textContent.replace(
+      "(R)",
+      "(" + $("key-reset").value.toUpperCase() + ")",
+    );
     go.disabled = $(target).disabled;
     go.onclick = () => {
       dialog.close();
@@ -93,7 +97,7 @@ export function installGuide(shortcuts) {
       list.append(b);
     }
     $("keys").replaceChildren();
-    for (const [key, name] of shortcuts) {
+    for (const [key, name] of shortcuts()) {
       const item = document.createElement("div"),
         kbd = document.createElement("kbd");
       kbd.textContent = key;

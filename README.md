@@ -12,6 +12,38 @@
 - **Projet** ou Ctrl + S télécharge le document avec ses calques. Un seul brouillon est enregistré dans le stockage local du navigateur par origine, sous réserve de quota. Deux onglets partagent ce brouillon. Les couleurs personnalisées sont mémorisées dans le navigateur. L’historique reste temporaire.
 - **Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
 
+## Atelier et outils avancés de la version 0.5.0
+
+Sur ordinateur, les cinq onglets du panneau de gauche complètent la barre d’outils. Sur mobile, le bouton à curseurs ouvre ces onglets en bas de l’écran. Dans **Atelier**, inversez les panneaux, passez en plein écran ou personnalisez les sept touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. Le navigateur mémorise ces réglages.
+
+### Peinture
+
+- **Forme** propose une pointe carrée, ronde ou personnalisée avec dureté et hauteur réglables. La symétrie 3D réfléchit chaque point dans la pose de référence du personnage. Le pinceau suit les bords communs des triangles aux coutures. Sur les surfaces superposées ou les îlots sans bord commun, vérifiez le résultat sur l’atlas.
+- Le remplissage s’étend aux pixels voisins dans la tolérance choisie. **Remplacer la couleur** atteint aussi les zones séparées du calque actif. La tolérance est l’écart maximal par composante, transparence comprise. Avec **Tampon**, choisissez une source dans ce calque au clic droit ou avec **Définir la source**, puis dessinez ailleurs.
+- Les dégradés linéaire et radial utilisent les deux couleurs. Délimitez d’abord une sélection pour limiter leur étendue. Tracez un cercle, une ellipse ou un polygone depuis son centre. Le curseur d’intensité règle le bruit, l’éclaircissement et l’assombrissement. La désaturation convertit la zone en niveaux de gris. Les six motifs s’utilisent comme des tampons.
+- **Voir les pixels inutilisés** assombrit les pixels dont le centre tombe hors des triangles UV. **Protéger hors UV** limite les coups de pinceau à la surface du modèle. Les noms des zones servent de repères et restent séparés de l’image exportée.
+- **Diffuse + émission** applique le même geste au calque actif et au calque supérieur de l’autre canal du corps ou du casque. Un calque masqué ou verrouillé bloque le geste. Pour créer une lumière à partir du dessin, sélectionnez une zone puis utilisez **Créer une émission**. La couleur diffuse visible est copiée sur un nouveau calque émissif.
+
+### Sélection et calques
+
+Dans la vue à plat, délimitez un rectangle ou un lasso, ou cliquez avec la baguette sur une couleur visible. Celle-ci suit la tolérance de peinture. Revenez au crayon en gardant la sélection. **Désélectionner** enlève la limite. Le presse-papiers interne permet de copier, couper et coller. Dupliquer extrait les pixels du calque actif vers un nouveau calque. La rotation se fait par quarts de tour. Les miroirs, le changement d’échelle et les décalages X et Y s’appliquent à la sélection. Une transformation partiellement hors de la texture est rognée.
+
+Glissez les lignes pour réordonner les calques. Cochez les lignes à associer au calque actif avant de grouper ou fusionner. Les groupes numérotés ont une visibilité commune et un seul niveau. La fusion rend les calques choisis sur fond transparent et place le résultat à la position du plus haut. Vérifiez le rendu lorsque des calques non sélectionnés se trouvent entre eux ou qu’un mode de fusion dépend du fond.
+
+Le verrou du calque protège le dessin. Le verrou alpha conserve la transparence. Choisissez un mode de fusion ou utilisez **Modifier le masque** sur une sélection. Sans sélection, le masque commence entièrement visible. Le crayon masque les pixels, la gomme les révèle. Cliquez à nouveau pour quitter le masque. Les données de calques, groupes et masques sont conservées dans le projet .skinproj.
+
+### Scène
+
+Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des trois éclairages et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
+
+### Sauvegarde et vérification
+
+- **Ajouter à la bibliothèque** conserve une copie nommée du projet avec miniature. **Versions** conserve séparément les 30 derniers enregistrements automatiques du site dans ce profil de navigateur, après 750 ms de pause. Ces deux collections utilisent IndexedDB et dépendent du quota disponible. Effacer les données du site les supprime. Téléchargez régulièrement votre .skinproj.
+- **Historique** permet de restaurer une étape de la session. **Avant / après** compare la texture active avec celle d’une étape de votre choix. Faites glisser la séparation pour inspecter les détails.
+- **Vérifier le skin** relit l’archive et contrôle les quatre textures avant téléchargement. Chaque export .smskin passe aussi par ce contrôle. Utilisez la manette pour imposer les noms standards et omettre les fichiers annexes.
+
+Voir la [recette détaillée des 40 améliorations](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
+
 ## Environnement
 
 Node 20.20.2, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo adapté de la famille de cubes StarMade-Admin et palette issue de web/style.css. Licences des dépendances intégrées dans dist/notices.txt.
@@ -20,6 +52,7 @@ Node 20.20.2, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D res
 npm ci --legacy-peer-deps --ignore-scripts
 npx playwright install chromium
 npm test
+npm run test:visual
 npm run build
 ```
 

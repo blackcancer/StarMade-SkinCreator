@@ -1,3 +1,4 @@
+import { anatomy, regions } from "./anatomy.js";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { OgreMaxLoader } from "three-ogremax-loader";
@@ -46,7 +47,7 @@ export async function sceneView(canvas, maps) {
         const mixer = new T.AnimationMixer(node);
         mixer.clipAction(idle).play();
         mixer.update(0);
-        mixers.push([mixer, mixer.clipAction(idle)]);
+        mixers.push({ mixer, node });
       }
     });
     group.add(part);
@@ -56,6 +57,10 @@ export async function sceneView(canvas, maps) {
   const box = new T.Box3().setFromObject(group, true),
     h = box.max.y - box.min.y;
   group.position.sub(box.getCenter(new T.Vector3()));
+  const uv = meshes.map((list, i) => anatomy(list, i, maps[2 * i].width));
+  const visible = regions.map(() => true);
+  const head = meshes[0][0].skeleton.bones.find((b) => b.name === "PlSkelHead");
+  head.attach(parts[1]);
   const sky = new T.HemisphereLight(0xe4f2ff, 0x899ac0, 1.9);
   const key = new T.DirectionalLight(0xfff8ef, 2.2),
     rim = new T.DirectionalLight(0x64baff, 2.8);
@@ -82,6 +87,7 @@ export async function sceneView(canvas, maps) {
     scene.add(ring);
   }
   const controls = new OrbitControls(camera, canvas);
+  controls.zoomToCursor = true;
   controls.minDistance = h * 0.25;
   controls.maxDistance = h * 6;
   controls.mouseButtons.LEFT = null;
@@ -108,8 +114,91 @@ export async function sceneView(canvas, maps) {
   }
   reset();
   const ray = new T.Raycaster();
+  let active = meshes.flat(),
+    animating = false,
+    frame = 0,
+    last = 0;
+  function sync() {
+    uv.forEach((a) => a.show(visible));
+    active = meshes.flat().filter((m) => m.visible);
+    render();
+  }
+  function updatePose(dt) {
+    for (const { mixer } of mixers) mixer.update(dt);
+    for (const m of active) m.boundingSphere = null;
+    render();
+  }
+  function tick(now) {
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (controls.autoRotate) controls.update();
+    if (animating) updatePose(dt);
+    frame = requestAnimationFrame(tick);
+  }
+  function playback(play, spin) {
+    animating = play;
+    controls.autoRotate = spin;
+    cancelAnimationFrame(frame);
+    if (play || spin) {
+      last = performance.now();
+      frame = requestAnimationFrame(tick);
+    }
+  }
+  function playClip(name) {
+    for (const { mixer, node } of mixers) {
+      mixer.stopAllAction();
+      if (name)
+        mixer.clipAction(node.animations.find((a) => a.name === name)).play();
+    }
+    updatePose(0);
+  }
+  function lighting(preset, brightness) {
+    const [top, side, back] = {
+      studio: [0xe4f2ff, 0xfff8ef, 0x64baff],
+      sunset: [0xffaf7b, 0xff8745, 0xaa65ff],
+      ice: [0x60baff, 0x99deff, 0x42ffdb],
+    }[preset];
+    sky.color.setHex(top);
+    key.color.setHex(side);
+    rim.color.setHex(back);
+    sky.intensity = 1.9 * brightness;
+    key.intensity = 2.2 * brightness;
+    rim.intensity = 2.8 * brightness;
+    render();
+  }
   return {
     reset,
+    uv,
+    visible,
+    sync,
+    lighting,
+    playback,
+    playClip,
+    animations: mixers[0].node.animations.map((a) => a.name),
+    orient(direction) {
+      const distance = controls.getDistance();
+      controls.target.set(0, 0, 0);
+      camera.position.fromArray(direction).normalize().multiplyScalar(distance);
+      controls.update();
+    },
+    thumbnail() {
+      const small = document.createElement("canvas");
+      small.width = small.height = 128;
+      const w = canvas.width,
+        b = canvas.height,
+        aspect = camera.aspect;
+      const ratio = renderer.getPixelRatio();
+      renderer.setSize(128 / ratio, 128 / ratio, false);
+      camera.aspect = 1;
+      camera.updateProjectionMatrix();
+      render();
+      small.getContext("2d").drawImage(canvas, 0, 0, 128, 128);
+      renderer.setSize(w / ratio, b / ratio, false);
+      camera.aspect = aspect;
+      camera.updateProjectionMatrix();
+      render();
+      return small.toDataURL("image/webp", 0.82);
+    },
     controls,
     render,
     camera,
@@ -121,55 +210,13 @@ export async function sceneView(canvas, maps) {
       for (const tex of textures) tex.needsUpdate = true;
       render();
     },
-    pose(spread) {
-      for (const [mixer, action] of mixers) {
-        action.enabled = !spread;
-        mixer.update(0);
-      }
-      for (const mesh of meshes[0]) mesh.boundingSphere = null;
-      render();
-    },
-    helmet(show) {
-      parts[1].visible = show;
-      render();
-    },
-    night(on) {
-      sky.intensity = on ? 0.23 : 1.9;
-      key.intensity = on ? 0.12 : 2.2;
-      rim.intensity = on ? 0.7 : 2.8;
-      render();
-    },
-    pick(x, y) {
+    pick(x, y, symmetric) {
       ray.setFromCamera({ x: x * 2 - 1, y: 1 - y * 2 }, camera);
-      const hit = ray.intersectObjects(
-        parts[1].visible ? meshes.flat() : meshes[0],
-        false,
-      )[0];
-      if (hit) return [hit.object.userData.part, hit.uv.x, hit.uv.y];
-    },
-    trace(ctx, part) {
-      ctx.beginPath();
-      for (const mesh of meshes[part]) {
-        const {
-          index,
-          attributes: { uv },
-        } = mesh.geometry;
-        for (let i = 0; i < index.count; i += 3) {
-          ctx.moveTo(
-            uv.getX(index.getX(i)) * ctx.canvas.width,
-            uv.getY(index.getX(i)) * ctx.canvas.height,
-          );
-          for (const k of [1, 2, 0]) {
-            const j = index.getX(i + k);
-            ctx.lineTo(
-              uv.getX(j) * ctx.canvas.width,
-              uv.getY(j) * ctx.canvas.height,
-            );
-          }
-        }
+      const hit = ray.intersectObjects(active, false)[0];
+      if (hit) {
+        const part = hit.object.userData.part;
+        return [part, hit.uv.x, hit.uv.y, uv[part].sample(hit, symmetric)];
       }
-      ctx.strokeStyle = "#84e7ff88";
-      ctx.stroke();
     },
   };
 }

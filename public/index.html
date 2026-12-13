@@ -84,13 +84,272 @@
       ><button id="help" data-i="circle-help">Aide</button>
     </nav>
     <main>
-      <aside id="tools"></aside>
+      <aside id="tools">
+        <button
+          id="studioToggle"
+          data-i="sliders-horizontal"
+          title="Panneaux"
+        ></button>
+      </aside>
+      <aside id="studio">
+        <div class="grip" id="studioGrip"></div>
+        <div id="studioTabs">
+          <button
+            id="paintTab"
+            title="Peinture"
+            data-i="brush"
+            class="on"
+          ></button>
+          <button id="selectTab" title="Sélection" data-i="lasso"></button>
+          <button id="layersTabButton" title="Calques" data-i="layers"></button>
+          <button id="sceneTab" title="Scène" data-i="box"></button>
+          <button id="prefsTab" title="Atelier" data-i="settings"></button>
+        </div>
+        <section id="paintPane">
+          <h2>Peinture</h2>
+          <select id="brushTool" aria-label="Outil">
+            <option value="pen">Crayon</option>
+            <option value="erase">Gomme</option>
+            <option value="fill">Remplissage</option>
+            <option value="replace">Remplacer la couleur</option>
+            <option value="clone">Tampon</option>
+            <option value="linear">Dégradé linéaire</option>
+            <option value="radial">Dégradé radial</option>
+            <option value="lighten">Éclaircir</option>
+            <option value="darken">Assombrir</option>
+            <option value="gray">Désaturer</option>
+            <option value="noise">Bruit</option>
+            <option value="line">Ligne</option>
+            <option value="rect">Rectangle</option>
+            <option value="ellipse">Ellipse</option>
+            <option value="circle">Cercle</option>
+            <option value="polygon">Polygone</option>
+            <option value="pattern">Motifs</option>
+            <option value="pick">Pipette</option>
+            <option value="hand">Déplacer</option>
+          </select>
+          <div id="cloneOptions" hidden>
+            <p>
+              Choisissez la source au clic droit ou avec le bouton ci-dessous.
+            </p>
+            <button id="sampleClone">Définir la source</button>
+          </div>
+          <label
+            >Forme<select id="brushShape">
+              <option value="square">Carré</option>
+              <option value="round">Rond</option>
+              <option value="custom">Personnalisé</option>
+            </select></label
+          >
+          <div id="customTip" hidden>
+            <label
+              >Dureté<input
+                id="hardness"
+                type="range"
+                min="0"
+                max="100"
+                value="65"
+            /></label>
+            <label
+              >Hauteur<input
+                id="ratio"
+                type="range"
+                min="15"
+                max="100"
+                value="80"
+            /></label>
+          </div>
+          <label
+            >Seconde couleur<input type="color" id="secondary" value="#ffad3d"
+          /></label>
+          <label
+            >Tolérance<input
+              id="tolerance"
+              type="number"
+              min="0"
+              max="255"
+              value="0"
+          /></label>
+          <label
+            >Intensité<input
+              id="strength"
+              type="range"
+              min="1"
+              max="125"
+              value="40"
+          /></label>
+          <label id="corners" hidden
+            >Côtés<input id="sides" type="number" min="3" max="24" value="6"
+          /></label>
+          <label id="patterns" hidden
+            >Motifs<select id="motif">
+              <option value="stripe">Bandes</option>
+              <option value="star">Étoile</option>
+              <option value="shield">Blason</option>
+              <option value="wings">Ailes</option>
+              <option value="insignia">Insigne</option>
+              <option value="chevron">Chevrons</option>
+            </select></label
+          >
+          <hr />
+          <h2>Surface</h2>
+          <label><input type="checkbox" id="mirror" />Symétrie 3D</label>
+          <label><input type="checkbox" id="guard" />Protéger hors UV</label>
+          <label
+            ><input type="checkbox" id="unused" />Voir les pixels
+            inutilisés</label
+          >
+          <label><input type="checkbox" id="labels" />Noms des zones UV</label>
+          <hr />
+          <h2>Canaux</h2>
+          <label><input type="checkbox" id="dual" />Diffuse + émission</label>
+          <p>Alt + clic pour prélever une couleur.</p>
+        </section>
+        <section id="selectPane" hidden>
+          <h2>Sélection</h2>
+          <div class="commands">
+            <button id="marquee">Rectangle</button
+            ><button id="lasso">Lasso</button><button id="wand">Baguette</button
+            ><button id="deselect">Désélectionner</button>
+          </div>
+          <p>La baguette utilise la tolérance de peinture.</p>
+          <hr />
+          <div class="commands">
+            <button id="copyArea">Copier</button
+            ><button id="cutArea">Couper</button
+            ><button id="pasteArea">Coller</button
+            ><button id="duplicateArea">Dupliquer</button>
+          </div>
+          <hr />
+          <h2>Transformation</h2>
+          <div class="commands">
+            <button id="rotateArea">↻ 90°</button
+            ><button id="flipX">Miroir X</button
+            ><button id="flipY">Miroir Y</button>
+          </div>
+          <label
+            >Échelle (%)<input
+              type="number"
+              min="1"
+              max="800"
+              value="100"
+              id="scaleArea"
+          /></label>
+          <button id="resizeArea">Redimensionner</button>
+          <div class="row">
+            <label
+              >X<input
+                type="number"
+                min="-255"
+                max="255"
+                id="offsetX"
+                value="0" /></label
+            ><label
+              >Y<input
+                type="number"
+                min="-255"
+                max="255"
+                id="offsetY"
+                value="0"
+            /></label>
+          </div>
+          <button id="moveArea">Déplacer</button>
+          <hr />
+          <button id="makeEmission">Créer une émission</button>
+        </section>
+        <section id="layersPane" hidden>
+          <h2>Calques</h2>
+          <label
+            >Fusion<select id="blend">
+              <option value="source-over">Normal</option>
+              <option value="multiply">Multiplier</option>
+              <option value="lighter">Addition</option>
+              <option value="overlay">Superposition</option>
+              <option value="screen">Écran</option>
+              <option value="darken">Assombrir</option>
+              <option value="lighten">Éclaircir</option>
+            </select></label
+          >
+          <button id="lockLayer" data-i="lock">Verrouiller</button>
+          <button id="lockAlpha">Verrouiller la transparence</button>
+          <hr />
+          <h2>Masque</h2>
+          <button id="mask">Modifier le masque</button
+          ><button id="removeMask">Retirer le masque</button>
+          <p id="maskTip" hidden>
+            Crayon pour masquer, gomme pour révéler. Cliquez à nouveau pour
+            terminer.
+          </p>
+          <hr />
+          <h2>Sélection multiple</h2>
+          <p>
+            Cochez les calques à associer au calque actif. Glissez une ligne
+            pour la déplacer.
+          </p>
+          <div class="commands">
+            <button id="groupLayers">Grouper</button
+            ><button id="ungroup">Dissocier</button>
+            <button id="groupEye">Visibilité du groupe</button
+            ><button id="merge">Fusionner</button>
+          </div>
+        </section>
+        <section id="scenePane" hidden>
+          <h2>Vue</h2>
+          <div id="angles" class="commands"></div>
+          <label><input type="checkbox" id="spin" />Rotation automatique</label>
+          <label
+            >Éclairage<select id="lighting">
+              <option value="studio">Studio</option>
+              <option value="sunset">Crépuscule</option>
+              <option value="ice">Polaire</option>
+            </select></label
+          >
+          <label
+            >Luminosité<input
+              id="power"
+              type="range"
+              min="10"
+              max="200"
+              value="100"
+          /></label>
+          <hr />
+          <h2>Animation</h2>
+          <select id="animation" aria-label="Animation"></select>
+          <label><input id="playing" type="checkbox" />Lecture</label>
+          <hr />
+          <h2>Parties du corps</h2>
+          <div id="parts3d"></div>
+          <button id="showAll">Tout afficher</button>
+        </section>
+        <section id="prefsPane" hidden>
+          <h2>Atelier</h2>
+          <button id="library" data-i="book-open">Bibliothèque</button>
+          <button id="pin" data-i="plus">Ajouter à la bibliothèque</button>
+          <div class="commands">
+            <button id="versions">Versions</button
+            ><button id="history">Historique</button>
+          </div>
+          <button id="compare">Avant / après</button>
+          <button id="validate">Vérifier le skin</button>
+          <p id="validation" role="status"></p>
+          <hr />
+          <h2>Affichage</h2>
+          <button id="full" data-i="maximize">Plein écran</button>
+          <button id="swap">Inverser les panneaux</button>
+          <button id="restoreLayout">Réinitialiser la disposition</button>
+          <hr />
+          <h2>Raccourcis</h2>
+          <div id="bindingList"></div>
+          <button id="resetKeys">Réinitialiser les touches</button>
+        </section>
+      </aside>
       <section id="stage" class="solid">
         <div id="views">
           <div id="world"><canvas id="model"></canvas></div>
           <div id="paper">
             <div id="sheet">
-              <canvas id="atlas"></canvas><canvas id="guide"></canvas>
+              <canvas id="atlas"></canvas><canvas id="selection"></canvas
+              ><canvas id="guide"></canvas>
               <div id="pixels"></div>
               <div id="cursor" hidden></div>
             </div>
@@ -101,6 +360,7 @@
           ><button id="split" data-i="columns-2">Mixte</button
           ><button id="flat" data-i="grid-2x2">2D</button>
         </div>
+        <div id="compass"><div id="cube"></div></div>
         <div id="camera" class="seg">
           <button
             id="helmet"
@@ -130,6 +390,7 @@
         <div id="message" role="status">Chargement du personnage…</div>
       </section>
       <aside id="panel">
+        <div class="grip" id="panelGrip"></div>
         <div id="tabs">
           <label
             ><input
@@ -218,6 +479,28 @@
       <span id="status">Initialisation</span><span class="space"></span
       ><span id="coords"></span><i></i><span id="info"></span>
     </footer>
+    <dialog id="shelf">
+      <h2>
+        <span id="shelfTitle"></span
+        ><button id="shelfClose" data-i="x" title="Fermer"></button>
+      </h2>
+      <p id="noItems">Aucun élément</p>
+      <div id="cards"></div>
+    </dialog>
+    <dialog id="compareDialog">
+      <h2>
+        Avant / après<button
+          id="compareClose"
+          data-i="x"
+          title="Fermer"
+        ></button>
+      </h2>
+      <select id="compareStep" aria-label="Historique"></select>
+      <div id="comparison">
+        <img id="before" alt="" /><img id="after" alt="" />
+      </div>
+      <input type="range" id="wipe" aria-label="Avant / après" value="50" />
+    </dialog>
     <dialog id="renameDialog">
       <form method="dialog" id="renameForm">
         <h2>Renommer le calque</h2>

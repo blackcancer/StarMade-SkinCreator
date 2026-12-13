@@ -42,10 +42,26 @@ export async function fresh() {
   );
   return { stacks, name: t("Mon skin"), archive: "" };
 }
-export function encode(project) {
-  return JSON.stringify(project, (key, value) =>
-    key === "canvas" ? value.toDataURL() : value,
-  );
+// Stable field ordering keeps an undo/redo cycle byte-identical.
+export function encode({ stacks, name, archive }) {
+  return JSON.stringify({
+    stacks: stacks.map((layers) =>
+      layers.map((l) => ({
+        canvas: l.canvas.toDataURL(),
+        visible: l.visible,
+        opacity: l.opacity,
+        label: l.label,
+        mask: l.mask?.toDataURL(),
+        locked: l.locked,
+        alphaLock: l.alphaLock,
+        blend: l.blend,
+        group: l.group,
+        groupHidden: l.groupHidden,
+      })),
+    ),
+    name,
+    archive,
+  });
 }
 export async function decode(text) {
   const { name, archive, stacks } = JSON.parse(text);
@@ -61,21 +77,54 @@ export async function decode(text) {
       if (!stack.length || stack.length > 32)
         throw new InputError(t("Calques invalides"));
       return Promise.all(
-        stack.map(async ({ visible, opacity, canvas, label }) => {
-          if (
-            typeof visible !== "boolean" ||
-            !Number.isInteger(opacity) ||
-            opacity < 0 ||
-            opacity > 100
-          )
-            throw new InputError(t("Calque invalide"));
-          return {
-            canvas: await png(bytes(canvas), sizes[i]),
+        stack.map(
+          async ({
             visible,
             opacity,
-            label: typeof label === "string" ? label.slice(0, 40) : undefined,
-          };
-        }),
+            canvas,
+            label,
+            mask,
+            locked,
+            alphaLock,
+            blend,
+            group,
+            groupHidden,
+          }) => {
+            if (
+              typeof visible !== "boolean" ||
+              !Number.isInteger(opacity) ||
+              opacity < 0 ||
+              opacity > 100 ||
+              ![
+                undefined,
+                "source-over",
+                "lighter",
+                "multiply",
+                "overlay",
+                "screen",
+                "darken",
+                "lighten",
+              ].includes(blend) ||
+              ![locked, alphaLock, groupHidden].every(
+                (v) => v === undefined || typeof v === "boolean",
+              ) ||
+              !(group === undefined || Number.isSafeInteger(group))
+            )
+              throw new InputError(t("Calque invalide"));
+            return {
+              canvas: await png(bytes(canvas), sizes[i]),
+              visible,
+              opacity,
+              label: typeof label === "string" ? label.slice(0, 40) : undefined,
+              mask: mask && (await png(bytes(mask), sizes[i])),
+              locked,
+              alphaLock,
+              blend,
+              group,
+              groupHidden,
+            };
+          },
+        ),
       );
     }),
   );
@@ -106,4 +155,18 @@ export function pack(archive, maps) {
   if (!archive) return SkinDocument.create(payload).toBuffer();
   const doc = SkinDocument.fromBuffer(Buffer.from(archive, "base64"));
   return roles.reduce((d, r) => d.withTexture(r, payload[r]), doc).toBuffer();
+}
+
+// Validate the exact archive about to be downloaded, including every PNG
+// header. The decoder additionally checks the ZIP envelope, sizes and CRCs.
+export function validate(data, strict) {
+  const doc = SkinDocument.fromBuffer(data);
+  for (const [i, role] of roles.entries()) {
+    const png = doc.texture(role);
+    if (png.readUInt32BE(16) !== sizes[i] || png.readUInt32BE(20) !== sizes[i])
+      throw new InputError(t("Format invalide"));
+    if (strict && doc.textureInfo(role).name !== SKIN_TEXTURE_FILES[role])
+      throw new InputError(t("Format invalide"));
+  }
+  return doc.files.size - 4;
 }

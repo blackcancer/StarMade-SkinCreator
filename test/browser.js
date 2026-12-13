@@ -1,3 +1,6 @@
+import { workspace } from "./workspace.js";
+import { model } from "./model.js";
+import { advanced } from "./advanced.js";
 import { languages, messages } from "../src/strings.js";
 import { topics } from "../src/guide.js";
 import coverage from "istanbul-lib-coverage";
@@ -83,7 +86,14 @@ try {
     assert.match(await page.textContent("#instructions"), /PNG/);
     await page.keyboard.press("Escape");
   }
+  await page.selectOption("#locale", "en");
+  assert.match(await page.textContent("#paintPane"), /Show unused pixels/);
+  assert.match(await page.textContent("#maskTip"), /Pencil hides/);
+  assert.match(await page.textContent("#layersPane"), /Drag rows/);
+  await page.selectOption("#locale", "fr");
   await click("help");
+  await page.fill("#find", "bibliothèque");
+  assert.match(await page.textContent("#instructions"), /30 versions/);
   await page.fill("#find", "emissive");
   await click("try");
   assert.ok(await page.isVisible("#emit.on"));
@@ -325,11 +335,38 @@ try {
   await msg(/volumineux/);
   const full = JSON.parse(pristine);
   full.stacks[0] = Array(32).fill(full.stacks[0][0]);
+  full.stacks[1] = Array(32).fill(full.stacks[1][0]);
   await upload("full.skinproj", Buffer.from(JSON.stringify(full)));
+  await click("selectTab");
+  await click("marquee");
+  await page.locator("#atlas").click();
+  for (const id of ["duplicateArea", "makeEmission"]) {
+    await click(id);
+    await msg(/32/);
+  }
+  await click("deselect");
+  await click("paintTab");
+  await click("pen");
   await upload("excess.png", png);
   await msg(/32/);
   await click("new");
   await ready();
+  await advanced(page);
+  await page.evaluate(() => {
+    const native = HTMLCanvasElement.prototype.toDataURL;
+    HTMLCanvasElement.prototype.toDataURL = () => "bad";
+    document.getElementById("validate").click();
+    HTMLCanvasElement.prototype.toDataURL = native;
+  });
+  await msg(/Format invalide/);
+  await model(page);
+  await workspace(page);
+  assert.equal(
+    await page.evaluate(async () =>
+      (await import("/raster.js")).verifyRaster(),
+    ),
+    "raster checks passed",
+  );
   await page.evaluate(() => {
     for (let i = 0; i < 42; i++) {
       const name = document.querySelector("#name");
@@ -337,6 +374,12 @@ try {
       name.dispatchEvent(new Event("change"));
     }
   });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await click("studioToggle");
+  await click("sceneTab");
+  await click("studioToggle");
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await click("paintTab");
   await page.selectOption("#locale", "de");
   const total = coverage.createCoverageMap(
     await page.evaluate(() => window.__coverage__),
@@ -354,12 +397,17 @@ try {
   assert.equal(await page.inputValue("#name"), "Test 41");
   assert.ok(await page.isDisabled("#solid"));
   assert.equal(await page.inputValue("#locale"), "de");
+  await click("prefsTab");
+  await click("pin");
+  await page.waitForFunction(() =>
+    document.querySelector("#message").textContent.includes("Bibliothek"),
+  );
   total.merge(await page.evaluate(() => window.__coverage__));
   await page.evaluate(() => localStorage.setItem("skin-v1", "!"));
   await page.addInitScript(() => {
     const read = Storage.prototype.getItem;
     Storage.prototype.getItem = function (key) {
-      if (key === "skin-palette") return "broken";
+      if (key === "skin-palette" || key === "skin-layout") return "broken";
       if (key === "starmade-skincreator.locale") throw Error("blocked");
       return read.call(this, key);
     };
@@ -381,6 +429,22 @@ try {
   await msg(/Palette/);
   await value("name", "Test quota");
   assert.match(await page.textContent("#status"), /plein/);
+  await click("prefsTab");
+  await click("swap");
+  await msg(/indisponible/);
+  await page.evaluate(() => {
+    indexedDB.open = () => {
+      const req = {};
+      setTimeout(() => req.onerror(), 0);
+      return req;
+    };
+  });
+  await click("pin");
+  await page.waitForTimeout(100);
+  await msg(/indisponible/);
+  await click("versions");
+  await page.waitForSelector("#shelf", { state: "hidden" });
+  await msg(/indisponible/);
   total.merge(await page.evaluate(() => window.__coverage__));
   assert.deepEqual(errors, []);
   report(total.toJSON());
