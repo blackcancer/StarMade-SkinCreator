@@ -1,5 +1,5 @@
 import { studyRooms } from "./locations.js";
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { PNG } from "pngjs";
 import { BlockConfig, parseSmd3 } from "starmade-decoder";
 import { blockDefinitionFromConfig, segmentBlockPosition } from "starmade-3d";
@@ -30,7 +30,13 @@ export function blueprints(root) {
     return mesh;
   }
   function bake(path, origin) {
-    const dir = root + "/" + path + "/DATA/";
+    let dir = root + "/" + path + "/DATA/";
+    if (!existsSync(dir) && path.startsWith("blueprints/"))
+      dir =
+        root +
+        "/" +
+        path.replace("blueprints/", "blueprints-default/") +
+        "/DATA/";
     const cells = new Map();
     let lightCount = 0;
     for (const name of readdirSync(dir)

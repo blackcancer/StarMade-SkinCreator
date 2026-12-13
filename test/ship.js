@@ -18,7 +18,10 @@ export async function shipTests(page) {
   await click("openBlueprint");
   await (await chooser).setFiles([]);
   const source = readFileSync(
-    "/srv/StarMade/blueprints/Isanth Type-PNR-25-B/DATA/Isanth Type-PNR-25-B.0.0.0.smd3",
+    (process.env.STARMADE_DIR
+      ? process.env.STARMADE_DIR + "/blueprints-default"
+      : "/srv/StarMade/blueprints") +
+      "/Isanth Type-PNR-25-B/DATA/Isanth Type-PNR-25-B.0.0.0.smd3",
   );
   const entry = "My Ship/DATA/My Ship.0.0.0.smd3";
   const zip = (name, data) => createBlueprintZip(new Map([[name, data]]));

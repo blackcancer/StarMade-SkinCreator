@@ -1,39 +1,31 @@
 import { blueprints } from "./blueprints.js";
 import { resolve } from "node:path";
 import { build } from "esbuild";
-import {
-  writeFileSync,
-  cpSync,
-  copyFileSync,
-  readFileSync,
-  mkdirSync,
-} from "node:fs";
+import { writeFileSync, cpSync, readFileSync, mkdirSync } from "node:fs";
 import instrument from "istanbul-lib-instrument";
+import { character, cache } from "./packaging/site.js";
+const portable = process.argv.includes("--portable") && process.argv.at(-1);
 const testing = process.argv.includes("--coverage");
-const dir = testing ? ".tmp/site" : "dist";
-mkdirSync(dir + "/assets", { recursive: true });
-cpSync("public", dir, { recursive: true });
+const dir = portable
+  ? resolve(portable, "site")
+  : testing
+    ? ".tmp/site"
+    : "dist";
+const root = process.env.STARMADE_DIR || "/srv/StarMade";
 const base =
-  process.env.STARMADE_CHARACTER || "/srv/StarMade/data/models/character";
-for (const name of ["PlayerMdl", "AccHelmet"])
-  for (const ext of ["scene", "mesh.xml", "skeleton.xml", "material"])
-    copyFileSync(
-      base + "/" + name + "." + ext,
-      dir + "/assets/" + name + "." + ext,
-    );
-for (const name of ["playertex", "playerhelm"])
-  for (const ext of ["", "_em"])
-    copyFileSync(
-      base + "/" + name + ext + ".png",
-      dir + "/assets/" + name + ext + ".png",
-    );
-mkdirSync(".tmp", { recursive: true });
-writeFileSync(
-  ".tmp/blueprints.json",
-  JSON.stringify(
-    blueprints(process.env.STARMADE_DIR || resolve(base, "../../..")),
-  ),
-);
+  process.env.STARMADE_CHARACTER || resolve(root, "data/models/character");
+mkdirSync(dir, { recursive: true });
+cpSync("public", dir, { recursive: true });
+if (!portable) {
+  character(base, dir);
+  mkdirSync(".tmp", { recursive: true });
+  writeFileSync(
+    ".tmp/blueprints.json",
+    JSON.stringify(
+      blueprints(process.env.STARMADE_DIR || resolve(base, "../../..")),
+    ),
+  );
+}
 await build({
   entryPoints: testing
     ? { app: "src/app.js", raster: "test/raster.js" }
@@ -50,23 +42,38 @@ await build({
     "node:os": "./src/zip.js",
   },
   inject: ["./buffer.js"],
-  plugins: testing
+  plugins: portable
     ? [
         {
-          name: "coverage",
+          name: "local-game",
           setup(api) {
-            api.onLoad({ filter: /\.js$/ }, ({ path }) => {
-              if (path.startsWith(process.cwd() + "/src/"))
-                return {
-                  contents: instrument
-                    .createInstrumenter({ esModules: true })
-                    .instrumentSync(readFileSync(path, "utf8"), path),
-                };
-            });
+            api.onResolve({ filter: /blueprints\.json$/ }, () => ({
+              path: "blueprints",
+              namespace: "local-game",
+            }));
+            api.onLoad({ filter: /.*/, namespace: "local-game" }, () => ({
+              contents: "export default globalThis.__SKINCREATOR_LOCAL_ROOMS__",
+            }));
           },
         },
       ]
-    : [],
+    : testing
+      ? [
+          {
+            name: "coverage",
+            setup(api) {
+              api.onLoad({ filter: /\.js$/ }, ({ path }) => {
+                if (path.startsWith(process.cwd() + "/src/"))
+                  return {
+                    contents: instrument
+                      .createInstrumenter({ esModules: true })
+                      .instrumentSync(readFileSync(path, "utf8"), path),
+                  };
+              });
+            },
+          },
+        ]
+      : [],
 });
 await build({
   stdin: {
@@ -99,33 +106,41 @@ writeFileSync(
 );
 
 // Cache names follow actual asset digests, including same-version rebuilds.
-import { createHash } from "node:crypto";
-import { readdirSync, statSync } from "node:fs";
-const hash = createHash("sha256");
-const files = ["./"];
-for (const file of readdirSync(dir, { recursive: true }).sort()) {
-  if (
-    file === "worker.js" ||
-    file === "raster.js" ||
-    !statSync(dir + "/" + file).isFile()
-  )
-    continue;
-  files.push("./" + file);
-  hash.update(file).update(readFileSync(dir + "/" + file));
+if (portable) {
+  await build({
+    entryPoints: ["blueprints.js"],
+    format: "esm",
+    platform: "node",
+    bundle: true,
+    minify: true,
+    external: ["pngjs", "fast-xml-parser", "adm-zip"],
+    outfile: resolve(portable, "blueprints.js"),
+  });
+  await build({
+    stdin: {
+      contents:
+        'import {offline} from "./src/offline.js";offline(self,globalThis.__LOCAL_FILES__,globalThis.__LOCAL_HASH__)',
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    minify: true,
+    outfile: resolve(portable, "offline.js"),
+  });
+} else {
+  const source = readFileSync("src/offline.js", "utf8");
+  const { files, revision } = cache(dir, source);
+  await build({
+    stdin: {
+      contents:
+        'import {offline} from "./src/offline.js";offline(self,' +
+        JSON.stringify(files) +
+        ',"' +
+        revision +
+        '")',
+      resolveDir: process.cwd(),
+    },
+    bundle: true,
+    minify: true,
+    outfile: dir + "/worker.js",
+  });
 }
-const source = readFileSync("src/offline.js", "utf8");
-const revision = hash.update(source).digest("hex");
-await build({
-  stdin: {
-    contents:
-      'import {offline} from "./src/offline.js";offline(self,' +
-      JSON.stringify(files) +
-      ',"' +
-      revision +
-      '")',
-    resolveDir: process.cwd(),
-  },
-  bundle: true,
-  minify: true,
-  outfile: dir + "/worker.js",
-});

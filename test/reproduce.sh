@@ -6,7 +6,7 @@ mkdir -p .tmp
 work=$(mktemp -d "$root/.tmp/reproduce.XXXXXXXX")
 echo "Build directory: $work"
 mkdir "$work/node_modules"
-cp -R src public package.json build.js blueprints.js buffer.js locations.js "$work/"
+cp -R src public packaging package.json build.js blueprints.js buffer.js locations.js "$work/"
 for dep in node_modules/*; do
   case ${dep##*/} in
     starmade-3d|starmade-decoder|three-ogremax-loader) continue ;;

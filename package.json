@@ -17,7 +17,8 @@
     "test:performance": "npm run build && node test/performance.js",
     "test:endurance": "npm run build && node test/endurance.js",
     "test:update": "npm run build && node test/update.js",
-    "test:offline": "npm run build && node test/offline.js"
+    "test:offline": "npm run build && node test/offline.js",
+    "pack:release": "node packaging/pack.js"
   },
   "dependencies": {
     "buffer": "6.0.3",
@@ -38,5 +39,16 @@
     "prettier": "3.8.3",
     "starmade-3d": "file:../StarMade-3D",
     "vite": "7.3.8"
-  }
+  },
+  "description": "Build a local 3D and UV skin editor for StarMade from your game installation",
+  "author": "InitSysRev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/blackcancer/StarMade-SkinCreator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/blackcancer/StarMade-SkinCreator/issues"
+  },
+  "homepage": "https://github.com/blackcancer/StarMade-SkinCreator#readme"
 }

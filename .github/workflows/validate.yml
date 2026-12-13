@@ -1,0 +1,81 @@
+name: SkinCreator validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  editor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      STARMADE_DIR: ${{ github.workspace }}/fixtures
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          path: StarMade-SkinCreator
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: blackcancer/StarMade-Decoder
+          ref: 969aff69732b0b1c003b2ed5ce828e12cc772989
+          path: StarMade-Decoder
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: blackcancer/StarMade-3D
+          ref: cf572ca8800c483b772b758f10e754fb38941815
+          path: StarMade-3D
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: blackcancer/THREE.OgreMaxLoader
+          ref: 5f538b638090e1c2ab4158541ebc0c652a40763d
+          path: THREE.OgreMaxLoader
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: blackcancer/StarMade-NPCCreator
+          ref: e82df2e1b129543dd306e5105f81828e3f346e66
+          path: StarMade-NPCCreator
+          sparse-checkout: examples/projects
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '22.16.0'
+      - name: Build pinned SDKs
+        run: |
+          for sdk in StarMade-Decoder StarMade-3D; do
+            npm ci --prefix "$sdk" --ignore-scripts --no-audit --no-fund
+            npm run build --prefix "$sdk"
+          done
+      - name: Prepare editor and portable archives without game resources
+        working-directory: StarMade-SkinCreator
+        run: |
+          npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund
+          npm run pack:release
+          npx --no-install playwright install --with-deps chromium
+      - name: Verify the official reference archive and extract selected assets
+        working-directory: StarMade-SkinCreator
+        run: bash packaging/fixtures.sh
+      - name: Package installation, runtime audit and offline editing
+        working-directory: StarMade-SkinCreator
+        run: bash packaging/consume.sh
+      - name: Editor regression tests and 100% per-file coverage
+        working-directory: StarMade-SkinCreator
+        run: npm test
+      - name: Save coverage and verified archives
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: skincreator-release
+          if-no-files-found: error
+          path: |
+            StarMade-SkinCreator/coverage/coverage-summary.json
+            StarMade-SkinCreator/.tmp/packages/*.tgz
+            StarMade-SkinCreator/.tmp/packages/SHA256SUMS
+          include-hidden-files: true

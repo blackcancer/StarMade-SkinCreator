@@ -2,6 +2,23 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
+[![GitHub Actions](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml/badge.svg)](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml) · [Release](https://github.com/blackcancer/StarMade-SkinCreator/releases/tag/v1.0.0) · [npm](https://www.npmjs.com/package/starmade-skincreator)
+
+## Installation locale rapide
+
+Avec Node.js 22.16 ou plus récent et une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
+
+```sh
+npx --yes starmade-skincreator@1.0.0 "/chemin/vers/StarMade" skincreator-site
+npx --yes http-server -a 127.0.0.1 -p 8007 -c-1 skincreator-site
+```
+
+Ouvrez [l’éditeur local](http://127.0.0.1:8007/). Le premier programme lit les fichiers du jeu sans modifier l’installation. Il crée un site statique pour votre usage local. Pour changer d’installation, générez le site dans un autre dossier.
+
+Sur GitHub Packages, le nom est `@blackcancer/starmade-skincreator`. Après [configuration de npm pour GitHub Packages](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), utilisez `npm exec --package=@blackcancer/starmade-skincreator@1.0.0 -- starmade-skincreator "/chemin/vers/StarMade" skincreator-site`. Les deux paquets proposent la même commande. Les archives de la Release peuvent aussi être installées avec `npm install ./starmade-skincreator-1.0.0.tgz`.
+
+Projet communautaire indépendant. Le code d’InitSysRev est sous [licence MIT](LICENSE). StarMade et ses ressources appartiennent à leurs titulaires respectifs. Le jeu, ses maillages, ses textures et ses plans ne sont pas redistribués dans les paquets. Les composants tiers restent soumis à leurs propres licences, reprises dans `notices.txt`. Voir les [conditions de StarMade](https://star-made.org/terms/).
+
 ## Version 1.0.0
 
 La [note de livraison](reports/validation-1.0.md) détaille les contrôles effectués et les limites de qualification. En mode hors ligne, reconnectez-vous et fermez les onglets de l’éditeur après chargement de la mise à jour. Rouvrez l’éditeur pour activer la nouvelle version. Conservez une copie de vos créations au format `.skinproj` avant tout effacement des données du navigateur.
@@ -20,7 +37,7 @@ Pendant la lecture d’une animation à caméra fixe, SkinCreator réutilise l�
 - **Aide → Rapport technique** permet de choisir un sujet, relire les informations et télécharger un fichier JSON. Pour un retour utile, précisez le navigateur et l’appareil, les étapes, le résultat attendu et le résultat observé. Joignez le rapport si vous le souhaitez. Aucun envoi automatique. Le fichier porte un nom fixe et ne contient ni chemin, nom de projet, image, identifiant utilisateur, adresse réseau ou contenu de la bibliothèque.
 - La compression du ZIP des onglets ouverts utilise un Web Worker, y compris hors connexion. Si le navigateur empêche sa création, la compression se fait sur le thread principal.
 
-Le [rapport de validation](reports/validation-1.0.md) détaille les essais en partie, les différences de luminosité observées, les performances et les vérifications restantes avant la version stable.
+Le [rapport de validation](reports/validation-1.0.md) détaille les essais en partie, les différences de luminosité observées, les performances et les limites de qualification.
 
 ## Dessiner
 
@@ -135,7 +152,7 @@ Voir la [feuille de route vers la 1.0.0](reports/roadmap-1.0.md), les [54 améli
 
 ## Environnement
 
-Node ≥ 22.16 recommandé pour StarMade-3D, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). La compilation utilise aussi StarMade-3D 1.4.0 (dist compilé), uniquement côté Node pour préparer les faces des blocs. STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
+Node ≥ 22.16 recommandé pour StarMade-3D, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). La compilation utilise aussi StarMade-3D 1.4.0 (dist compilé), uniquement côté Node pour préparer les faces des blocs. STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. STARMADE_CHARACTER permet de remplacer le chemin data/models/character sous STARMADE_DIR. La racine par défaut est /srv/StarMade. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
@@ -204,3 +221,9 @@ Pour vérifier directement la version HTTPS sur le port 8007, lancer `node test/
 La recette native utilise Python 3, le pilote fourni par macOS et une copie de la version publiée. Elle ne requiert ni Node ni StarMade sur le Mac. Depuis la racine du dépôt, après [activation de WebDriver dans Safari](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver), la commande est `python3 -B test/safari.py --site chemin/vers/dist`. Elle vérifie la compilation puis sert le site uniquement sur la boucle locale. Le pilote doit annoncer Safari sur Mac. Le résultat est écrit dans `.tmp/webdriver-safari.json` après réussite des deux cycles.
 
 Le scénario charge une variante de Signal-12 au format historique, contrôle la migration, peint sur les deux vues, annule, rétablit, restaure, consulte l’aide et vérifie les deux formats. Il intercepte les données préparées pour le téléchargement avant la boîte de dialogue du système. Le deuxième cycle ouvre une URL inédite après arrêt du serveur local. La commande `node test/desktop.js webkit` couvre séparément le redémarrage du navigateur et les fichiers effectivement téléchargés dans WebKit Playwright.
+
+## Distribution
+
+Les révisions Git des SDK et du projet NPCCreator de référence sont fixées dans [la validation GitHub Actions](.github/workflows/validate.yml). Pour le développement, installez les quatre dépôts voisins sous les noms utilisés par le workflow. Compilez Decoder puis StarMade-3D avant l’installation de SkinCreator. La CI extrait les fichiers nécessaires de l’archive officielle vérifiée dans un répertoire temporaire.
+
+La racine npm reste privée pour éviter d’envoyer les dépendances locales. `npm run pack:release` produit les deux archives publiques et `SHA256SUMS` dans `.tmp/packages`. `STARMADE_DIR=/chemin/vers/StarMade bash packaging/consume.sh` installe chaque archive dans un dossier neuf, audite les dépendances et vérifie l’éditeur hors connexion. La publication sur GitHub Packages utilise l’archive vérifiée par son empreinte dans la Release. La publication npm utilise l’archive sans préfixe de la même Release.
