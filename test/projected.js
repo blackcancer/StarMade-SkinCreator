@@ -14,13 +14,27 @@ export async function projected(page) {
   await click("placeItem");
   await click("solid");
   // The left sleeve in the front view at full separation, in screen units.
-  const box = await page.locator("#model").boundingBox();
-  const x = Math.round(box.x + box.width / 2 + box.height * 0.184);
-  const y = Math.round(box.y + box.height * 0.47);
-  await page.mouse.move(x, y);
-  const match = /X (\d+)\s+Y (\d+)/.exec(await page.textContent("#coords"));
-  assert.ok(match, "Arm not found");
-  const point = { x, y, u: +match[1], v: +match[2] };
+  // Wait for the canvas to settle after switching views. Only the isolated
+  // arm can be hit. Keep the pick near the reference sleeve texel (47, 155).
+  const model = page.locator("#model");
+  await model.hover({ trial: true });
+  const box = await model.boundingBox();
+  let point;
+  search: for (const dy of [0, -0.02, 0.02, -0.04, 0.04]) {
+    for (const dx of [0, -0.01, 0.01, -0.02, 0.02, -0.03, 0.03]) {
+      const x = Math.round(box.x + box.width / 2 + box.height * (0.184 + dx));
+      const y = Math.round(box.y + box.height * (0.47 + dy));
+      await page.mouse.move(x, y);
+      const match = /X (\d+)\s+Y (\d+)/.exec(await page.textContent("#coords"));
+      if (!match) continue;
+      const u = +match[1], v = +match[2];
+      if (Math.abs(u - 47) <= 6 && Math.abs(v - 155) <= 6) {
+        point = { x, y, u, v };
+        break search;
+      }
+    }
+  }
+  assert.ok(point, "Arm not found in " + JSON.stringify(box));
   await page.mouse.click(point.x, point.y);
   await page.fill("#itemWidth", "20");
   await page.fill("#itemHeight", "20");
