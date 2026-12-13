@@ -84,7 +84,7 @@ export function workspace(tools, refresh, alert) {
     save();
   };
   $("restoreLayout").onclick = () => {
-    settings = { keys: settings.keys };
+    settings = { keys: settings.keys, cameras: settings.cameras };
     apply();
     save();
   };
@@ -139,5 +139,16 @@ export function workspace(tools, refresh, alert) {
   };
   apply();
   shortcuts();
-  return shortcuts;
+  return {
+    shortcuts,
+    cameras: {
+      get(slot) {
+        return settings.cameras?.[slot];
+      },
+      set(slot, value) {
+        settings.cameras = { ...settings.cameras, [slot]: value };
+        save();
+      },
+    },
+  };
 }

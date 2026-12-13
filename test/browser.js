@@ -1,3 +1,7 @@
+import { mapping } from "./mapping.js";
+import { interiors } from "./interiors.js";
+import { studio } from "./studio.js";
+import { regions } from "./regions.js";
 import { manual } from "./manual.js";
 import { controls } from "./controls.js";
 import { details } from "./details.js";
@@ -21,6 +25,7 @@ for (const row of [
   assert.ok(row.every((text) => text.trim()));
 }
 execFileSync("node", ["build.js", "--coverage"], { stdio: "inherit" });
+interiors();
 const server = await preview({
   build: { outDir: ".tmp/site" },
   preview: { host: "127.0.0.1", port: 0 },
@@ -74,7 +79,7 @@ try {
     assert.equal(await state(), initial);
     await page.keyboard.press("F1");
     assert.ok(await page.isVisible("#guideDialog"));
-    assert.equal(await page.locator("#topics button").count(), 27);
+    assert.equal(await page.locator("#topics button").count(), 30);
     await page.fill("#find", "UV");
     assert.match(await page.textContent("#heading"), /UV/);
     if (code === "fr") {
@@ -372,7 +377,10 @@ try {
   });
   await msg(/Format invalide/);
   await model(page);
+  await studio(page);
+  await mapping(page);
   await workspace(page);
+  await regions(page);
   assert.equal(
     await page.evaluate(async () =>
       (await import("/raster.js")).verifyRaster(),

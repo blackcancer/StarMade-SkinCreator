@@ -40,11 +40,17 @@ export async function fresh() {
       },
     ),
   );
-  return { stacks, name: t("Mon skin"), archive: "" };
+  return { stacks, name: t("Mon skin"), archive: "", areas: [] };
 }
 // Stable field ordering keeps an undo/redo cycle byte-identical.
-export function encode({ stacks, name, archive }) {
+export function encode({ stacks, name, archive, areas = [] }) {
   return JSON.stringify({
+    version: 2,
+    areas: areas.map(({ map, name, mask }) => ({
+      map,
+      name,
+      mask: mask.toDataURL(),
+    })),
     stacks: stacks.map((layers) =>
       layers.map((l) => ({
         canvas: l.canvas.toDataURL(),
@@ -64,7 +70,9 @@ export function encode({ stacks, name, archive }) {
   });
 }
 export async function decode(text) {
-  const { name, archive, stacks } = JSON.parse(text);
+  const { name, archive, stacks, version = 1, areas = [] } = JSON.parse(text);
+  if (![1, 2].includes(version) || !Array.isArray(areas) || areas.length > 64)
+    throw new InputError(t("Projet invalide"));
   if (
     typeof name !== "string" ||
     typeof archive !== "string" ||
@@ -128,7 +136,23 @@ export async function decode(text) {
       );
     }),
   );
-  return { stacks: loaded, name, archive };
+  const masks = await Promise.all(
+    areas.map(async ({ map, name, mask }) => {
+      if (
+        typeof name !== "string" ||
+        !Number.isInteger(map) ||
+        !sizes[map] ||
+        typeof mask !== "string"
+      )
+        throw new InputError(t("Projet invalide"));
+      return {
+        map,
+        name: name.slice(0, 40),
+        mask: await png(bytes(mask), sizes[map]),
+      };
+    }),
+  );
+  return { stacks: loaded, name, archive, areas: masks };
 }
 export async function openFile(file, project, index) {
   if (file.size > 24 * 1024 * 1024)
@@ -146,7 +170,12 @@ export async function openFile(file, project, index) {
       layer(await png(doc.texture(role), sizes[i])),
     ]),
   );
-  return { stacks, name, archive: Buffer.from(data).toString("base64") };
+  return {
+    stacks,
+    name,
+    areas: [],
+    archive: Buffer.from(data).toString("base64"),
+  };
 }
 export function pack(archive, maps) {
   const payload = Object.fromEntries(

@@ -32,6 +32,9 @@ const chapters = {
   layersTabButton: "Groupes, masques et fusion",
   emit: "",
   sceneTab: "Personnage",
+  isanth: "Soute · Isanth",
+  outpost: "Salle · Trade Outpost",
+  cameraSlot: "Caméra",
   toolsTab: "Bibliothèque et historique",
   prefsTab: "Paramètres",
   shortcuts: "Raccourcis",
@@ -228,7 +231,9 @@ export function installGuide(shortcuts) {
     }
     $("keys").hidden = id !== "shortcuts";
     const go = $("try");
-    const target = $(id);
+    const room = ["isanth", "outpost"].includes(id);
+    const scene = room || id === "cameraSlot";
+    const target = scene ? $("sceneTab") : $(id);
     go.textContent = t(
       { game: "Export pour le jeu", open: "Ouvrir", reset: "Recentrer (R)" }[
         id
@@ -250,6 +255,12 @@ export function installGuide(shortcuts) {
       }[id];
       if (pane) $(pane).click();
       target.click();
+      if (room) {
+        $("solid").click();
+        $("reset").click();
+        $("lighting").value = id;
+        $("lighting").onchange();
+      } else if (id === "cameraSlot") $("cameraSlot").focus();
     };
     $("manualReader").scrollTop = 0;
   }

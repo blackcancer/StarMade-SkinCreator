@@ -270,6 +270,12 @@
             Baguette</button
           ><button data-command="deselect" data-i="x" title="Désélectionner">
             Désélectionner</button
+          ><button
+            data-command="freeTransform"
+            title="Transformation libre"
+            data-i="scan"
+          >
+            Transformation libre</button
           ><button data-command="rotateArea" data-i="rotate-cw" title="↻ 90°">
             ↻ 90°</button
           ><button
@@ -616,6 +622,41 @@
             ><button id="deselect">Désélectionner</button>
           </div>
           <div id="wandTolerance"></div>
+          <div class="commands">
+            <button id="areaAll">Tout sélectionner</button
+            ><button id="invertArea">Inverser</button>
+          </div>
+          <label
+            >Épaisseur (px)<input
+              id="borderWidth"
+              type="number"
+              min="1"
+              max="32"
+              value="1"
+          /></label>
+          <div class="commands">
+            <button id="expandArea">Dilater</button
+            ><button id="shrinkArea">Éroder</button>
+            <button id="outlineInside">Contour intérieur</button
+            ><button id="outlineOutside">Contour extérieur</button>
+          </div>
+          <button id="freeTransform">Transformation libre</button>
+          <details>
+            <summary>Sélections nommées</summary>
+            <input
+              id="areaName"
+              placeholder="Nom de la sélection"
+              aria-label="Nom de la sélection"
+              maxlength="40"
+            />
+            <span hidden id="areaLimit">Maximum 64 sélections</span>
+            <button id="saveArea">Enregistrer</button>
+            <select id="savedAreas" aria-label="Sélections nommées"></select>
+            <div class="commands">
+              <button id="recallArea">Charger</button
+              ><button id="deleteArea">Supprimer</button>
+            </div>
+          </details>
           <p>La baguette utilise la tolérance de peinture.</p>
           <hr />
           <div class="commands">
@@ -706,6 +747,8 @@
               <option value="studio">Studio</option>
               <option value="sunset">Crépuscule</option>
               <option value="ice">Polaire</option>
+              <option value="isanth">Soute · Isanth</option>
+              <option value="outpost">Salle · Trade Outpost</option>
             </select></label
           >
           <label
@@ -721,9 +764,55 @@
           <select id="animation" aria-label="Animation"></select>
           <label><input id="playing" type="checkbox" />Lecture</label>
           <hr />
+          <div class="framebar">
+            <button id="previousFrame" title="Image précédente">−</button
+            ><input
+              id="timeline"
+              type="range"
+              min="0"
+              max="1"
+              value="0"
+              aria-label="Position de lecture"
+            /><button id="nextFrame" title="Image suivante">+</button>
+          </div>
+          <output id="frameNumber"></output>
           <h2>Parties du corps</h2>
           <div id="parts3d"></div>
           <button id="showAll">Tout afficher</button>
+          <select id="bodyArea" aria-label="Parties du corps"></select>
+          <button id="selectPart">Sélectionner les UV</button>
+          <label
+            >Vue éclatée<input
+              id="separation"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+          /></label>
+          <label
+            >Opacité 3D<input
+              id="ghost"
+              type="range"
+              min="5"
+              max="100"
+              value="100"
+          /></label>
+          <hr />
+          <h2>Caméra</h2>
+          <select id="cameraSlot" aria-label="Caméra">
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+          </select>
+          <div class="commands">
+            <button id="saveCamera">Enregistrer</button
+            ><button id="loadCamera">Charger</button>
+          </div>
+          <button id="present">Présentation</button>
+          <select id="renderAngle" aria-label="Angle de rendu">
+            <option value="current">Vue actuelle</option>
+          </select>
+          <button id="renderHD">Rendu PNG transparent</button>
         </section>
         <section id="prefsPane" hidden>
           <h2>Atelier</h2>
@@ -748,15 +837,22 @@
         </section>
       </aside>
       <section id="stage" class="solid">
+        <button id="stopPresent" title="Quitter la présentation">×</button>
         <div id="views">
           <div id="world"><canvas id="model"></canvas></div>
           <div id="paper">
             <div id="sheet">
               <canvas id="atlas"></canvas><canvas id="selection"></canvas
               ><canvas id="guide"></canvas>
-              <canvas id="pathPreview" hidden></canvas>
+              <canvas id="imprint" hidden style="pointer-events: none"></canvas
+              ><canvas id="pathPreview" hidden></canvas>
               <div id="pixels"></div>
               <div id="cursor" hidden></div>
+              <div id="transformBox" hidden>
+                <span id="turnHandle"></span><span id="scaleNW"></span
+                ><span id="scaleNE"></span><span id="scaleSW"></span
+                ><span id="scaleSE"></span>
+              </div>
             </div>
           </div>
         </div>
@@ -924,6 +1020,7 @@
     </main>
     <footer>
       <span id="status">Initialisation</span><span class="space"></span
+      ><span id="currentTool"></span><span id="regionSize"></span
       ><span id="coords"></span><i></i><span id="info"></span>
     </footer>
     <dialog id="shelf">

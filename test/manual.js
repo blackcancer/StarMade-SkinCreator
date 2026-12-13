@@ -36,7 +36,7 @@ export async function manual(page) {
     const titles = await page
       .locator("#topics button")
       .evaluateAll((els) => els.map((el) => el.dataset.topic));
-    assert.equal(titles.length, 27);
+    assert.equal(titles.length, 30);
     assert.deepEqual(titles.sort(), Object.keys(screens[lang]).sort());
     for (const key of titles) {
       const { labels, marks, width, height } = screens[lang][key];
@@ -127,5 +127,15 @@ export async function manual(page) {
   await page.locator(".fold").first().focus();
   await keys.press("F1");
   await $("close").click();
+  for (const id of ["isanth", "outpost", "cameraSlot"]) {
+    await keys.press("F1");
+    await page.locator('#topics [data-topic="' + id + '"]').click();
+    await $("try").click();
+    if (id === "cameraSlot")
+      assert.ok(await page.locator("#cameraSlot:focus").count());
+    else assert.equal(await $("lighting").inputValue(), id);
+  }
+  await $("lighting").selectOption("studio");
+  await $("paintTab").click();
   assert.equal(await unchanged(), initial);
 }

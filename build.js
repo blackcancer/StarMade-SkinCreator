@@ -1,3 +1,5 @@
+import { blueprints } from "./blueprints.js";
+import { resolve } from "node:path";
 import { build } from "esbuild";
 import {
   writeFileSync,
@@ -25,6 +27,13 @@ for (const name of ["playertex", "playerhelm"])
       base + "/" + name + ext + ".png",
       dir + "/assets/" + name + ext + ".png",
     );
+mkdirSync(".tmp", { recursive: true });
+writeFileSync(
+  ".tmp/blueprints.json",
+  JSON.stringify(
+    blueprints(process.env.STARMADE_DIR || resolve(base, "../../..")),
+  ),
+);
 await build({
   entryPoints: testing
     ? { app: "src/app.js", raster: "test/raster.js" }
@@ -61,6 +70,7 @@ await build({
 });
 const licenses = [
   "three",
+  "starmade-3d",
   "three-ogremax-loader",
   "starmade-decoder",
   "fflate",

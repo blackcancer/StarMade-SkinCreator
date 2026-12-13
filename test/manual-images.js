@@ -27,61 +27,68 @@ try {
     const click = (id) =>
       page.evaluate((id) => document.getElementById(id).click(), id);
     const shot = async (id, labels, ...selectors) => {
-      const { clip, marks } = await page.evaluate((selectors) => {
-        const rects = selectors.map((selector) => {
-          const el = document.querySelector(selector);
+      const { clip, marks } = await page.evaluate(
+        ({ selectors, id }) => {
+          const rects = selectors.map((selector) => {
+            const el = document.querySelector(selector);
 
-          const rect = el.getBoundingClientRect();
-          if (!rect.width || !rect.height) throw Error(selector);
-          return rect;
-        });
-        const panel = document.querySelector(selectors[0]).closest("aside");
-        const bounds = panel?.getBoundingClientRect();
-        const stage = document.getElementById("stage").getBoundingClientRect();
-        const menu = document
-          .querySelector(selectors[0])
-          .closest("#ribbon,nav")
-          ?.getBoundingClientRect();
-        const path = selectors[0] === "#finishPath";
-        const gutter = menu ? 5 : path ? 110 : 46;
-        const left =
-          bounds?.left ??
-          Math.max(
-            0,
-            Math.floor(Math.min(...rects.map((r) => r.left))) - gutter,
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) throw Error(selector);
+            return rect;
+          });
+          const panel = document.querySelector(selectors[0]).closest("aside");
+          const bounds = panel?.getBoundingClientRect();
+          const stage = document
+            .getElementById("stage")
+            .getBoundingClientRect();
+          const menu = document
+            .querySelector(selectors[0])
+            .closest("#ribbon,nav")
+            ?.getBoundingClientRect();
+          const path = selectors[0] === "#finishPath";
+          const gutter = menu ? 5 : path ? 110 : 46;
+          const left =
+            bounds?.left ??
+            Math.max(
+              0,
+              Math.floor(Math.min(...rects.map((r) => r.left))) - gutter,
+            );
+          const top = Math.max(
+            menu?.top ?? bounds?.top ?? 0,
+            Math.floor(Math.min(...rects.map((r) => r.top))) -
+              (path ? 275 : 28),
           );
-        const top = Math.max(
-          menu?.top ?? bounds?.top ?? 0,
-          Math.floor(Math.min(...rects.map((r) => r.top))) - (path ? 275 : 28),
-        );
-        const right =
-          panel?.id === "tools"
-            ? document.querySelector("#studio").getBoundingClientRect().right
-            : (bounds?.right ??
-              Math.min(
-                innerWidth,
-                Math.ceil(Math.max(...rects.map((r) => r.right))) + gutter,
-              ));
-        const bottom = Math.min(
-          menu?.bottom ?? stage.bottom,
-          Math.ceil(Math.max(...rects.map((r) => r.bottom))) + 22,
-        );
-        const clip =
-          selectors[0] === "#model"
-            ? {
-                x: stage.x,
-                y: stage.y,
-                width: stage.width,
-                height: stage.height,
-              }
-            : { x: left, y: top, width: right - left, height: bottom - top };
-        return {
-          clip,
-          marks: rects.map((r) =>
-            [r.x - clip.x, r.y - clip.y, r.width, r.height].map(Math.round),
-          ),
-        };
-      }, selectors);
+          const right =
+            panel?.id === "tools"
+              ? document.querySelector("#studio").getBoundingClientRect().right
+              : (bounds?.right ??
+                Math.min(
+                  innerWidth,
+                  Math.ceil(Math.max(...rects.map((r) => r.right))) + gutter,
+                ));
+          const bottom = Math.min(
+            menu?.bottom ?? stage.bottom,
+            Math.ceil(Math.max(...rects.map((r) => r.bottom))) + 22,
+          );
+          const clip =
+            selectors[0] === "#model" ||
+            (selectors[0] === "#light" && id !== "reset")
+              ? {
+                  x: stage.x,
+                  y: stage.y,
+                  width: stage.width,
+                  height: stage.height,
+                }
+              : { x: left, y: top, width: right - left, height: bottom - top };
+          return {
+            clip,
+            marks: rects.map((r) =>
+              [r.x - clip.x, r.y - clip.y, r.width, r.height].map(Math.round),
+            ),
+          };
+        },
+        { selectors, id },
+      );
       await page.screenshot({ path: dir + "/" + id + ".png", clip });
       screens[lang][id] = {
         width: clip.width,
@@ -159,6 +166,18 @@ try {
       "Éclairage|Parties du corps",
       "#lighting",
       "#parts3d",
+    );
+    for (const id of ["isanth", "outpost"]) {
+      await page.selectOption("#lighting", id);
+      await shot(id, "Éclairage de nuit|Recentrer", "#light", "#reset");
+    }
+    await page.selectOption("#lighting", "studio");
+    await page.locator("#renderHD").scrollIntoViewIfNeeded();
+    await shot(
+      "cameraSlot",
+      "Caméra|Rendu PNG transparent",
+      "#cameraSlot",
+      "#renderHD",
     );
     await click("toolsTab");
     await shot(

@@ -1,3 +1,5 @@
+import { articulated } from "./pose.js";
+import { environment } from "./environment.js";
 import { anatomy, regions } from "./anatomy.js";
 import * as T from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -47,7 +49,7 @@ export async function sceneView(canvas, maps) {
         const mixer = new T.AnimationMixer(node);
         mixer.clipAction(idle).play();
         mixer.update(0);
-        mixers.push({ mixer, node });
+        mixers.push({ mixer, node, action: mixer.clipAction(idle) });
       }
     });
     group.add(part);
@@ -58,6 +60,7 @@ export async function sceneView(canvas, maps) {
     h = box.max.y - box.min.y;
   group.position.sub(box.getCenter(new T.Vector3()));
   const uv = meshes.map((list, i) => anatomy(list, i, maps[2 * i].width));
+  const pose = articulated(meshes.flat(), h);
   const visible = regions.map(() => true);
   const head = meshes[0][0].skeleton.bones.find((b) => b.name === "PlSkelHead");
   head.attach(parts[1]);
@@ -67,6 +70,9 @@ export async function sceneView(canvas, maps) {
   key.position.set(3, 5, 4);
   rim.position.set(-4, 3, -4);
   scene.add(sky, key, rim);
+  const rings = new T.Group();
+  camera.layers.enable(1);
+  scene.add(rings);
   for (const radius of [0.295, 0.32]) {
     const ring = new T.Mesh(
       new T.RingGeometry(h * radius, h * (radius + 0.0016), 100),
@@ -79,7 +85,8 @@ export async function sceneView(canvas, maps) {
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = -h * 0.5;
-    scene.add(ring);
+    ring.layers.set(1);
+    rings.add(ring);
   }
   const controls = new OrbitControls(camera, canvas);
   controls.zoomToCursor = true;
@@ -88,7 +95,9 @@ export async function sceneView(canvas, maps) {
   controls.mouseButtons.LEFT = null;
   controls.mouseButtons.RIGHT = T.MOUSE.ROTATE;
   controls.touches.ONE = null;
+  const backdrop = environment(scene, h, renderer, camera, rings);
   function render() {
+    backdrop.clip();
     renderer.render(scene, camera);
   }
   controls.addEventListener("change", render);
@@ -101,8 +110,11 @@ export async function sceneView(canvas, maps) {
     render();
   }
   new ResizeObserver(resize).observe(canvas);
+  let spread = 0;
   function reset() {
-    camera.position.set(h * 0.73, h * 0.22, h * 2.16);
+    camera.position
+      .set(h * 0.73, h * 0.22, h * 2.16)
+      .multiplyScalar(1 + 0.56 * spread);
     controls.target.set(0, 0, 0);
     controls.update();
     resize();
@@ -118,9 +130,16 @@ export async function sceneView(canvas, maps) {
     active = meshes.flat().filter((m) => m.visible);
     render();
   }
+  const fps = 30;
+  let onFrame;
   function updatePose(dt) {
     for (const { mixer } of mixers) mixer.update(dt);
     for (const m of active) m.boundingSphere = null;
+    const action = mixers[0].action;
+    onFrame(
+      Math.floor(action.time * fps),
+      Math.ceil(action.getClip().duration * fps) - 1,
+    );
     render();
   }
   function tick(now) {
@@ -140,35 +159,101 @@ export async function sceneView(canvas, maps) {
     }
   }
   function playClip(name) {
-    for (const { mixer, node } of mixers) {
+    for (const item of mixers) {
+      const { mixer, node } = item;
       mixer.stopAllAction();
       if (name)
-        mixer.clipAction(node.animations.find((a) => a.name === name)).play();
+        item.action = mixer
+          .clipAction(node.animations.find((a) => a.name === name))
+          .play();
     }
     updatePose(0);
   }
+
   function lighting(preset, brightness) {
+    const inside = backdrop.show(preset, brightness);
     const [top, side, back] = {
       studio: [0xe4f2ff, 0xfff8ef, 0x64baff],
       sunset: [0xffaf7b, 0xff8745, 0xaa65ff],
       ice: [0x60baff, 0x99deff, 0x42ffdb],
+      isanth: [0x7796e4, 0xc3e6ff, 0x167bff],
+      outpost: [0xcbadcb, 0xffcb89, 0xe86942],
     }[preset];
     sky.color.setHex(top);
     key.color.setHex(side);
     rim.color.setHex(back);
-    sky.intensity = 1.9 * brightness;
-    key.intensity = 2.2 * brightness;
-    rim.intensity = 2.8 * brightness;
+    sky.intensity = (inside ? 0.62 : 1.9) * brightness;
+    key.intensity = (inside ? 0.25 : 2.2) * brightness;
+    rim.intensity = (inside ? 0.18 : 2.8) * brightness;
     render();
   }
   return {
     reset,
+    focus(area) {
+      pose.focus(area, camera, controls);
+    },
+    separate(amount) {
+      camera.position
+        .sub(controls.target)
+        .multiplyScalar((1 + 0.56 * amount) / (1 + 0.56 * spread))
+        .add(controls.target);
+      spread = amount;
+      pose.separate(amount);
+      controls.update();
+      render();
+    },
+    opacity(alpha) {
+      for (const m of meshes.flat()) {
+        m.material.transparent = alpha < 1;
+        m.material.opacity = alpha;
+        m.material.needsUpdate = true;
+      }
+      render();
+    },
+    imprint(id, overlay) {
+      const texture = textures[id];
+      texture.image = overlay;
+      texture.needsUpdate = true;
+      render();
+    },
     uv,
     visible,
     sync,
     lighting,
     playback,
     playClip,
+    timeline(callback) {
+      onFrame = callback;
+      updatePose(0);
+    },
+    seek(frame) {
+      for (const { action } of mixers) action.time = frame / fps;
+      updatePose(0);
+    },
+    renderHD(direction, callback) {
+      const snapshot = camera.clone(),
+        bg = scene.background,
+        ratio = renderer.getPixelRatio();
+      snapshot.layers.set(0);
+      if (direction) {
+        snapshot.position
+          .fromArray(direction)
+          .normalize()
+          .multiplyScalar(2.25 * h);
+        snapshot.lookAt(0, 0, 0);
+      }
+      snapshot.aspect = 1;
+      snapshot.updateProjectionMatrix();
+      try {
+        scene.background = null;
+        renderer.setSize(2048 / ratio, 2048 / ratio, false);
+        renderer.render(scene, snapshot);
+        canvas.toBlob(callback);
+      } finally {
+        scene.background = bg;
+        resize();
+      }
+    },
     animations: mixers[0].node.animations.map((a) => a.name),
     orient(direction) {
       const distance = controls.getDistance();

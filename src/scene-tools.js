@@ -11,7 +11,7 @@ const directions = [
   [0, -1, 0.0001],
 ];
 const $ = (id) => document.getElementById(id);
-export function sceneTools(view) {
+export function sceneTools(view, cameras, download) {
   const playing = $("playing"),
     animation = $("animation"),
     spin = $("spin");
@@ -22,6 +22,66 @@ export function sceneTools(view) {
       input.classList.toggle("on", input.checked);
     view.playback(playing.checked, spin.checked);
   };
+  const timeline = $("timeline");
+  view.timeline((frame, end) => {
+    timeline.max = end;
+    timeline.value = frame;
+    timeline.style.setProperty("--progress", (100 * frame) / end + "%");
+    $("frameNumber").textContent = frame + " / " + end + " · 30 fps";
+    for (const id of ["timeline", "previousFrame", "nextFrame"])
+      $(id).disabled = $("pose").classList.contains("on");
+  });
+  timeline.oninput = () => {
+    playing.checked = false;
+    run();
+    view.seek(+timeline.value);
+  };
+  for (const [id, delta] of [
+    ["previousFrame", -1],
+    ["nextFrame", 1],
+  ])
+    $(id).onclick = () => {
+      timeline.value = +timeline.value + delta;
+      timeline.oninput();
+    };
+  const slot = $("cameraSlot");
+  slot.onchange = () => ($("loadCamera").disabled = !cameras.get(slot.value));
+  slot.onchange();
+  $("saveCamera").onclick = () => {
+    cameras.set(slot.value, [
+      view.camera.position.toArray(),
+      view.controls.target.toArray(),
+    ]);
+    slot.onchange();
+  };
+  $("loadCamera").onclick = () => {
+    spin.checked = false;
+    run();
+    const [eye, target] = cameras.get(slot.value);
+    view.camera.position.fromArray(eye);
+    view.controls.target.fromArray(target);
+    view.controls.update();
+  };
+  $("present").onclick = () => {
+    const spinning = spin.checked,
+      mode = $("stage").className;
+    $("solid").click();
+    document.body.classList.add("presenting");
+    spin.checked = true;
+    run();
+    $("stopPresent").focus();
+    $("stopPresent").onclick = () => {
+      document.body.classList.remove("presenting");
+      spin.checked = spinning;
+      run();
+      $(mode).click();
+      $("present").focus();
+    };
+  };
+  $("renderHD").onclick = () =>
+    view.renderHD(directions[$("renderAngle").value], (blob) =>
+      download(blob, "-2048.png"),
+    );
   spin.onchange = run;
   playing.onchange = () => {
     if ($("pose").classList.contains("on")) animation.onchange();
@@ -63,7 +123,10 @@ export function sceneTools(view) {
     parent.append(el);
     return el;
   }
+  $("separation").oninput = () => view.separate($("separation").value / 100);
+  $("ghost").oninput = () => view.opacity($("ghost").value / 100);
   regions.forEach((_, i) => {
+    $("bodyArea").add(new Option("", i));
     const row = document.createElement("div");
     $("parts3d").append(row);
     add(row, "hide" + i, () => {
@@ -92,6 +155,7 @@ export function sceneTools(view) {
   view.controls.addEventListener("change", turn);
   turn();
   directions.forEach((direction, i) => {
+    $("renderAngle").add(new Option("", i));
     const orient = () => {
       spin.checked = false;
       run();
@@ -102,11 +166,13 @@ export function sceneTools(view) {
   });
   return () => {
     faces.forEach((label, i) => {
+      $("renderAngle").options[i + 1].textContent = t(label);
       $("face" + i).textContent = t(label);
       $("cube" + i).title = t(label);
       $("cube" + i).textContent = t(label);
     });
     regions.forEach((label, i) => {
+      $("bodyArea").options[i].textContent = t(label);
       $("hide" + i).textContent = t(label);
       $("solo" + i).textContent = t("Isoler");
     });

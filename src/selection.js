@@ -1,4 +1,4 @@
-import { surface, clone, context, region, constrain } from "./paint.js";
+import { surface, clone, context, constrain } from "./paint.js";
 
 export function selectionPath(n, tool, start) {
   const path = new Path2D();
@@ -62,8 +62,15 @@ function transform(source, size, box, op, params) {
   return result;
 }
 export function selectionEditor(overlay, update) {
-  let mask, clipboard;
+  let mask, clipboard, area;
   const controls = [
+    "freeTransform",
+    "expandArea",
+    "shrinkArea",
+    "saveArea",
+    "outlineInside",
+    "outlineOutside",
+    "invertArea",
     "copyArea",
     "cutArea",
     "duplicateArea",
@@ -78,7 +85,7 @@ export function selectionEditor(overlay, update) {
   function set(next) {
     mask = next;
     overlay.width = overlay.height = next?.width || 1;
-    const area = next && bounds(next);
+    area = next && bounds(next);
     if (area) {
       const c = context(overlay);
       c.drawImage(next, 0, 0);
@@ -95,6 +102,11 @@ export function selectionEditor(overlay, update) {
         area.height - 1,
       );
     } else mask = null;
+    document.getElementById("regionSize").textContent = area
+      ? area.width + " × " + area.height
+      : "";
+    if (!area) document.getElementById("freeTransform").classList.remove("on");
+    overlay.dispatchEvent(new Event("selectionchange"));
     for (const key of controls) document.getElementById(key).disabled = !mask;
     document.getElementById("pasteArea").disabled = !clipboard;
   }
@@ -102,9 +114,8 @@ export function selectionEditor(overlay, update) {
   return {
     set,
     get: () => mask,
-    wand(canvas, p, tolerance) {
-      set(region(canvas, p, tolerance, false));
-    },
+    area: () => area,
+
     operate(op, canvas, params) {
       const n = canvas.width,
         base = clone(canvas),

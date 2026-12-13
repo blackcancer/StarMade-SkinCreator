@@ -27,7 +27,9 @@
     "istanbul-lib-report": "3.0.1",
     "istanbul-reports": "3.2.0",
     "playwright": "1.63.0",
+    "pngjs": "^7.0.0",
     "prettier": "3.8.3",
+    "starmade-3d": "file:../StarMade-3D",
     "vite": "7.3.8"
   }
 }

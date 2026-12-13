@@ -139,8 +139,8 @@ export const screens = {
       width: 226,
       height: 282,
       marks: [
-        [115, 28, 98, 32],
-        [12, 227, 201, 32],
+        [115, 29, 98, 32],
+        [12, 228, 201, 32],
       ],
       labels: ["Miroir X", "Déplacer"],
     },
@@ -155,12 +155,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 546,
+      height: 606,
       marks: [
-        [114, 28, 99, 32],
-        [12, 272, 201, 252],
+        [80, 28, 133, 32],
+        [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,
@@ -400,12 +427,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 546,
+      height: 606,
       marks: [
-        [139, 28, 74, 32],
-        [12, 272, 201, 252],
+        [80, 28, 133, 32],
+        [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,
@@ -645,12 +699,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 546,
+      height: 606,
       marks: [
-        [125, 28, 88, 32],
-        [12, 272, 201, 252],
+        [80, 28, 133, 32],
+        [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,
@@ -890,12 +971,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 546,
+      height: 606,
       marks: [
-        [122, 28, 91, 32],
-        [12, 272, 201, 252],
+        [87, 28, 126, 32],
+        [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,
@@ -1119,8 +1227,8 @@ export const screens = {
       width: 226,
       height: 282,
       marks: [
-        [115, 28, 98, 32],
-        [12, 227, 201, 32],
+        [115, 29, 98, 32],
+        [12, 228, 201, 32],
       ],
       labels: ["Miroir X", "Déplacer"],
     },
@@ -1135,12 +1243,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 546,
+      height: 606,
       marks: [
-        [117, 28, 96, 32],
-        [12, 272, 201, 252],
+        [80, 28, 133, 32],
+        [12, 332, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,
@@ -1380,12 +1515,39 @@ export const screens = {
     },
     sceneTab: {
       width: 226,
-      height: 552,
+      height: 612,
       marks: [
-        [133, 28, 80, 32],
-        [12, 278, 201, 252],
+        [80, 28, 133, 32],
+        [12, 338, 201, 252],
       ],
       labels: ["Éclairage", "Parties du corps"],
+    },
+    isanth: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    outpost: {
+      width: 980,
+      height: 942,
+      marks: [
+        [927, 85, 36, 31],
+        [927, 119, 36, 31],
+      ],
+      labels: ["Éclairage de nuit", "Recentrer"],
+    },
+    cameraSlot: {
+      width: 226,
+      height: 210,
+      marks: [
+        [12, 28, 201, 32],
+        [12, 166, 201, 32],
+      ],
+      labels: ["Caméra", "Rendu PNG transparent"],
     },
     toolsTab: {
       width: 226,

@@ -11,7 +11,33 @@ export async function model(page) {
   await click("pen");
   await click("sceneTab");
   const shot = () => page.locator("#model").screenshot();
+  await page.mouse.move(0, 0);
+  await $("lighting").selectOption("studio");
+  const render = () =>
+    page.evaluate(() => {
+      document.querySelector("#power").dispatchEvent(new Event("input"));
+      return document.querySelector("#model").toDataURL();
+    });
+  const studio = await render();
   const base = await shot();
+  const unchanged = await page.evaluate(() => localStorage.getItem("skin-v1"));
+  const environments = new Set([base.toString("base64")]);
+  for (const name of ["outpost", "isanth"]) {
+    await $("lighting").selectOption(name);
+    await $("model").screenshot({ path: ".tmp/" + name + ".png" });
+    environments.add((await shot()).toString("base64"));
+    await click("light");
+    assert.ok(!environments.has((await shot()).toString("base64")));
+    await click("light");
+  }
+  assert.equal(environments.size, 3);
+  await $("lighting").selectOption("studio");
+  await page.mouse.move(0, 0);
+  assert.ok((await render()) === studio, "Studio framebuffer restored");
+  assert.equal(
+    await page.evaluate(() => localStorage.getItem("skin-v1")),
+    unchanged,
+  );
   await click("hide0");
   assert.notDeepEqual(await shot(), base);
   await click("hide0");

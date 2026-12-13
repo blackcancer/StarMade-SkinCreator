@@ -44,7 +44,15 @@ Glissez les lignes pour réordonner les calques. Cochez les lignes à associer a
 
 Le verrou du calque protège le dessin. Le verrou alpha conserve la transparence. Choisissez un mode de fusion ou utilisez **Modifier le masque** sur une sélection. Sans sélection, le masque commence entièrement visible. Le crayon masque les pixels, la gomme les révèle. Cliquez à nouveau pour quitter le masque. Les données de calques, groupes et masques sont conservées dans le projet .skinproj.
 
+Maj ajoute une zone et Alt la soustrait. Ctrl+A sélectionne tout, Ctrl+I inverse la sélection et Ctrl+D la retire. Réglez la marge pour agrandir, réduire ou tracer un contour. En transformation libre, tirez un coin pour redimensionner ou la poignée supérieure pour tourner. Maj conserve les proportions ou impose des pas de 15°. Échap annule le geste. Le projet v2 conserve jusqu’à 64 sélections nommées réparties sur les quatre textures et importe aussi les projets sans version. Alt + clic sur un œil isole le calque et rétablit les visibilités précédentes au second clic.
+
 ### Personnage
+
+Avec la main, double-cliquez sur un membre pour le cadrer. Sélectionnez ses UV, écartez les membres ou diminuez leur opacité. Survolez la texture et le modèle dans la vue mixte pour voir l’empreinte sur les deux surfaces. La symétrie affiche aussi le second point en 3D.
+
+Dans **Personnage → Éclairage**, essayez la soute de l’Isanth ou la salle de Trade Outpost devant le comptoir. Ces extraits des blueprints utilisent les textures du jeu et les six lampes proches du personnage. Les accessoires, les matériaux et la diffusion de la lumière sont approximatifs. Les murs proches de la caméra sont coupés pour dégager la vue.
+
+La barre de lecture avance par pas de 1/30 s. Trois emplacements locaux conservent les cadrages. **Présentation** lance une rotation sans panneaux, Échap restaure la vue. Le PNG transparent de 2 048 × 2 048 conserve l’éclairage et la pose en masquant le décor.
 
 Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des trois éclairages et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
 
@@ -58,7 +66,7 @@ Voir la [recette détaillée des 40 améliorations](reports/qol.md) et les [rés
 
 ## Environnement
 
-Node 20.20.2, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
+Node ≥ 22.16 recommandé pour StarMade-3D, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). La compilation utilise aussi StarMade-3D 1.4.0 (dist compilé), uniquement côté Node pour préparer les faces des blocs. STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. Le chemin STARMADE_CHARACTER pointe par défaut sur /srv/StarMade/data/models/character. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
@@ -82,7 +90,7 @@ La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul
 
 Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
 
-- **Aide → Guide de SkinCreator** ouvre les 27 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
+- **Aide → Guide de SkinCreator** ouvre les 30 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
 - **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
 - Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
 - **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.

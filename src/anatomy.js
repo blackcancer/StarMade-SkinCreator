@@ -88,6 +88,7 @@ function edges(faces) {
 }
 export function anatomy(meshes, part, size) {
   const faces = [],
+    zones = new Map(),
     mask = surface(size),
     brush = context(mask);
   const chunks = meshes.map((mesh) => {
@@ -105,6 +106,8 @@ export function anatomy(meshes, part, size) {
       const triangle = new Triangle(...points);
       const area = part ? 6 : dominant(mesh, ids);
       const f = { tex, points, triangle, area, ids, adjacent: new Map() };
+      if (!zones.has(area)) zones.set(area, context(surface(size)));
+      const partMask = zones.get(area);
       faces.push(f);
       triangles.push(f);
       // Sample at pixel centres so shared edges between triangles stay covered.
@@ -120,8 +123,10 @@ export function anatomy(meshes, part, size) {
             cross(b, c, x + 0.5, y + 0.5),
             cross(c, a, x + 0.5, y + 0.5),
           ];
-          if (Math.min(...tests) >= 0 || Math.max(...tests) <= 0)
+          if (Math.min(...tests) >= 0 || Math.max(...tests) <= 0) {
             brush.fillRect(x, y, 1, 1);
+            partMask.fillRect(x, y, 1, 1);
+          }
         }
     }
     mesh.userData.faces = triangles;
@@ -145,6 +150,7 @@ export function anatomy(meshes, part, size) {
   }
   return {
     mask,
+    zone: (id) => zones.get(id).canvas,
     show(visible) {
       for (const { mesh, triangles } of chunks) {
         const keep = triangles.filter((f) => visible[f.area]);

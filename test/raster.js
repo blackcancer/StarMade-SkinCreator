@@ -153,6 +153,30 @@ export async function verifyRaster() {
   };
   const saved = encode(doc);
   check(encode(await decode(saved)) === saved, "Project round trip");
+  const legacy = JSON.parse(saved);
+  delete legacy.version;
+  delete legacy.areas;
+  check(
+    encode(await decode(JSON.stringify(legacy))) === saved,
+    "Migrate unversioned .skinproj",
+  );
+  for (const fields of [
+    { version: 3 },
+    { areas: null },
+    { areas: Array(65).fill(null) },
+    { areas: [{ name: 0 }] },
+    { areas: [{ name: "a", map: 0.5 }] },
+    { areas: [{ name: "a", map: 9 }] },
+    { areas: [{ name: "a", map: 0, mask: 4 }] },
+  ]) {
+    let error;
+    try {
+      await decode(JSON.stringify({ ...legacy, ...fields }));
+    } catch (e) {
+      error = e;
+    }
+    check(error, "Invalid project metadata rejected");
+  }
   let rejected = false;
   try {
     validate(pack("", [surface(128), ...canvases.slice(1)]), true);

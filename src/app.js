@@ -1,3 +1,5 @@
+import { regionTools, combine } from "./regions.js";
+import { region } from "./paint.js";
 import { installGuide } from "./manual.js";
 import { ribbon } from "./ribbon.js";
 import { controls } from "./controls.js";
@@ -227,16 +229,33 @@ const layerUI = layerControls({
 });
 const protection = () => ($("guard").checked ? view.uv[index >> 1].mask : null);
 const number = (id) => Math.min(+$(id).max, Math.max(+$(id).min, +$(id).value));
+const regions = regionTools({
+  selection,
+  active,
+  project: () => project,
+  index: () => index,
+  commit,
+  preview,
+  locked: layerUI.locked,
+  protection,
+  flat: () => {
+    if (mode === "solid") switchMode("split");
+  },
+});
+$("selection").addEventListener("selectionchange", regions.position);
+const solos = new WeakMap();
 function compose(i) {
   flatten(maps[i], project.stacks[i]);
 }
 function preview() {
+  clearImprint();
   compose(index);
   compose(index ^ 1);
   copy($("atlas"), maps[index]);
   view?.refresh();
 }
 function panel() {
+  regions.list();
   path.reset();
   for (const [id, on] of Object.entries({
     main: index < 2,
@@ -276,7 +295,22 @@ function panel() {
       t("Visibilité"),
       (e) => {
         e.stopPropagation();
-        l.visible = !l.visible;
+        if (e.altKey) {
+          const solo = solos.get(stack());
+          if (solo?.target === l) {
+            for (const [item, visible] of solo.saved) item.visible = visible;
+            solos.delete(stack());
+          } else {
+            solos.set(stack(), {
+              target: l,
+              saved: solo?.saved || stack().map((item) => [item, item.visible]),
+            });
+            for (const item of stack()) item.visible = item === l;
+          }
+        } else {
+          solos.delete(stack());
+          l.visible = !l.visible;
+        }
         commit();
       },
     );
@@ -636,10 +670,17 @@ const tools = [
 ];
 const resetKey = ["reset", null, "Recentrer", "r"];
 const bindings = [...tools, resetKey];
-const shortcutLabels = workspace(bindings, updateTools, message);
+const { shortcuts: shortcutLabels, cameras } = workspace(
+  bindings,
+  updateTools,
+  message,
+);
 const openGuide = installGuide(() => [
   ...bindings.map(([, , name, key]) => [key.toUpperCase(), name]),
 
+  ["Ctrl+A", "Tout sélectionner"],
+  ["Ctrl+I", "Inverser"],
+  ["Ctrl+D", "Désélectionner"],
   ["Ctrl+Z", "Annuler"],
   ["Ctrl+Y", "Rétablir (Ctrl+Y)"],
   ["Ctrl+S", "Enregistrer"],
@@ -777,9 +818,11 @@ function updateTools() {
     toggle(name, id === name);
     if (id === name) $("toolName").textContent = t(label);
   }
+  $("currentTool").textContent = $("toolName").textContent;
 }
 const flatOnly = (id) => shapes.includes(id) || selectionTools.includes(id);
 function select(id) {
+  clearImprint();
   path.reset();
   tool = id;
   updateTools();
@@ -922,7 +965,7 @@ function locate(flat, e) {
 }
 function pathPoints(p, last) {
   if (!p.samples) return [p];
-  const n = sizes[index];
+  const n = sizes[p.i];
   return p.samples.map((sample, i) => {
     const prior = last?.samples[i];
     return {
@@ -987,16 +1030,60 @@ function startPaint(p, vertices) {
   };
 }
 
+action("selectPart", () => {
+  const area = +$("bodyArea").value;
+  const part = area === 6 ? 1 : 0;
+  if (part !== index >> 1) choose(part * 2 + (index % 2));
+  selection.set(clone(view.uv[part].zone(area)));
+  if (mode === "solid") switchMode("split");
+});
+$("model").ondblclick = (e) => {
+  if (tool !== "hand") return;
+  const hit = locate(false, e);
+  if (hit) view.focus(hit.samples[0].face.area);
+};
+let hovered;
+function clearImprint() {
+  if (hovered !== undefined) {
+    view.imprint(hovered, maps[hovered]);
+    hovered = undefined;
+    $("imprint").hidden = true;
+  }
+}
+function hover(p, flat) {
+  if (!view || !p || mode === "flat" || tool === "hand") return clearImprint();
+  if (p.i !== hovered) clearImprint();
+  const dots = $("imprint");
+  dots.width = dots.height = sizes[p.i];
+  const o = options();
+  if (p.i !== index) {
+    o.selection = null;
+    o.protection = null;
+  }
+  if (!["pen", "pattern"].includes(tool)) {
+    o.tool = "pen";
+    o.color = "#5efcff";
+  }
+  const samples = flat ? [p] : pathPoints(p, null);
+  stroke(dots, o, p)(samples);
+  dots.hidden = p.i !== index;
+  const temporary = clone(maps[p.i]);
+  ctx(temporary).drawImage(dots, 0, 0);
+  hovered = p.i;
+  view.imprint(p.i, temporary);
+}
 for (const id of ["model", "paper"]) {
   const el = $(id),
     flat = id === "paper";
   el.onpointerleave = () => {
+    clearImprint();
     $("cursor").hidden = true;
     $("coords").textContent = "";
   };
   el.oncontextmenu = (e) => e.preventDefault();
   el.onpointerdown = (e) => {
     if (drag) return;
+    clearImprint();
     if (
       tool === "clone" &&
       (e.button === 2 || $("sampleClone").classList.contains("on"))
@@ -1019,7 +1106,7 @@ for (const id of ["model", "paper"]) {
     const p = locate(flat, e);
     if (!p) return;
     if (p.i !== index) choose(p.i);
-    if (tool === "pick" || e.altKey) {
+    if (tool === "pick" || (e.altKey && !selectionTools.includes(tool))) {
       const [r, g, b] = ctx(maps[index]).getImageData(p.x, p.y, 1, 1).data;
       color("#" + (0x1000000 + r * 65536 + g * 256 + b).toString(16).slice(1));
       if (!e.altKey) select("pen");
@@ -1029,12 +1116,19 @@ for (const id of ["model", "paper"]) {
       path.add(p);
       return;
     }
-    if (tool === "wand") {
-      selection.wand(maps[index], p, number("tolerance"));
-      return;
-    }
     if (selectionTools.includes(tool)) {
-      drag = { area: selectionPath(sizes[index], tool, p) };
+      const original = selection.get();
+      const operation = e.altKey ? "subtract" : e.shiftKey ? "add" : "replace";
+      const apply = (part) =>
+        original ? combine(original, part, operation) : part;
+      if (tool === "wand") {
+        selection.set(
+          apply(region(maps[index], p, number("tolerance"), false)),
+        );
+        return;
+      }
+      const trace = selectionPath(sizes[index], tool, p);
+      drag = { area: (point) => apply(trace(point)) };
       el.setPointerCapture(e.pointerId);
       selection.set(drag.area(p));
       return;
@@ -1075,9 +1169,18 @@ for (const id of ["model", "paper"]) {
         height: pct(size),
       });
     }
-    $("coords").textContent = p ? "X " + p.x + "　Y " + p.y : "";
+    if (p) {
+      const [r, g, b] = ctx(maps[p.i]).getImageData(p.x, p.y, 1, 1).data;
+      $("coords").textContent =
+        "X " +
+        p.x +
+        "　Y " +
+        p.y +
+        "　#" +
+        (0x1000000 + r * 65536 + g * 256 + b).toString(16).slice(-6);
+    } else $("coords").textContent = "";
     if (flat && p) path.hover(p);
-    if (!drag) return;
+    if (!drag) return hover(p, flat);
     if (drag.area) {
       if (p) selection.set(drag.area(p));
       return;
@@ -1115,7 +1218,15 @@ for (const id of ["model", "paper"]) {
   };
 }
 document.onkeydown = (e) => {
+  if (document.body.classList.contains("presenting")) {
+    if (e.key === "Escape") $("stopPresent").click();
+    return;
+  }
   if (document.querySelector("dialog[open]") || document.body.inert) return;
+  if (regions.busy()) {
+    if (e.key === "Escape") regions.cancel();
+    return;
+  }
   if (e.key === "F1") {
     e.preventDefault();
     openGuide(e.target, tool);
@@ -1126,6 +1237,17 @@ document.onkeydown = (e) => {
   if (path.key(e)) return;
   const k = e.key.toLowerCase();
   if (e.ctrlKey || e.metaKey) {
+    const areaCommand = {
+      a: "areaAll",
+      i: "invertArea",
+      d: "deselect",
+      t: "freeTransform",
+    }[k];
+    if (areaCommand) {
+      e.preventDefault();
+      $(areaCommand).click();
+      return;
+    }
     if (["z", "y", "s"].includes(k)) {
       e.preventDefault();
       $(k === "s" ? "save" : k === "y" || e.shiftKey ? "redo" : "undo").click();
@@ -1139,7 +1261,7 @@ document.body.inert = true;
 decorate();
 try {
   view = await sceneView($("model"), maps);
-  translateScene = sceneTools(view);
+  translateScene = sceneTools(view, cameras, download);
   translateScene();
   dist = view.controls.getDistance();
   view.controls.addEventListener("change", fit);

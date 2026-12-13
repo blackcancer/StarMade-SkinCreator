@@ -240,7 +240,33 @@ Raccourcis|Shortcuts|Tastenkürzel|Atajos|Клавиши|ショートカット
 Essayer|Try it|Ausprobieren|Probar|Попробовать|試す
 Déposez un fichier|Drop a file|Datei ablegen|Suelta un archivo|Перетащите файл|ファイルをドロップ
 Export pour le jeu|Game export|Spielexport|Exportar al juego|Для игры|ゲーム用に書き出す
-Exporter uniquement les quatre PNG standard|Export only the four standard PNGs|Nur die vier Standard-PNGs exportieren|Exportar solo los cuatro PNG estándar|Экспортировать только четыре стандартных PNG|標準 PNG 4 枚だけを書き出す`
+Exporter uniquement les quatre PNG standard|Export only the four standard PNGs|Nur die vier Standard-PNGs exportieren|Exportar solo los cuatro PNG estándar|Экспортировать только четыре стандартных PNG|標準 PNG 4 枚だけを書き出す
+Tout sélectionner|Select all|Alles auswählen|Seleccionar todo|Выделить всё|すべて選択
+Inverser|Invert|Umkehren|Invertir|Инвертировать|反転
+Épaisseur (px)|Width (px)|Breite (px)|Ancho (px)|Толщина (пкс)|幅 (px)
+Dilater|Expand|Erweitern|Expandir|Расширить|拡張
+Éroder|Contract|Verkleinern|Contraer|Сжать|縮小
+Contour intérieur|Inner stroke|Innenkontur|Borde interior|Внутренняя обводка|内側の境界線
+Contour extérieur|Outer stroke|Außenkontur|Borde exterior|Внешняя обводка|外側の境界線
+Transformation libre|Free transform|Frei transformieren|Transformación libre|Свободная трансформация|自由変形
+Sélections nommées|Named selections|Benannte Auswahlen|Selecciones guardadas|Именованные выделения|保存した選択範囲
+Nom de la sélection|Selection name|Auswahlname|Nombre de selección|Имя выделения|選択範囲名
+Maximum 64 sélections|Maximum 64 selections|Maximal 64 Auswahlen|Máximo 64 selecciones|До 64 выделений|最大 64 個の選択範囲
+Charger|Load|Laden|Cargar|Загрузить|読み込む
+Soute · Isanth|Cargo hold · Isanth|Frachtraum · Isanth|Bodega · Isanth|Трюм · Isanth|貨物室 · Isanth
+Salle · Trade Outpost|Trading hall · Trade Outpost|Handelshalle · Trade Outpost|Sala · Trade Outpost|Торговый зал · Trade Outpost|交易室 · Trade Outpost
+Caméra|Camera|Kamera|Cámara|Камера|カメラ
+Présentation|Presentation|Präsentation|Presentación|Презентация|プレゼンテーション
+Quitter la présentation|Exit presentation|Präsentation beenden|Salir de la presentación|Завершить показ|プレゼンテーションを終了
+Vue actuelle|Current view|Aktuelle Ansicht|Vista actual|Текущий вид|現在のビュー
+Rendu PNG transparent|Transparent PNG render|Transparentes PNG|Render PNG transparente|PNG с прозрачным фоном|透過PNGを出力
+Angle de rendu|Render angle|Aufnahmewinkel|Ángulo de renderizado|Ракурс рендера|レンダリング角度
+Image précédente|Previous frame|Vorheriges Bild|Fotograma anterior|Предыдущий кадр|前のフレーム
+Image suivante|Next frame|Nächstes Bild|Fotograma siguiente|Следующий кадр|次のフレーム
+Position de lecture|Playback position|Wiedergabeposition|Posición de reproducción|Позиция воспроизведения|再生位置
+Sélectionner les UV|Select UVs|UVs auswählen|Seleccionar UV|Выбрать UV|UVを選択
+Vue éclatée|Exploded view|Explosionsansicht|Vista explosionada|Разнесённый вид|分解表示
+Opacité 3D|3D opacity|3D-Deckkraft|Opacidad 3D|Непрозрачность 3D|3Dの不透明度`
     .split("\n")
     .map((line) => {
       const row = line.split("|");
