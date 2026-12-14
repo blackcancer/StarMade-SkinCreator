@@ -58,7 +58,7 @@ for (const github of [false, true]) {
     bugs,
     type: "module",
     bin: { [name]: "cli.js" },
-    engines: { node: ">=22.16.0" },
+    engines: root.engines,
     dependencies: {
       "adm-zip": "0.6.1",
       "fast-xml-parser": "5.12.1",

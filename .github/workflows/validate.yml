@@ -23,13 +23,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: blackcancer/StarMade-Decoder
-          ref: 969aff69732b0b1c003b2ed5ce828e12cc772989
+          ref: b1b85001f7cbb02aee7adac0d523cbe1e2363bae
           path: StarMade-Decoder
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: blackcancer/StarMade-3D
-          ref: cf572ca8800c483b772b758f10e754fb38941815
+          ref: f160edaeb804a5918733673afb56d68128648f09
           path: StarMade-3D
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
         with:
-          node-version: '22.16.0'
+          node-version: '24'
       - name: Build pinned SDKs
         run: |
           for sdk in StarMade-Decoder StarMade-3D; do

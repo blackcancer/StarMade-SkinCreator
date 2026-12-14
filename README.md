@@ -6,7 +6,7 @@
 
 ## Installation locale rapide
 
-Avec Node.js 22.16 ou plus récent et une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
+Utilisez de préférence Node.js 24. Avec une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail hors du dépôt. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
 
 ```sh
 npx --yes starmade-skincreator@1.0.0 "/chemin/vers/StarMade" skincreator-site
@@ -152,7 +152,19 @@ Voir la [feuille de route vers la 1.0.0](reports/roadmap-1.0.md), les [54 améli
 
 ## Environnement
 
-Node ≥ 22.16 recommandé pour StarMade-3D, npm 10, Chromium Playwright, WebGL pour le modèle. Le mode 2D reste accessible sans WebGL. Le build utilise les dépôts voisins THREE.OgreMaxLoader 2.0.0-alpha.9 (5f538b6) et StarMade-Decoder 2.5.0 (969aff6, dist compilé). La compilation utilise aussi StarMade-3D 1.4.0 (dist compilé), uniquement côté Node pour préparer les faces des blocs. STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. STARMADE_CHARACTER permet de remplacer le chemin data/models/character sous STARMADE_DIR. La racine par défaut est /srv/StarMade. Ressources vérifiées sur StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
+La branche principale utilise **Node.js 24** (version minimale 24.0.0) et npm 11. Avec nvm, lancez `nvm install` puis `nvm use` à la racine du dépôt. Les tests utilisent Chromium via Playwright. Le modèle nécessite WebGL. Le mode 2D reste accessible sans WebGL.
+
+Placez les trois dépôts voisins au même niveau que SkinCreator. La CI utilise les révisions suivantes.
+
+| Dépôt | Version | Révision |
+| --- | --- | --- |
+| StarMade-Decoder | 2.5.2 | `b1b8500` |
+| StarMade-3D | 1.4.2 | `f160eda` |
+| THREE.OgreMaxLoader | 2.0.0-alpha.9 | `5f538b6` |
+
+Compilez d’abord StarMade-Decoder puis StarMade-3D avec `npm ci --ignore-scripts` et `npm run build` dans chacun de ces deux dépôts. SkinCreator utilise leurs répertoires `dist` par des liens locaux. Les [résultats de la migration Node 24](reports/node24.md) détaillent les contrôles réalisés.
+
+STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. STARMADE_CHARACTER permet de remplacer le chemin data/models/character sous STARMADE_DIR. La racine par défaut est /srv/StarMade. La CI utilise les ressources de référence de StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
@@ -212,7 +224,9 @@ Avec les mêmes prérequis que la recette native, `npm run test:witness` régén
 
 Pour vérifier directement la version HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
 
-## Reproduire et contrôler la version publiée
+## Reproduire et contrôler la version publiée 1.0.0
+
+Pour vérifier la version historique, utilisez les ressources StarMade 0.304.7 de la livraison. Le script conserve les révisions d’origine de Decoder et de StarMade-3D. Pour compiler la branche principale avec les SDK actuels, utilisez `npm run build`.
 
 `bash test/reproduce.sh` reconstruit les trois bibliothèques liées à partir de leurs révisions Git de référence et compile l’éditeur dans un dossier unique sous `.tmp/`. La commande requiert les dépôts locaux avec leurs dépendances de développement installées, les ressources du jeu et Python 3. Elle conserve le dossier affiché au démarrage. Aucun dépôt voisin n’est modifié. `python3 test/release.py chemin/vers/dist` contrôle les noms et le contenu de tous les fichiers par rapport à [l’empreinte de la version publiée](reports/release.json). Une différence arrête le contrôle.
 
