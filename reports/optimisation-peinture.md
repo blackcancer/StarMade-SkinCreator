@@ -1,52 +1,52 @@
-# Peinture et aperçu 3D — 15 décembre 2026
+# Painting and 3D preview — December 15, 2026
 
-Comparaison locale avec le commit `9d02755` de SkinCreator. Les deux versions utilisent Node.js 24.24.0, Chromium 153.0.8010.12, StarMade-Decoder 2.5.2, StarMade-3D 1.4.2 et les ressources de StarMade 0.305.11. Les [mesures détaillées](paint-performance.json) distinguent le travail sur les pixels, le survol du modèle et la cadence d’animation. Aucun facteur global de 1 000 n’est établi.
+Local comparison against SkinCreator commit `9d02755`. Both versions use Node.js 24.24.0, Chromium 153.0.8010.12, StarMade-Decoder 2.5.2, StarMade-3D 1.4.2 and StarMade 0.305.11 assets. The [detailed measurements](paint-performance.json) cover pixel operations, model hover and animation frame rate separately. The results do not establish an overall 1,000× speedup.
 
-## Opérations sur une texture de 256 × 256 pixels
+## Operations on a 256 × 256 pixel texture
 
-Chaque ligne donne la médiane de neuf mesures après deux passages de chauffe. Le test alterne l’ordre des versions dans la même page, lit l’image après chaque opération et vérifie que tous les octets RGBA sont identiques. Les durées incluent cette lecture et excluent la comparaison. Les opérations portent sur les données du pinceau et du masque. Le rendu de la scène, l’historique et l’enregistrement sont mesurés séparément ou hors périmètre.
+Each row shows the median of nine measurements after two warm-up runs. The test alternates version order on the same page, reads the image after each operation and checks every RGBA byte for equality. Timings include readback and exclude the comparison. The operations use brush and mask data. Scene rendering, history and saving are measured separately or fall outside the scope of these timings.
 
-| Opération | Avant | Après | Accélération |
+| Operation | Before | After | Speedup |
 | --- | ---: | ---: | ---: |
-| Masque de remplissage contigu sur toute la texture | 51,6 ms | 3,6 ms | 14,33× |
-| Masque de remplacement global, tolérance 255 | 54,5 ms | 2,8 ms | 19,46× |
-| Dilatation du masque, rayon de 32 pixels | 74,1 ms | 5,9 ms | 12,56× |
-| Palette de 256 entrées sur 64 couleurs sources | 162,3 ms | 4,3 ms | 37,74× |
-| Trait de 80 points sous sélection dans un seul événement | 355,3 ms | 7,9 ms | 44,97× |
+| Contiguous fill mask across the entire texture | 51.6 ms | 3.6 ms | 14.33× |
+| Global replacement mask, tolerance 255 | 54.5 ms | 2.8 ms | 19.46× |
+| Mask dilation, 32-pixel radius | 74.1 ms | 5.9 ms | 12.56× |
+| 256-entry palette applied to 64 source colors | 162.3 ms | 4.3 ms | 37.74× |
+| 80-point stroke inside a selection in one event | 355.3 ms | 7.9 ms | 44.97× |
 
-Le pinceau conserve tous les points intermédiaires et compose une seule fois le résultat de chaque événement. Les gains sont donc plus faibles pour un geste court. La correction de couleur réutilise le résultat par couleur source pendant une passe et applique ensuite le masque et l’opacité propres à chaque pixel. Une photo comportant des milliers de couleurs distinctes profite moins de cette réutilisation.
+The brush retains all intermediate points and composites the result once per event. Short strokes therefore benefit less. Color correction reuses the result for each source color within a pass, then applies each pixel's mask and opacity. A photograph with thousands of distinct colors benefits less from reuse.
 
-## Survol du pinceau en 3D
+## 3D brush hover
 
-Même vue de face, caméra fixe, fenêtre de 1 280 × 800 et canevas de 720 × 642 en rendu logiciel SwiftShader. Chaque scène utilise un premier parcours de chauffe puis cinq parcours alternés de neuf points dans chaque version. Le test vérifie les coordonnées UV et les couleurs lues, puis mesure la médiane des 45 événements par version, en attendant le résultat WebGL avec une lecture de pixel.
+Both versions use the same front view, fixed camera, 1,280 × 800 window and 720 × 642 canvas with SwiftShader software rendering. Each scene gets one warm-up pass followed by five alternating nine-point passes per version. The test verifies UV coordinates and sampled colors, then measures the median of 45 events per version, waiting for WebGL completion by reading a pixel.
 
-| Scène | Avant | Après | Accélération |
+| Scene | Before | After | Speedup |
 | --- | ---: | ---: | ---: |
-| Studio | 26,5 ms | 24,4 ms | 1,09× |
-| Soute de l’Isanth | 194,9 ms | 55,3 ms | 3,52× |
-| Salle du Trade Outpost | 177,6 ms | 63,1 ms | 2,81× |
+| Studio | 26.5 ms | 24.4 ms | 1.09× |
+| Isanth cargo hold | 194.9 ms | 55.3 ms | 3.52× |
+| Trade Outpost room | 177.6 ms | 63.1 ms | 2.81× |
 
-Les calculs de sommets sont partagés tant que la pose reste inchangée. À caméra fixe, les déplacements du pinceau réutilisent l’éclairage du décor. Le test de régression vérifie le déplacement du pinceau, le renouvellement du cache après une modification de lumière et l’écart avec un rendu complet. La rotation et les ombres dynamiques conservent le rendu complet.
+Vertex calculations are shared while the pose remains unchanged. With a fixed camera, brush movement reuses environment lighting. The regression test checks brush movement, cache refresh after a lighting change and the difference from a full render. Rotation and dynamic shadows retain full rendering.
 
-## Animation et seuil de 60 images/s
+## Animation and the 60 fps threshold
 
-**Seuil non atteint sur SwiftShader.** Le test standard a rendu le code 1 pour chaque version. Voici les neuf résultats des passages successifs en images par seconde. La charge moyenne sur une minute était de 2,32 au démarrage de la référence et de 9,51 au démarrage de la version modifiée, pour huit processeurs logiques. Ces mesures décrivent les séances réalisées sur le serveur et ne suffisent pas à attribuer un gain ou une perte au code.
+**SwiftShader missed the threshold.** The standard test returned exit code 1 for both versions. The table shows nine results from successive runs in frames per second. On eight logical processors, the one-minute load average was 2.32 at the start of the baseline run and 9.51 at the start of the modified run. These server measurements alone cannot establish whether the code caused a gain or loss.
 
-| Scène | 100 % avant → après | 50 % avant → après | 33 % avant → après |
+| Scene | 100% before → after | 50% before → after | 33% before → after |
 | --- | ---: | ---: | ---: |
-| Studio | 40,85 → 24,90 | 49,13 → 59,91 | 58,21 → 59,70 |
-| Isanth | 18,75 → 10,77 | 25,73 → 46,12 | 31,43 → 59,50 |
-| Trade Outpost | 19,01 → 23,65 | 30,35 → 51,61 | 34,34 → 58,60 |
+| Studio | 40.85 → 24.90 | 49.13 → 59.91 | 58.21 → 59.70 |
+| Isanth | 18.75 → 10.77 | 25.73 → 46.12 | 31.43 → 59.50 |
+| Trade Outpost | 19.01 → 23.65 | 30.35 → 51.61 | 34.34 → 58.60 |
 
-Pour limiter l’effet de la charge, un second essai à 100 % alterne les deux versions sur quatre passages par scène, avec une seconde de chauffe et quatre secondes de mesure par passage. Les médianes passent de 24,71 à 27,85 images/s dans le studio, de 12,24 à 13,19 dans l’Isanth et de 21,10 à 22,16 dans le Trade Outpost. Le seuil de 60 images/s reste inchangé.
+To reduce load effects, a second test at 100% alternated the two versions over four rounds per scene, with one second of warm-up and four seconds of measurement per run. Median frame rates rose from 24.71 to 27.85 fps in the studio, 12.24 to 13.19 in the Isanth and 21.10 to 22.16 in Trade Outpost. The threshold remains 60 fps.
 
-## Contrôles fonctionnels
+## Functional checks
 
-La suite `npm test` réussit avec le [seuil bloquant par fichier](coverage-peinture.json) sur les 49 modules. Les 5 048 lignes et 1 981 branches sont couvertes. Le contrôle `node test/check-witness.js` vérifie les repères de Signal-12 de face, de dos et sans casque. Le fichier exporté est identique à l’exemple de référence. Les quatre textures sont restituées à l’octet près par les classes de StarMade 0.305.11. Aucun GPU physique ni second client ne sont intervenus.
+`npm test` passed the [mandatory per-file threshold](coverage-peinture.json) across 49 modules. All 5,048 lines and 1,981 branches were covered. `node test/check-witness.js` checks Signal-12 markers from the front, back and without the helmet. The export matched the reference example. The StarMade 0.305.11 classes returned all four textures byte for byte. These checks used neither a physical GPU nor a second client.
 
-## Reproduire les mesures
+## Reproducing the measurements
 
-Avec les [prérequis du dépôt](../README.md#environnement), depuis sa racine dans un shell Bash, conserver le même navigateur et exécuter les essais graphiques successivement. Le comparatif nécessite la présence de la révision de référence dans l’historique Git.
+Follow the [repository prerequisites](../README.md#environment). From the repository root in Bash, use the same browser and run graphics tests sequentially. The baseline revision must be present in Git history.
 
 ```bash
 mkdir -p .tmp
@@ -62,4 +62,4 @@ node test/bench-animation.js "$ref/dist"
 node test/performance.js
 ```
 
-Les résultats de peinture et de survol sont dans `.tmp/bench-paint.json` et `.tmp/bench-hover.json`. Les essais alternés sont enregistrés dans `.tmp/bench-animation.json`. Chaque version écrit sa cadence dans son propre `.tmp/performance.json`. Le script de cadence rend le code 1 si une configuration passe sous 60 images/s.
+Painting and hover results go to `.tmp/bench-paint.json` and `.tmp/bench-hover.json`. Alternating runs go to `.tmp/bench-animation.json`. Each version writes its frame rates to its own `.tmp/performance.json`. The frame rate script exits with code 1 if any configuration falls below 60 fps.

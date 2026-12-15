@@ -1,62 +1,62 @@
-# Suivi des 54 améliorations
+# Tracking 54 improvements
 
-Référence initiale du dépôt 55f3702. La dernière colonne indique les scénarios fonctionnels de la version 0.8.0 dans test/. Le contrôle multilingue et les essais sur trois moteurs sont détaillés dans la [recette](recette.md).
+The repository baseline was commit 55f3702. The last column lists the 0.8.0 functional scenarios in `test/`. The [acceptance report](recette.md) covers language checks and tests across three browser engines.
 
-| N° | Fonction | État |
+| No. | Feature | Test coverage |
 |---|---|---|
-| 1 | Aperçu de la pointe en 3D | Chromium · mapping |
-| 2 | Aperçu du reflet symétrique | Chromium · mapping |
-| 3 | Stabilisation des traits | Chromium · gestures et raster |
-| 4 | Contraintes Maj | Chromium · gestures et raster |
-| 5 | Dessin depuis le centre avec Alt | Chromium · gestures et raster |
-| 6 | Préréglages de brosse | Chromium · brushes |
-| 7 | Tampons PNG | Chromium · brushes |
-| 8 | Texte | Chromium · brushes |
-| 9 | Courbes de Bézier | Chromium · gestures et raster |
-| 10 | Pression du stylet | Chromium · gestures et raster |
-| 11 | Historique des couleurs | Chromium · colors et raster |
-| 12 | Palettes nommées et échange | Chromium · colors et raster |
-| 13 | Extraction de palette | Chromium · colors et raster |
-| 14 | RGB, HSV, HSL | Chromium · colors et raster |
-| 15 | Harmonies | Chromium · colors et raster |
-| 16 | Corrections et gamma | Chromium · colors et raster |
-| 17 | Remplacement global de palette | Chromium · colors et raster |
-| 18 | Nuances | Chromium · colors et raster |
-| 19 | Cadrage du membre au double-clic | Chromium · mapping |
-| 20 | Repérage UV vers modèle et retour | Chromium · mapping |
-| 21 | Sélection anatomique | Chromium · mapping |
-| 22 | Vue éclatée | Chromium · mapping |
-| 23 | Transparence du modèle | Chromium · mapping |
-| 24 | Caméras enregistrées | Chromium · studio |
-| 25 | Timeline et pas par image | Chromium · studio |
-| 26 | Environnements lumineux | Chromium · model, interiors et live |
-| 27 | Présentation tournante | Chromium · studio |
-| 28 | Rendus HD sur fond transparent | Chromium · studio |
-| 29 | Dossiers de calques imbriqués | Chromium · folders |
-| 30 | Calques de réglage | Chromium · colors et raster |
-| 31 | Poignées de transformation | Chromium · regions |
-| 32 | Addition et soustraction de sélections | Chromium · regions |
-| 33 | Inversion de sélection | Chromium · regions |
-| 34 | Dilatation et érosion | Chromium · regions |
-| 35 | Contour intérieur et extérieur | Chromium · regions |
-| 36 | Sélections nommées | Chromium · regions |
-| 37 | Isolation du calque | Chromium · regions |
-| 38 | Palette Ctrl+K | Chromium · commands |
-| 39 | Menu radial personnalisable | Chromium · commands |
-| 40 | Commandes épinglées | Chromium · commands |
-| 41 | Espaces de travail | Chromium · commands |
-| 42 | Concentration Tab | Chromium · commands |
-| 43 | Outils temporaires E et Espace | Chromium · gestures |
-| 44 | Menus contextuels | Chromium · commands |
-| 45 | Échelle 80 à 150 % | Chromium · commands |
-| 46 | État détaillé du pointeur et de la sélection | Chromium · regions |
-| 47 | Accueil et récupération | Chromium · documents et browser |
-| 48 | Onglets de projets | Chromium · documents et browser |
-| 49 | Comparaison de deux skins 2D et 3D | Chromium · documents et browser |
-| 50 | Bibliothèque de composants | Chromium · documents et browser |
-| 51 | Sauvegarde directe | Chromium · documents et browser |
-| 52 | Conflits entre onglets | Chromium · documents et browser |
-| 53 | Export de variantes par lots | Chromium · documents et browser |
-| 54 | Diagnostic des UV, de l’alpha et de l’émission | Chromium · documents et browser |
+| 1 | 3D brush tip preview | Chromium · mapping |
+| 2 | Mirrored stroke preview | Chromium · mapping |
+| 3 | Stroke stabilization | Chromium · gestures and raster |
+| 4 | Shift constraints | Chromium · gestures and raster |
+| 5 | Draw from the center with Alt | Chromium · gestures and raster |
+| 6 | Brush presets | Chromium · brushes |
+| 7 | PNG stamps | Chromium · brushes |
+| 8 | Text | Chromium · brushes |
+| 9 | Bézier curves | Chromium · gestures and raster |
+| 10 | Pen pressure | Chromium · gestures and raster |
+| 11 | Color history | Chromium · colors and raster |
+| 12 | Named palettes and palette exchange | Chromium · colors and raster |
+| 13 | Palette extraction | Chromium · colors and raster |
+| 14 | RGB, HSV, HSL | Chromium · colors and raster |
+| 15 | Color harmonies | Chromium · colors and raster |
+| 16 | Corrections and gamma | Chromium · colors and raster |
+| 17 | Global palette replacement | Chromium · colors and raster |
+| 18 | Shades | Chromium · colors and raster |
+| 19 | Double-click to frame a limb | Chromium · mapping |
+| 20 | Two-way UV and model tracking | Chromium · mapping |
+| 21 | Anatomical selection | Chromium · mapping |
+| 22 | Exploded view | Chromium · mapping |
+| 23 | Model transparency | Chromium · mapping |
+| 24 | Saved camera views | Chromium · studio |
+| 25 | Timeline and frame stepping | Chromium · studio |
+| 26 | Lighting environments | Chromium · model, interiors and live |
+| 27 | Turntable presentation | Chromium · studio |
+| 28 | HD renders with transparent backgrounds | Chromium · studio |
+| 29 | Nested layer folders | Chromium · folders |
+| 30 | Adjustment layers | Chromium · colors and raster |
+| 31 | Transform handles | Chromium · regions |
+| 32 | Add to and subtract from selections | Chromium · regions |
+| 33 | Invert selection | Chromium · regions |
+| 34 | Dilation and erosion | Chromium · regions |
+| 35 | Inner and outer outlines | Chromium · regions |
+| 36 | Named selections | Chromium · regions |
+| 37 | Layer isolation | Chromium · regions |
+| 38 | Ctrl+K command palette | Chromium · commands |
+| 39 | Customizable radial menu | Chromium · commands |
+| 40 | Pinned commands | Chromium · commands |
+| 41 | Workspaces | Chromium · commands |
+| 42 | Focus mode with Tab | Chromium · commands |
+| 43 | Temporary tools with E and Space | Chromium · gestures |
+| 44 | Context menus | Chromium · commands |
+| 45 | 80% to 150% scaling | Chromium · commands |
+| 46 | Detailed pointer and selection status | Chromium · regions |
+| 47 | Home and recovery | Chromium · documents and browser |
+| 48 | Project tabs | Chromium · documents and browser |
+| 49 | Compare two skins in 2D and 3D | Chromium · documents and browser |
+| 50 | Component library | Chromium · documents and browser |
+| 51 | Direct save | Chromium · documents and browser |
+| 52 | Conflicts between tabs | Chromium · documents and browser |
+| 53 | Batch variant export | Chromium · documents and browser |
+| 54 | UV, alpha and emission diagnostics | Chromium · documents and browser |
 
-Les essais de pression utilisent des événements de stylet simulés. Le sélecteur de fichier et le flux d’écriture directe sont simulés. Le téléchargement de secours et les écritures concurrentes entre fenêtres sont testés dans le navigateur.
+Pressure tests simulate pen events. Tests also simulate the file picker and direct write stream. The browser tests exercise fallback downloads and concurrent writes across windows.

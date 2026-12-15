@@ -1,85 +1,85 @@
-# StarMade SkinCreator · Objectif 1.0.0
+# StarMade SkinCreator · Roadmap to 1.0.0
 
-Point de départ vérifié au commit 3318572. Un scénario prévu ne vaut pas validation. La recette de livraison doit inclure la couverture bloquante, les six langues et le manuel actualisé. Les essais sur du matériel ou des navigateurs absents de l’hôte resteront explicitement à effectuer.
+The verified baseline is commit 3318572. Planned scenarios still require testing. Release checks must include mandatory coverage thresholds, all six languages and the updated manual. Tests requiring hardware or browsers unavailable on the host will remain explicitly marked as pending.
 
-## 0.8.5 · Ergonomie et précision
+## 0.8.5 · Usability and precision
 
-1. Ancrage, groupes et cibles de dépôt des panneaux
-2. Dispositions peinture 3D, pixel art, calques et présentation
-3. Séparateur redimensionnable en vue mixte
-4. Fenêtre de prévisualisation 3D synchronisée sur second écran
-5. État de sauvegarde, mémoire, dimensions, zoom et survol
-6. Réorganisation de la barre d’outils par glisser-déposer
-7. Loupe ×2 à ×32
-8. Règles et guides déplaçables
-9. Magnétisme sur les pixels, le centre, les guides et les limites UV
-10. Déplacement de sélection au clavier
-11. Centrage de l’atlas sur la zone peinte en 3D
-12. Verrouillage de la caméra et de la pose
+1. Panel docking, grouping and drop targets
+2. Layouts for 3D painting, pixel art, layers and presentation
+3. Adjustable Split view divider
+4. Synchronized 3D preview window for a second display
+5. Save status, memory, dimensions, zoom and hover details
+6. Drag-and-drop toolbar ordering
+7. Magnifier from 2× to 32×
+8. Rulers and movable guides
+9. Snapping to pixels, center, guides and UV boundaries
+10. Keyboard selection movement
+11. Centering the atlas on the area painted in 3D
+12. Camera and pose locks
 
-## 0.9.0 · Édition graphique
+## 0.9.0 · Graphics editing
 
-13. Brosses procédurales pour rayures, usure, rouille, poussière et coutures
-14. Éditeur graphique de brosses avec aperçu du trait
-15. Tramage pixel art à matrices et intensités variables
-16. Contours automatiques des formes peintes
-17. Ombres et reflets à partir de la silhouette
-18. Dégradés à plusieurs couleurs avec points mobiles
-19. Projection de décalcomanies 3D avec rotation, échelle et aperçu
-20. Continuité du dessin aux coutures UV et diagnostic des discontinuités
-21. Masques d’écrêtage entre calques
-22. Contour, lueur, ombre et incrustation non destructifs
-23. Calques de texte rééditables
-24. Formes, emblèmes et décalcomanies rééditables
-25. Liaison et transformation de plusieurs calques
-26. Filtrage par nom, type, visibilité et couleur
-27. Références visuelles hors export
+13. Procedural brushes for scratches, wear, rust, dust and seams
+14. Visual brush editor with stroke preview
+15. Pixel art dithering with variable matrices and intensities
+16. Automatic outlines for painted shapes
+17. Shadows and highlights derived from silhouettes
+18. Multicolor gradients with movable stops
+19. 3D decal projection with rotation, scaling and preview
+20. Continuous strokes across UV seams and discontinuity detection
+21. Clipping masks between layers
+22. Nondestructive outline, glow, shadow and overlay
+23. Editable text layers
+24. Editable shapes, emblems and decals
+25. Linking and transforming multiple layers
+26. Filtering by name, type, visibility and color
+27. Visual references excluded from export
 
 ## 0.9.5 · Immersion
 
-28. Import de blueprints personnels
-29. Choix du bloc de sol et orientation
-30. Suggestions d’emplacements praticables
-31. Caméra indépendante et navigation libre
-32. Sauvegarde des scènes, positions et éclairages
-33. Atténuation, couleurs et intensités issues des blocs
-34. Ombres dynamiques sur les décors
-35. Halo, exposition et intensité de l’émission
-36. Vue à la première personne
-37. Marche, course et transitions
-38. Comparaison simultanée de plusieurs éclairages
-39. Manipulation des os pour créer des poses
-40. Scènes à plusieurs personnages
-41. Export animé GIF ou WebM
+28. Custom blueprint import
+29. Floor block selection and orientation
+30. Suggestions for accessible locations
+31. Independent camera and free navigation
+32. Saved scenes, positions and lighting
+33. Light falloff, colors and intensities derived from blocks
+34. Dynamic shadows in environments
+35. Glow, exposure and emission intensity
+36. First-person view
+37. Walking, running and transitions
+38. Side-by-side lighting comparisons
+39. Bone controls for custom poses
+40. Scenes with multiple characters
+41. Animated GIF or WebM export
 
-Environnements visés en complément du studio, de la soute Isanth et de Trade Outpost, avec des blueprints ou des scènes personnalisées selon disponibilité des ressources locales. Cockpit, hangar, couloir, salle des machines, extérieur spatial et salle en alerte.
+Planned additions to the studio, Isanth cargo hold and Trade Outpost include a cockpit, hangar, corridor, engine room, exterior space scene and room on alert. These will use blueprints or custom scenes depending on locally available assets.
 
-## 0.9.9 · Projets
+## 0.9.9 · Projects
 
-42. Sauvegarde par projet et restauration de tous les onglets
-43. Historique persistant
-44. Bibliothèque organisée par dossiers, favoris et étiquettes avec recherche et miniatures
-45. Import et export de la bibliothèque, des palettes, brosses et composants
-46. Quota et nettoyage sélectif du stockage
-47. Migration avec copie de sécurité
-48. Modèles paramétriques d’uniformes
-49. Variantes liées à un projet maître
-50. Propagation des modifications communes
-51. Planche de présentation d’une collection
-52. Passerelle NPCCreator selon les capacités du format
-53. PWA installable et édition hors ligne
+42. Per-project saves and restoration of all tabs
+43. Persistent history
+44. Library with folders, favorites, tags, search and thumbnails
+45. Import and export of libraries, palettes, brushes and components
+46. Storage quota and selective cleanup
+47. Migration with a backup copy
+48. Configurable uniform templates
+49. Variants linked to a master project
+50. Propagation of shared changes
+51. Collection contact sheet
+52. NPCCreator integration within the format's limits
+53. Installable PWA and offline editing
 
 ## 1.0.0 · Validation
 
-54. Import, export, chargement en partie et multijoueur
-55. Comparaison visuelle au jeu dans des conditions similaires
-56. Traitements en arrière-plan et mesure des 60 images par seconde sur une configuration documentée
-57. Endurance sur de gros projets, des sessions longues et des documents multiples
-58. Souris, écran tactile, tablette et stylet physiques
-59. Accessibilité du clavier, des contrastes, dialogues et infobulles
-60. Révision linguistique des six langues et terminologie partagée
-61. Manuel complet et tutoriels interactifs illustrés
-62. Rapport de diagnostic anonymisé
-63. Version candidate publique, retours, corrections et décision de livraison
+54. Import, export, in-game loading and multiplayer
+55. Visual comparison with the game under similar conditions
+56. Background processing and testing the 60 fps target on a documented configuration
+57. Endurance tests with large projects, long sessions and multiple documents
+58. Physical mouse, touchscreen, tablet and pen
+59. Keyboard accessibility, contrast, dialogs and tooltips
+60. Language review across all six languages and shared terminology
+61. Complete manual and illustrated interactive tutorials
+62. Anonymized diagnostic report
+63. Public release candidate, feedback, fixes and release decision
 
-La 1.0.0 requiert aussi la relecture des anciennes versions, l’édition et l’export hors connexion, les essais Chrome, Firefox, Edge et Safari, la couverture de 100 % des lignes et branches par fichier et l’absence d’anomalie connue critique, bloquante ou causant une perte de projet.
+Version 1.0.0 also requires reading older versions, editing and exporting offline, testing Chrome, Firefox, Edge and Safari, 100% line and branch coverage per file and no known critical issues, blockers or defects causing project loss.

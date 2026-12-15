@@ -1,78 +1,78 @@
-# Recette des 40 améliorations · SkinCreator 0.5.1
+# Acceptance tests for 40 improvements · SkinCreator 0.5.1
 
-Essais du 13 décembre 2026. `npm test` exécute les scénarios Chromium et les contrôles de pixels sur canvas. Le [rapport par fichier](coverage.json) complète les assertions fonctionnelles. Les tests de rendu utilisent SwiftShader. Les noms de scripts renvoient à [test/](../test/).
+Tests ran on December 13, 2026. `npm test` runs Chromium scenarios and canvas pixel checks. The [per-file report](coverage.json) complements functional assertions. Rendering tests use SwiftShader. Script names refer to [test/](../test/).
 
-## Vérifications complémentaires en 0.5.1
+## Additional checks in 0.5.1
 
-Le bilan de la 0.5.0 était trop large aux points 10, 33 et 39. Le bruit générique, les six motifs et l’inversion des deux panneaux couvraient une partie de ces usages. Les contrôles ci-dessous distinguent les fonctions ajoutées depuis.
+The 0.5.0 assessment overstated coverage of items 10, 33 and 39. Generic noise, six patterns and swapping panels covered only part of those use cases. The following checks distinguish the features added since then.
 
-- **Polyligne**. details.js vérifie l’aperçu sans écriture dans le projet, le retrait du dernier sommet, la validation par Entrée et double-clic, la fermeture du contour, l’abandon, l’annulation du tracé en un geste, le refus sur un calque verrouillé et le tracé sur un masque.
-- **Vue 3D**. visual.js et live.js contrôlent la suppression de l’image de fond pointillée sur la vue du personnage. La version 0.5.2 retire aussi le quadrillage au sol qui produisait des artefacts sur WebKit. Les anneaux et la grille de précision de l’atlas restent visibles.
-- **Raccourcis**. live.js choisit la polyligne avec P et l’ellipse avec O et les dessine avant de télécharger le skin.
+- **Polyline** — details.js checks preview without project changes, removal of the last vertex, confirmation with Enter and double-click, closing a path, cancellation, single-step undo, rejection on locked layers and drawing on a mask.
+- **3D view** — visual.js and live.js verify removal of the dotted character background. Version 0.5.2 also removes the floor grid that caused WebKit artifacts. The rings and the atlas precision grid remain visible.
+- **Shortcuts** — live.js selects polyline with P and ellipse with O, then draws both before downloading the skin.
 
-## Peinture
+## Painting
 
-| N° | Fonction | Contrôle effectué |
+| No. | Feature | Check performed |
 |---:|---|---|
-| 1 | Symétrie gauche-droite | model.js peint sur le torse dans un calque vide. La surface opaque dépasse les 16 pixels d’une empreinte carrée de 4 px. |
-| 2 | Pointes | advanced.js vérifie le centre et les coins de la pointe ronde, puis un trait personnalisé. raster.js contrôle la pointe fine de 2 px. |
-| 3 | Coutures | raster.js simule deux triangles reliés en 3D. Sur la ligne de contrôle, seuls les pixels 2 à 8 et 24 à 27 sont peints. |
-| 4 | Remplissage tolérant | advanced.js remplit deux couleurs voisines. raster.js contrôle qu’un îlot séparé reste intact. |
-| 5 | Remplacement global | raster.js compare le même îlot aux tolérances 0 et 1. advanced.js vérifie la couleur obtenue sur une zone distante. |
-| 6 | Dégradés | advanced.js compare les extrémités d’un tracé linéaire et d’un tracé radial. |
-| 7 | Éclaircir, assombrir, désaturer | advanced.js relève la couleur avant et après chaque outil. |
-| 8 | Tampon | advanced.js vérifie l’avertissement sans source, les deux modes de prélèvement, puis la couleur à destination. |
-| 9 | Cercle, ellipse et polygone | advanced.js trace chaque forme, vérifie la modification du calque et annule le geste. details.js vérifie les quatre extrémités d’une ellipse de 80 × 40 pixels et son centre intact. |
-| 10 | Bruit et matières | advanced.js contrôle le grain sur 5 × 5 pixels. details.js peint sur un calque vide et vérifie que le métal brossé et le textile donnent deux textures distinctes et non uniformes. |
+| 1 | Left-right symmetry | model.js paints the torso on an empty layer. The opaque area exceeds the 16 pixels of a 4 px square tip. |
+| 2 | Brush tips | advanced.js checks the center and corners of a round tip, then a custom stroke. raster.js checks the fine 2 px tip. |
+| 3 | Seams | raster.js simulates two triangles joined in 3D. Only pixels 2–8 and 24–27 on the sample line receive paint. |
+| 4 | Fill tolerance | advanced.js fills two similar colors. raster.js checks that a separate island remains intact. |
+| 5 | Global replacement | raster.js compares the same island at tolerances 0 and 1. advanced.js checks the resulting color in a distant area. |
+| 6 | Gradients | advanced.js compares endpoints of linear and radial strokes. |
+| 7 | Lighten, darken and desaturate | advanced.js samples color before and after each tool. |
+| 8 | Clone stamp | advanced.js checks the missing-source warning, both sampling modes and the destination color. |
+| 9 | Circle, ellipse and polygon | advanced.js draws each shape, checks the layer change and undoes the stroke. details.js checks all four extremes of an 80 × 40 pixel ellipse and its untouched center. |
+| 10 | Noise and materials | advanced.js checks grain over 5 × 5 pixels. details.js paints on an empty layer and verifies that brushed metal and fabric produce distinct, nonuniform textures. |
 
-## Modèle et scène
+## Model and scene
 
-| N° | Fonction | Contrôle effectué |
+| No. | Feature | Check performed |
 |---:|---|---|
-| 11 | Visibilité par partie | model.js compare deux rendus avec et sans la tête. |
-| 12 | Isolation | model.js vérifie une seule partie active à tour de rôle sur les sept. La capture arm.png de visual.js montre un bras isolé. |
-| 13 | Vues fixes | model.js vérifie six transformations de caméra distinctes. |
-| 14 | Cube | model.js clique sur la face frontale. Le cube suit les transformations des six vues. |
-| 15 | Zoom sous le pointeur | model.js mesure le décalage d’un point excentré de l’atlas après zoom, inférieur à deux pixels écran. OrbitControls utilise zoomToCursor en 3D. |
-| 16 | Animations | model.js sélectionne la marche, met en pause et quitte la pose bras écartés. visual.js capture une pose de course. |
-| 17 | Rotation automatique | model.js démarre et arrête la rotation. La sélection d’une vue fixe rétablit une caméra immobile. |
-| 18 | Lumière | model.js parcourt Crépuscule, Studio et Polaire. browser.js actionne le mode nuit. |
+| 11 | Per-part visibility | model.js compares renders with and without the head. |
+| 12 | Isolation | model.js activates each of seven parts individually. The arm.png screenshot from visual.js shows an isolated arm. |
+| 13 | Fixed views | model.js checks six distinct camera transforms. |
+| 14 | Cube | model.js clicks the front face. The cube follows all six view transforms. |
+| 15 | Zoom to pointer | model.js measures less than two screen pixels of drift for an off-center atlas point after zooming. OrbitControls uses zoomToCursor in 3D. |
+| 16 | Animations | model.js selects walking, pauses and leaves the arms-out pose. visual.js captures a running pose. |
+| 17 | Automatic rotation | model.js starts and stops rotation. Selecting a fixed view restores a stationary camera. |
+| 18 | Lighting | model.js cycles through Dusk, Studio and Polar. browser.js activates night mode. |
 
-## Calques et sélection
+## Layers and selections
 
-| N° | Fonction | Contrôle effectué |
+| No. | Feature | Check performed |
 |---:|---|---|
-| 19 | Verrous de calque et d’alpha | advanced.js tente de peindre et de couper sur un calque verrouillé. raster.js contrôle l’alpha après effacement. |
-| 20 | Glisser-déposer | advanced.js compare la pile entière après déplacement du premier élément en bas. Le dépôt interne n’ouvre pas la zone d’import. |
-| 21 | Fusion multiple | advanced.js tente une fusion verrouillée, déverrouille, fusionne deux éléments, vérifie la taille de pile et annule. |
-| 22 | Groupes | advanced.js groupe, masque, réaffiche et dissocie. raster.js vérifie les pixels sous un groupe masqué. |
-| 23 | Modes de fusion | raster.js mesure les composantes pour multiplication, addition, superposition, écran et mode normal à une unité près. |
-| 24 | Rectangle, lasso et baguette | advanced.js vérifie la présence de chaque sélection et le passage du pointeur hors texture. |
-| 25 | Presse-papiers et duplication | advanced.js compare le pixel coupé puis collé, et duplique la sélection sur un calque. |
-| 26 | Transformations | raster.js suit un pixel bleu après deux miroirs, puis un rectangle 6 × 2 tourné en 2 × 6, agrandi en 4 × 12 et décalé de 2 et 3 pixels. |
-| 27 | Masques | advanced.js crée, duplique, peint et retire des masques. raster.js compare les pixels à l’intérieur et à l’extérieur du masque et relit le projet. |
+| 19 | Layer and alpha locks | advanced.js attempts to paint and cut on a locked layer. raster.js checks alpha after erasing. |
+| 20 | Drag and drop | advanced.js compares the entire stack after moving the first item to the bottom. Internal drops keep the import area closed. |
+| 21 | Multi-layer merge | advanced.js attempts a locked merge, unlocks, merges two items, checks stack size and undoes. |
+| 22 | Groups | advanced.js groups, hides, shows and ungroups. raster.js checks pixels beneath a hidden group. |
+| 23 | Blend modes | raster.js measures channels for multiply, add, overlay, screen and normal within one unit. |
+| 24 | Rectangle, lasso and wand | advanced.js checks each selection and pointer movement outside the texture. |
+| 25 | Clipboard and duplication | advanced.js compares a pixel after cutting and pasting, then duplicates the selection onto a layer. |
+| 26 | Transforms | raster.js tracks a blue pixel through two reflections, then a 6 × 2 rectangle rotated to 2 × 6, scaled to 4 × 12 and offset by 2 and 3 pixels. |
+| 27 | Masks | advanced.js creates, duplicates, paints and removes masks. raster.js compares pixels inside and outside the mask and reloads the project. |
 
-## Textures et archive
+## Textures and archive
 
-| N° | Fonction | Contrôle effectué |
+| No. | Feature | Check performed |
 |---:|---|---|
-| 28 | Noms des zones UV | visual.js alterne corps et casque dans les six langues. Lecture des six repères du corps dans annotated.png. |
-| 29 | Pixels inutilisés | visual.js montre les espaces assombris entre les îlots. browser.js vérifie le libellé anglais sur plusieurs lignes HTML. |
-| 30 | Protection UV | model.js clique dans un angle inutilisé de la texture et vérifie que le nombre de pixels peints reste constant. |
-| 31 | Génération d’émission | advanced.js vérifie l’ajout de calques à partir des deux canaux. browser.js teste le plafond de 32 calques. |
-| 32 | Peinture double | advanced.js peint depuis le canal diffus et compare le PNG émissif avant et après le geste. live.js applique le mode double au modèle et à l’atlas. |
-| 33 | Motifs et emblèmes | advanced.js applique les six motifs. details.js choisit les trois emblèmes dans la galerie, vérifie le choix et la modification du calque. visual.js produit motifs.png. |
-| 34 | Validation | raster.js rejette une mauvaise taille et un nom non standard en mode jeu. browser.js vérifie les annexes, le mode standard et un export invalide. |
+| 28 | UV area names | visual.js switches between body and helmet in six languages. All six body markers were read in annotated.png. |
+| 29 | Unused pixels | visual.js shows darkened gaps between islands. browser.js checks the English label across multiple HTML lines. |
+| 30 | UV protection | model.js clicks an unused texture corner and verifies that the painted pixel count stays constant. |
+| 31 | Emission generation | advanced.js checks layer creation from both channels. browser.js tests the 32-layer limit. |
+| 32 | Dual painting | advanced.js paints from the diffuse channel and compares the emissive PNG before and after the stroke. live.js uses dual mode on the model and atlas. |
+| 33 | Patterns and emblems | advanced.js applies six patterns. details.js selects three emblems from the gallery and checks both selection and layer changes. visual.js produces motifs.png. |
+| 34 | Validation | raster.js rejects an incorrect size and nonstandard name in game mode. browser.js checks extra files, standard mode and an invalid export. |
 
-## Atelier
+## Workspace
 
-| N° | Fonction | Contrôle effectué |
+| No. | Feature | Check performed |
 |---:|---|---|
-| 35 | Bibliothèque | workspace.js ajoute, restaure et supprime un projet nommé. Tests d’annulation de transaction, d’échec de suppression et de version corrompue. visual.js capture la miniature. |
-| 36 | Versions automatiques | workspace.js insère 32 versions, déclenche une sauvegarde et vérifie la conservation de 30 entrées, la disparition de la plus ancienne et la restauration. |
-| 37 | Historique | workspace.js revient à une vignette précédente et vérifie les noms après deux rétablissements successifs. browser.js dépasse 40 modifications. |
-| 38 | Avant / après | workspace.js choisit une autre étape et contrôle la limite de découpe au réglage de 30 %. |
-| 39 | Panneaux | workspace.js mesure les deux largeurs, inverse, masque, restaure et bascule en plein écran. details.js déplace et rattache chaque panneau. visual.js compare la position et la taille du panneau flottant avant et après rechargement. |
-| 40 | Raccourcis | workspace.js essaie un doublon, active le crayon avec Q, contrôle le recentrage personnalisé dans F1 et réinitialise. visual.js vérifie la persistance. |
+| 35 | Library | workspace.js adds, restores and removes a named project. Tests include transaction cancellation, deletion failure and a corrupt version. visual.js captures the thumbnail. |
+| 36 | Automatic versions | workspace.js inserts 32 versions, triggers a save and checks retention of 30 entries, removal of the oldest and restoration. |
+| 37 | History | workspace.js returns to an earlier thumbnail and checks names after two consecutive redos. browser.js makes over 40 changes. |
+| 38 | Before / after | workspace.js chooses another step and checks the clipping boundary at 30%. |
+| 39 | Panels | workspace.js measures both widths, swaps, hides, restores and toggles full screen. details.js moves and docks each panel. visual.js compares floating panel position and size before and after reload. |
+| 40 | Shortcuts | workspace.js tries a duplicate, activates the pencil with Q, checks the custom recenter key in F1 and resets. visual.js verifies persistence. |
 
-La commande `npm run test:visual` reconstruit le site puis parcourt les cinq onglets en six langues à 1 024 et 390 px de large. Les captures locales sont produites dans .tmp. La [recette générale et native](recette.md) précise les conditions et les limites des essais.
+`npm run test:visual` rebuilds the site and visits five tabs in six languages at widths of 1,024 and 390 px. Local screenshots go to `.tmp`. The [general and native acceptance report](recette.md) describes the test conditions and limits.

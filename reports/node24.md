@@ -1,9 +1,9 @@
-# Migration vers Node.js 24 — 15 décembre 2026
+# Migration to Node.js 24 — December 15, 2026
 
-Contrôles locaux sous Linux avec Node.js 24.24.0, npm 11.21.3 et les ressources de StarMade 0.305.11 (build 20261012_094029). La validation GitHub conserve son jeu de données de référence 0.304.7.
+Local checks ran on Linux with Node.js 24.24.0, npm 11.21.3 and StarMade 0.305.11 assets (build 20261012_094029). GitHub validation retains its 0.304.7 reference dataset.
 
-- Les deux SDK ont été reconstruits à partir des révisions de la CI, StarMade-Decoder 2.5.2 (`b1b8500`) et StarMade-3D 1.4.2 (`f160eda`). Après installation propre, les 437 fichiers produits par `npm run build` sont identiques à ceux obtenus avec les SDK locaux, où Decoder dispose aussi du module natif LZ4.
-- `npm run pack:release` a généré les deux archives avec `engines.node` à `>=24.0.0`. Pour chacune, `packaging/consume.sh` a vérifié la somme SHA-256, l’installation, la génération du site, la peinture hors ligne, l’aide, l’export et le ZIP. Les deux audits npm des dépendances de production ont signalé zéro vulnérabilité.
-- `node test/check-witness.js` a vérifié les repères de Signal-12 de face, de dos et sans casque, puis les quatre textures OpenGL avec le JDK graphique 24 et les classes du jeu. Après réexport, les quatre PNG sont identiques octet par octet. Ce contrôle ne couvre pas une session multijoueur.
-- Actionlint a validé les deux workflows localement.
-- `npm test` a réussi sous Chromium avec le seuil bloquant de 100 % par fichier sur les 49 modules de `src/`. Le [rapport par fichier](coverage.json) concorde avec le nouveau relevé pour chaque métrique (4 990 lignes, 1 960 branches, 1 050 fonctions et 5 622 instructions).
+- Both SDKs were rebuilt from the CI revisions of StarMade-Decoder 2.5.2 (`b1b8500`) and StarMade-3D 1.4.2 (`f160eda`). After a clean install, all 437 files produced by `npm run build` matched those built with the local SDKs, where Decoder also has the native LZ4 module.
+- `npm run pack:release` generated both archives with `engines.node` set to `>=24.0.0`. For each archive, `packaging/consume.sh` verified the SHA-256 checksum, installation, site generation, offline painting, help, export and ZIP. Both npm audits of production dependencies reported zero vulnerabilities.
+- `node test/check-witness.js` checked Signal-12 markers from the front, back and without the helmet, then checked all four OpenGL textures with a graphics-capable JDK 24 and the game classes. All four PNGs matched byte for byte after re-export. This check excludes multiplayer sessions.
+- Actionlint validated both workflows locally.
+- `npm test` passed in Chromium with the mandatory 100% per-file threshold across all 49 modules in `src/`. The [per-file report](coverage.json) matches the new measurements for every metric (4,990 lines, 1,960 branches, 1,050 functions and 5,622 statements).

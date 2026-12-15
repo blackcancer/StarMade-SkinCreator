@@ -1,174 +1,173 @@
 # StarMade SkinCreator
 
-[Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
+[Open the editor](https://initsysrev.net:8007/) · Available in six languages. Your browser processes files and pixels locally. The server delivers the static application files and character assets.
 
 [![GitHub Actions](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml/badge.svg)](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml) · [Release](https://github.com/blackcancer/StarMade-SkinCreator/releases/tag/v1.0.1) · [GitHub Packages](https://github.com/blackcancer/StarMade-SkinCreator/pkgs/npm/starmade-skincreator)
 
-## Installation locale rapide
+## Quick local setup
 
-Node.js 24 ou supérieur est requis. Avec une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail hors du dépôt. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
+You need Node.js 24 or later and a StarMade installation with the original blueprints. Run these commands outside the repository. Replace the first path with your installation directory and choose a new output directory.
 
 ```sh
-npx --yes --package=https://github.com/blackcancer/StarMade-SkinCreator/releases/download/v1.0.1/starmade-skincreator-1.0.1.tgz starmade-skincreator "/chemin/vers/StarMade" skincreator-site
+npx --yes --package=https://github.com/blackcancer/StarMade-SkinCreator/releases/download/v1.0.1/starmade-skincreator-1.0.1.tgz starmade-skincreator "/path/to/StarMade" skincreator-site
 npx --yes http-server -a 127.0.0.1 -p 8007 -c-1 skincreator-site
 ```
 
-Ouvrez [l’éditeur local](http://127.0.0.1:8007/). Le premier programme lit les fichiers du jeu sans modifier l’installation. Il crée un site statique pour votre usage local. Pour changer d’installation, générez le site dans un autre dossier.
+Open the [local editor](http://127.0.0.1:8007/). The first command reads game files without modifying your installation and builds a static site for local use. To switch installations, generate the site in another directory.
 
-Sur GitHub Packages, le nom est `@blackcancer/starmade-skincreator`. Après [configuration de npm pour GitHub Packages](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), utilisez `npm exec --package=@blackcancer/starmade-skincreator@1.0.1 -- starmade-skincreator "/chemin/vers/StarMade" skincreator-site`. Les deux paquets proposent la même commande. Les archives de la Release peuvent aussi être installées avec `npm install ./starmade-skincreator-1.0.1.tgz`.
+The GitHub Packages name is `@blackcancer/starmade-skincreator`. After [configuring npm for GitHub Packages](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), run `npm exec --package=@blackcancer/starmade-skincreator@1.0.1 -- starmade-skincreator "/path/to/StarMade" skincreator-site`. Both packages provide the same command. You can also install a downloaded release archive with `npm install ./starmade-skincreator-1.0.1.tgz`.
 
-Projet communautaire indépendant. Le code d’InitSysRev est sous [licence MIT](LICENSE). StarMade et ses ressources appartiennent à leurs titulaires respectifs. Le jeu, ses maillages, ses textures et ses plans ne sont pas redistribués dans les paquets. Les composants tiers restent soumis à leurs propres licences, reprises dans `notices.txt`. Voir les [conditions de StarMade](https://star-made.org/terms/).
+SkinCreator is an independent community project. InitSysRev code uses the [MIT license](LICENSE). StarMade and its assets belong to their respective owners. The packages exclude the game, meshes, textures and blueprints. Third-party components retain their own licenses, listed in `notices.txt`. See the [StarMade terms](https://star-made.org/terms/).
 
 ## Version 1.0.1
 
-Cette version adopte Node.js 24, StarMade-Decoder 2.5.2 et StarMade-3D 1.4.2. Les cinq opérations de peinture mesurées sont de 12,56 à 44,97 fois plus rapides. Le survol 3D à caméra fixe gagne un facteur de 1,09 à 3,52 selon la scène. Le seuil de 60 images/s reste hors de portée en rendu logiciel sur le serveur de test. Consultez le [rapport de performance](reports/optimisation-peinture.md) pour les conditions et les limites des mesures.
+This release uses Node.js 24, StarMade-Decoder 2.5.2 and StarMade-3D 1.4.2. The five painting operations tested ran 12.56 to 44.97 times faster. With a fixed camera, 3D hover speed improved by a factor of 1.09 to 3.52 depending on the scene. Software rendering on the test server still falls short of 60 fps. See the [performance report](reports/optimisation-peinture.md) for test conditions and limitations.
 
 ## Version 1.0.0
 
-La [note de livraison](reports/validation-1.0.md) détaille les contrôles effectués et les limites de qualification. En mode hors ligne, reconnectez-vous et fermez les onglets de l’éditeur après chargement de la mise à jour. Rouvrez l’éditeur pour activer la nouvelle version. Conservez une copie de vos créations au format `.skinproj` avant tout effacement des données du navigateur.
+The [release report](reports/validation-1.0.md) covers the checks and their limits. If you work offline, reconnect and let the update load. Close all editor tabs and reopen the editor to activate the new version. Back up your work as `.skinproj` files before clearing browser data.
 
-En **vue éclatée**, les motifs, formes, textes et tampons modifiables suivent désormais la position des membres au moment de la projection. Pour décorer une manche, isolez le bras, réglez la séparation puis placez l’objet sur la zone visible en 3D. Les objets déjà enregistrés conservent leurs coordonnées de texture.
+In **Exploded view**, editable patterns, shapes, text and stamps follow the limbs during projection. To decorate a sleeve, isolate the arm, adjust the separation and place the object on the visible surface in 3D. Existing objects keep their texture coordinates.
 
-Les projets enregistrés dans Firefox conservent une représentation stable des calques, masques et sélections après fermeture du navigateur. Les anciens fichiers restent lisibles. Cette correction concerne les images internes du projet et de l’historique. Elle ne modifie pas le format des skins StarMade.
+Projects saved in Firefox now retain layers, masks and selections after a browser restart. Older files remain readable. The fix affects internal project and history images. The StarMade skin format is unchanged.
 
-Dans **Personnage**, saisissez le pourcentage à côté du curseur de luminosité. La valeur 0 permet d’isoler les pixels émissifs du personnage. **Réglages de lumière** permet aussi de saisir l’exposition, l’intensité de l’émission, le halo et l’atténuation. Les réglages de la scène laissent les textures exportées intactes.
+Under **Character**, type a percentage next to the brightness slider. Set it to 0 to isolate emissive pixels. **Lighting controls** also accepts numeric values for exposure, emission intensity, glow and falloff. Scene settings leave exported textures intact.
 
-Pendant la lecture d’une animation à caméra fixe, SkinCreator réutilise l’éclairage du décor. Le personnage reste éclairé en temps réel. Un changement de vue, de résolution ou de lumière actualise le décor. La rotation automatique et les ombres dynamiques conservent le calcul complet à chaque image.
+During fixed-camera playback, SkinCreator reuses the environment lighting and lights the character in real time. Changing the view, resolution or lighting refreshes the environment. Automatic rotation and dynamic shadows still trigger a full render every frame.
 
-- **Aide → Premiers pas** propose deux parcours de cinq étapes. Choisissez Peinture pour découvrir la texture à plat, le crayon, les formes et l’émission. Éclairage vous emmène dans la soute de l’Isanth et la salle de la station avant de régler la lumière et la caméra. Vous travaillez sur le projet actif. Pour essayer sans le modifier, ouvrez d’abord un nouvel onglet dans le menu Fichier.
-- Chaque étape affiche une capture annotée. Cliquez sur **Essayer**, utilisez l’outil dans l’éditeur et avancez avec **Suivant**. Le nom de l’étape rouvre la fiche. La croix quitte le parcours.
-- **Personnage → Résolution en mouvement** ajuste la définition de l’aperçu pendant la lecture et la rotation. La valeur initiale de 100 % préserve la qualité. Essayez 50 % si l’animation saccade. La pause et la vidéo WebM utilisent la pleine résolution. Les textures conservent leurs dimensions d’origine.
-- **Aide → Rapport technique** permet de choisir un sujet, relire les informations et télécharger un fichier JSON. Pour un retour utile, précisez le navigateur et l’appareil, les étapes, le résultat attendu et le résultat observé. Joignez le rapport si vous le souhaitez. Aucun envoi automatique. Le fichier porte un nom fixe et ne contient ni chemin, nom de projet, image, identifiant utilisateur, adresse réseau ou contenu de la bibliothèque.
-- La compression du ZIP des onglets ouverts utilise un Web Worker, y compris hors connexion. Si le navigateur empêche sa création, la compression se fait sur le thread principal.
+- **Help → Getting started** offers two five-step tutorials. Painting covers the flat texture, pencil, shapes and emission. Lighting takes you through the Isanth cargo hold and station room before adjusting the lights and camera. Tutorials use the active project. Open a new tab from File first if you want to experiment separately.
+- Each step includes an annotated screenshot. Click **Try it**, use the tool and click **Next**. Click the step name to reopen its instructions or the cross to exit.
+- **Character → Playback resolution** adjusts preview resolution during playback and rotation. The default of 100% preserves quality. Try 50% if playback stutters. Paused views and WebM video use full resolution. Texture dimensions stay the same.
+- In **Help → Technical report**, choose a topic, review the details and download a JSON file. When reporting an issue, include your browser, device, steps, expected result and actual result. Attach the report if you wish. Nothing is sent automatically. The file has a fixed name and excludes paths, project names, images, user IDs, network addresses and library contents.
+- A Web Worker compresses open tabs into a ZIP, even offline. If the browser blocks worker creation, compression runs on the main thread.
 
-Le [rapport de validation](reports/validation-1.0.md) détaille les essais en partie, les différences de luminosité observées, les performances et les limites de qualification.
+The [validation report](reports/validation-1.0.md) describes in-game tests, observed brightness differences, performance and remaining gaps.
 
-## Dessiner
+## Drawing
 
-- Choisir **3D**, **Mixte** ou **2D**. Clic gauche pour dessiner. Clic droit pour tourner le modèle ou déplacer la texture. Maj + clic droit déplace la caméra. Molette pour zoomer, R pour recentrer, H pour naviguer au toucher.
-- B crayon, E gomme, I pipette, G remplissage contigu du calque actif, L ligne, U rectangle. Les formes sont tracées dans la vue 2D. Le zoom fait apparaître la grille de pixels. Le tracé UV montre les triangles du modèle.
-- En 3D, le contact avec le casque ou le corps sélectionne la texture correspondante et conserve le canal diffus ou émissif. Certaines surfaces partagent les mêmes pixels. Masquer le casque pour peindre le visage. La pose bras écartés facilite l’accès aux flancs.
-- Ctrl + Z et Ctrl + Y annulent et rétablissent les modifications. L’historique de chaque projet conserve jusqu’à 40 étapes, dans la limite de 48 millions de caractères environ.
-- **Fichier → Ouvrir** accepte une archive .smskin, un projet .skinproj ou un PNG comme nouveau calque. Les tailles prises en charge sont 256 × 256 pour le corps et 128 × 128 pour le casque. Limite de 32 calques par texture et 24 Mio par fichier ouvert. Le décodeur applique ses propres limites aux archives.
-- **Fichier → Enregistrer** ou Ctrl + S télécharge le document avec ses calques. Les onglets de l’éditeur, le projet actif et leurs historiques sont conservés dans IndexedDB, sous réserve de quota. Avant de fermer, attendez que l’indicateur de session confirme l’écriture. Le dernier brouillon du projet actif sert aussi de secours dans le stockage local. Les fenêtres du navigateur partagent ces données. En cas de conflit, une alerte permet de garder sa version ou de récupérer les deux. Téléchargez régulièrement vos projets pour les conserver indépendamment du navigateur.
-- **Fichier → Exporter** fusionne les calques visibles des quatre textures en .smskin et conserve les entrées annexes de l’archive importée. **PNG** télécharge la texture active. Aucun envoi vers un serveur de jeu.
+- Choose **3D**, **Split** or **2D**. Left-click to draw. Right-drag to rotate the model or move the texture. Shift + right-drag pans the camera. Use the wheel to zoom, R to recenter and H for touch navigation.
+- Press B for pencil, E for eraser, I for eyedropper, G for contiguous fill on the active layer, L for line or U for rectangle. Draw shapes in 2D. Zoom in to see the pixel grid. The UV overlay shows the model triangles.
+- In 3D, touching the helmet or body selects its texture while keeping the diffuse or emissive channel. Some surfaces share pixels. Hide the helmet to paint the face. Spread the arms to reach the sides.
+- Ctrl + Z undoes changes and Ctrl + Y redoes them. Each project keeps up to 40 history steps within a budget of roughly 48 million characters.
+- **File → Open** accepts a `.smskin` archive, a `.skinproj` project or a PNG as a new layer. Body textures are 256 × 256 and helmet textures are 128 × 128. Limits are 32 layers per texture and 24 MiB per input file. The decoder applies additional archive limits.
+- **File → Save** or Ctrl + S downloads the layered document. IndexedDB stores editor tabs, the active project and their histories, subject to quota. Wait for the session indicator to confirm the write before closing. Local storage also holds the active project's latest draft as a fallback. Browser windows share these data. A conflict prompt lets you keep your version or recover both. Download projects regularly for independent backups.
+- **File → Export** merges the visible layers of all four textures into a `.smskin` and preserves extra entries from the imported archive. **PNG** downloads the active texture. Nothing is sent to a game server.
 
-## Collections et travail hors connexion · 0.9.9
+## Collections and offline work · 0.9.9
 
-- Dans **Outils → Bibliothèque**, ouvrez le classement d’une fiche pour ajouter des étiquettes, choisir un dossier ou marquer un favori. L’export JSON regroupe les projets épinglés et les palettes, brosses et composants enregistrés. L’import ajoute les projets et renomme les préréglages en double. Les historiques et scènes restent locaux.
-- **Outils → Gérer le stockage** donne une estimation de l’espace utilisé par le site. Téléchargez les projets à garder avant de cocher les entrées à effacer et de confirmer. L’éditeur y conserve une copie du brouillon local antérieur au format v2 avant de le remplacer.
-- Dans **Outils → Uniformes et variantes**, réglez les couleurs, les galons et l’opacité, puis appliquez l’uniforme sur un calque du corps. Créez une variante et ajoutez vos détails personnels sur des calques supplémentaires. Revenez au maître pour propager les modifications aux variantes ouvertes. Une variante dont les calques hérités ont changé ou qui dépasserait 32 calques sur une texture est ignorée. Vous pouvez annuler la propagation dans chaque variante.
-- Importez un projet JSON de NPCCreator au format `npc-project` v1 et choisissez un personnage pour lui créer une variante. L’export groupé ajoute `npc-skins.json` au ZIP pour associer les identifiants aux fichiers `.smskin`. Le projet NPC d’origine reste intact. La planche PNG regroupe les onglets ouverts avec une vue du modèle ou la texture du corps en mode 2D.
-- Sur HTTPS ou localhost, choisissez **Outils → Activer le mode hors ligne**. Attendez la confirmation avant de couper le réseau. Si l’installation échoue, libérez de l’espace ou vérifiez la connexion puis réessayez. Le navigateur met en cache les ressources de l’éditeur et les illustrations du guide. Utilisez ensuite la même adresse dans le même profil. L’installation comme application dépend du navigateur. Effacer les données du site supprime les sauvegardes locales et le cache.
+- In **Tools → Library**, open a card's organization settings to add tags, choose a folder or mark a favorite. JSON export includes pinned projects and saved palettes, brushes and components. Import adds projects and renames duplicate presets. Histories and scenes stay local.
+- **Tools → Manage storage** estimates site storage use. Download the projects you want to keep before selecting entries and confirming deletion. The editor keeps a copy of the pre-v2 local draft here before replacing it.
+- In **Tools → Uniforms and variants**, set colors, stripes and opacity, then apply the uniform to a body layer. Create a variant and add details on extra layers. Return to the master to propagate changes to open variants. The editor skips variants with modified inherited layers or those that would exceed 32 layers on a texture. You can undo propagation in each variant.
+- Import an NPCCreator `npc-project` v1 JSON file and select a character to create a variant. Batch export adds `npc-skins.json` to the ZIP to map IDs to `.smskin` files. The original NPC project stays intact. The PNG contact sheet shows open tabs as model views or body textures in 2D mode.
+- On HTTPS or localhost, choose **Tools → Enable offline mode**. Wait for confirmation before disconnecting. If installation fails, free up space or check your connection and retry. The browser caches editor assets and guide illustrations. Return to the same address in the same profile. App installation depends on browser support. Clearing site data removes local saves and the cache.
 
-## Mise en scène · 0.9.5
+## Setting up a scene · 0.9.5
 
-1. Dans **Personnage → Éclairage**, sélectionnez la soute d’Isanth, Trade Outpost, un des six décors composés avec les blocs du jeu ou un éclairage de studio. **Réglages de lumière** permet de comparer deux rendus de la même pose. Réglez l’exposition et l’émission du skin. Dans les décors, ajustez le halo, la décroissance de la lumière et les ombres dynamiques de la lampe la plus proche.
-2. Dans **Décor et placement**, ouvrez un fichier `.sment` ou `.smd3` de 24 Mio maximum. Le navigateur décode les régions de la structure principale. Il ignore les entités attachées et les types de blocs inconnus. Les plans sont limités à 2 097 152 positions décodées et 120 000 blocs retenus. Le rendu utilise un extrait de 17 × 7 × 19 blocs autour du personnage et des textures réduites pour les plans importés.
-3. Choisissez une des 100 premières suggestions ou saisissez les coordonnées X, Y, Z du sol. Un bloc cubique opaque avec deux cases libres au-dessus est requis. Les zones couvertes près des lampes sont prioritaires. Le réglage **Orientation** fait tourner le décor autour du modèle.
-4. **Caméra libre** ouvre une vue indépendante. Glissez pour tourner, utilisez les flèches pour naviguer et les touches de page pour monter ou descendre. **Première personne** place la caméra à hauteur de tête. La caméra traverse les parois. Échap revient au cadrage de peinture.
-5. Les raccourcis **Repos**, **Marche** et **Course** enchaînent les animations du modèle. **Pose et personnages** permet de tourner les articulations sur trois axes et de figer jusqu’à six copies de la pose et du skin. Décalez ces copies en centimètres. La reprise de la lecture efface les rotations manuelles du personnage actif.
-6. **Scènes enregistrées** conserve dans IndexedDB le décor, le blueprint importé si utilisé, les réglages de lumière, la caméra, la pose et les copies. Le rechargement les applique au skin actif et respecte les verrous. Le fichier `.skinproj` conserve le dessin séparément. Pensez à sauvegarder ce fichier avant d’effacer les données du navigateur.
-7. Pour exporter la vue animée, lancez la lecture ou la rotation, ouvrez **Vidéo WebM** et choisissez une durée de 1 à 30 secondes. L’enregistrement utilise la définition de la vue et requiert la prise en charge de WebM par le navigateur.
+1. Under **Character → Lighting**, choose the Isanth cargo hold, Trade Outpost, one of six scenes built from game blocks or studio lighting. Use **Lighting controls** to compare two renders of one pose. Adjust exposure and skin emission. In environments, adjust glow, light falloff and dynamic shadows from the nearest lamp.
+2. In **Environment and placement**, open a `.sment` or `.smd3` file up to 24 MiB. The browser decodes the main structure's regions, skipping attached entities and unknown block types. Limits are 2,097,152 decoded positions and 120,000 retained blocks. Imported blueprints use reduced textures and a 17 × 7 × 19 block section around the character.
+3. Pick one of the first 100 suggestions or enter the floor's X, Y and Z coordinates. You need an opaque cube with two empty cells above it. Covered areas near lamps rank first. **Orientation** rotates the environment around the model.
+4. **Free camera** opens an independent view. Drag to rotate, use arrow keys to move and Page Up or Page Down to change height. **First person** moves the camera to head height. The camera can pass through walls. Esc restores the painting view.
+5. Use **Idle**, **Walk** and **Run** to switch animations. **Pose and characters** lets you rotate joints on three axes and freeze up to six copies of the pose and skin. Set their offsets in centimeters. Resuming playback clears manual rotations on the active character.
+6. **Saved scenes** stores the environment, any imported blueprint, lighting, camera, pose and copies in IndexedDB. Loading a scene applies it to the active skin and respects locks. The `.skinproj` stores the artwork separately. Back it up before clearing browser data.
+7. To export motion, start playback or rotation, open **WebM video** and choose 1 to 30 seconds. Recording uses the view's resolution and requires browser support for WebM.
 
-## Édition graphique · 0.9.0
+## Graphics editing · 0.9.0
 
-- Dans **Peinture**, ouvrez **Éditeur de brosse** pour régler la taille, la dureté et la hauteur sur un trait témoin. Avec **Bruit**, choisissez la matière ou les marques d’usure. **Tramage** répartit les deux couleurs selon la matrice et la densité choisies.
-- Avec un dégradé linéaire ou radial, cliquez sur **Ajouter une étape**. Choisissez sa couleur, déplacez son curseur et utilisez × pour la retirer.
-- Sélectionnez un texte, une forme pleine, un motif ou un tampon PNG, activez **Placer un objet**, puis cliquez sur la texture ou le personnage. Le panneau permet de déplacer, redimensionner et tourner le dessin avant validation. En 3D, cadrez d’abord la zone à couvrir. La projection utilise la surface visible de la texture touchée. Les pixels partagés entre plusieurs faces restent communs.
-- Chaque objet occupe un calque. **Calques → Modifier l’objet** permet de le reprendre après réouverture du projet. **Pixelliser** permet de peindre directement sur ce calque et retire ses paramètres d’objet. Conservez une copie du fichier `.skinproj` pour garder les objets éditables.
-- **Écarts aux coutures UV** indique en rose les différences de couleur entre bords voisins. Isolez les raccords voulus avec une sélection avant de cliquer sur **Harmoniser les coutures**. Les contrastes volontaires peuvent aussi être signalés.
-- **Effets du calque** ajoute contour intérieur ou extérieur, lueur, ombre, reflet et couleur sans modifier la source. **Écrêter sur le calque inférieur** utilise la silhouette du premier calque de dessin sous la chaîne d’écrêtage.
-- Dans **Organiser les calques**, filtrez par nom, étiquette de couleur, type ou visibilité. Cochez les calques de peinture à lier au calque actif pour transformer ensemble la zone sélectionnée. Utilisez **Calque de référence** pour garder un dessin sur l’atlas sans l’inclure dans le rendu 3D ou les textures exportées.
+- In **Painting**, open **Brush editor** to preview size, hardness and height on a sample stroke. Choose materials or wear marks in **Noise**. **Dithering** distributes the two colors using the selected matrix and density.
+- For a linear or radial gradient, click **Add color stop**. Choose a color, drag the slider and use × to remove the stop.
+- Select text, a filled shape, a pattern or a PNG stamp. Enable **Place object** and click the texture or character. Move, resize and rotate the artwork in the panel before confirming. In 3D, frame the target first. Projection uses the visible surface of the texture you touch. Faces that share pixels still share the result.
+- Each object occupies one layer. Use **Layers → Edit object** to resume editing after reopening a project. **Rasterize** removes object settings and lets you paint directly on the layer. Keep a `.skinproj` copy to retain editable objects.
+- **UV seam differences** highlights color mismatches between neighboring edges in pink. Deliberate contrasts may also appear. Select the joins you want before clicking **Blend seams**.
+- **Layer effects** adds inner or outer outlines, glow, shadow, highlights and color while preserving the source. **Clip to layer below** uses the silhouette of the first paint layer beneath the clipping chain.
+- In **Organize layers**, filter by name, color tag, type or visibility. Check paint layers to link them to the active layer and transform the selected area together. A **Reference layer** stays on the atlas and is excluded from 3D rendering and texture exports.
 
-## Atelier et outils avancés
+## Workspace and advanced tools
 
-- **Fichier**, **Édition** et **Vue** regroupent les commandes du document, du presse-papiers et de la caméra. **Peinture**, **Sélection**, **Calques** et **Personnage** ouvrent aussi le panneau de réglages associé. **Outils** donne accès à la bibliothèque, à l’historique et à la vérification du skin. **Paramètres** et **Aide** complètent la barre.
-- Utilisez les flèches gauche et droite sur un menu pour changer de rubrique. Le chevron à droite replie le ruban. Cliquez sur un menu pour le rouvrir. Annuler et Rétablir restent accessibles dans toutes les rubriques du ruban.
-- Les outils de dessin restent à gauche. Les boutons de **Peinture** donnent accès aux effets, motifs et dégradés. Les réglages de couleur secondaire, d’intensité et de tolérance suivent l’outil choisi. La baguette et le remplissage partagent la même tolérance.
-- La taille de la pointe, l’opacité du pinceau et celle du calque acceptent la saisie directe. Entrée valide la valeur, Échap rétablit la précédente. Les flèches du clavier permettent de régler un curseur sélectionné.
-- Sur ordinateur, les chevrons à droite replient la couleur, la texture ou les calques. Sur petit écran, les raccourcis **Couleur**, **Texture**, **Calques** et **Outils** restent sous la vue. Choisissez un onglet en haut pour ouvrir ses commandes en bas.
+- **File**, **Edit** and **View** group document, clipboard and camera commands. **Painting**, **Selection**, **Layers** and **Character** also open the corresponding settings panel. **Tools** includes the library, history and skin validation. **Settings** and **Help** complete the menu bar.
+- Use Left and Right on a menu to switch sections. The right chevron collapses the ribbon. Click a menu to reopen it. Undo and Redo remain available in every section.
+- Drawing tools stay on the left. **Painting** provides effects, patterns and gradients. Secondary color, intensity and tolerance controls follow the selected tool. The wand and fill share a tolerance.
+- Type values directly for tip size, brush opacity and layer opacity. Enter confirms and Esc restores the previous value. Arrow keys adjust a focused slider.
+- On desktop, use the right chevrons to collapse color, texture or layers. On small screens, **Color**, **Texture**, **Layers** and **Tools** stay below the view. Choose a tab at the top to open its controls at the bottom.
 
-Dans **Paramètres**, inversez les panneaux, passez en plein écran ou personnalisez les onze touches d’outils et celle du recentrage. Sur ordinateur, faites glisser le bord interne d’un panneau pour le redimensionner. La poignée en pointillés au sommet permet de détacher et de déplacer chaque panneau. La flèche le rattache. Le navigateur mémorise les positions et les largeurs. Les panneaux restent intégrés sur les petits écrans.
+In **Settings**, swap panels, enter full screen or customize the eleven tool keys and the recenter shortcut. On desktop, drag a panel's inner edge to resize it. Drag the dotted handle at the top to detach and move it. The arrow docks it again. The browser remembers panel positions and widths. Small screens keep panels docked.
 
-**Ctrl + K** recherche une commande. Utilisez l’étoile pour l’épingler et la liste numérotée pour la placer dans le menu radial ouvert avec **Q**. Depuis les outils, **Tab** masque ou réaffiche les panneaux. Le clic droit ouvre les actions locales sur une ligne de calque ou sur la texture. Avec **Paramètres**, enregistrez une disposition sous un nom et ajustez l’échelle de 80 à 150 %.
+Press **Ctrl + K** to search for a command. Use the star to pin it or the numbered list to assign it to the radial menu opened with **Q**. From the tools, **Tab** toggles the panels. Right-click a layer row or the texture for local actions. In **Settings**, save a named layout and adjust the scale from 80% to 150%.
 
-### Précision et espace de travail
+### Precision and layout
 
-- Dans **Paramètres → Espaces de travail**, appliquez une disposition pour la peinture 3D, le pixel art, les calques ou la présentation. Glissez un outil dans la barre verticale pour changer sa position. Le bouton de réinitialisation de la disposition rétablit aussi l’ordre d’origine.
-- Sur ordinateur, faites glisser la poignée d’un panneau vers la gauche ou la droite pour l’ancrer. La cible centrale regroupe les deux panneaux. Basculez entre les outils et les calques dans la barre du groupe. Déposez le panneau hors cible pour le laisser flotter.
-- En **Mixte**, déplacez la séparation à la souris, au toucher ou avec les flèches du clavier. Entrée ou un double-clic rétablit le partage à parts égales. Les deux vues se superposent verticalement sur petit écran.
-- Dans **Vue**, choisissez un grossissement de ×2 à ×32. **Suivi UV** centre la texture active sur la zone du modèle survolée dans la vue mixte. **Détacher la vue 3D** ouvre une fenêtre synchronisée que vous pouvez déplacer sur un autre écran. Le navigateur doit autoriser son ouverture. **Personnage** permet de verrouiller indépendamment le cadrage et la pose.
-- Dans **Peinture**, activez **Règles et guides**. Glissez le long d’une règle pour ajouter ou déplacer un guide. Pour le retirer, sortez de la texture pendant le geste. Les guides sont temporaires et propres à chaque texture. Ouvrez **Magnétisme** pour régler le pas de la grille ou viser les guides, le centre et les bords UV. Les flèches déplacent la sélection et son contenu d’un pixel lorsque le clavier ne sert pas à une autre commande.
-- La barre d’état indique le grossissement et une estimation en MiB des calques, masques et historiques des documents ouverts. Cette valeur ne mesure ni les allocations du navigateur ni celles du GPU.
+- In **Settings → Workspaces**, choose a layout for 3D painting, pixel art, layers or presentation. Drag a tool along the vertical toolbar to reorder it. Resetting the layout also restores tool order.
+- On desktop, drag a panel handle to the left or right to dock it. The center target groups both panels. Switch between tools and layers in the group bar. Drop outside a target to leave the panel floating.
+- In **Split**, move the divider with the mouse, touch or arrow keys. Press Enter or double-click to restore equal halves. Small screens stack the views vertically.
+- Under **View**, choose 2× to 32× magnification. **UV tracking** centers the active texture on the model area under the pointer in Split view. **Detach 3D view** opens a synchronized window you can move to another display. Allow pop-ups in the browser. Under **Character**, lock framing and pose independently.
+- In **Painting**, enable **Rulers and guides**. Drag along a ruler to add or move a guide. Drag outside the texture to remove it. Guides are temporary and specific to each texture. Open **Snapping** to set grid spacing or snap to guides, the center and UV edges. When no other command uses the keyboard, arrow keys move the selection and its contents by one pixel.
+- The status bar shows magnification and estimated memory in MiB for layers, masks and histories across open documents. Browser and GPU allocations are outside this estimate.
 
-### Tracer des formes en 2D et en vue mixte
+### Drawing shapes in 2D and Split view
 
-- **Polyligne (P)**. Placez les sommets par clics successifs. Le segment suivant suit le pointeur. Retour arrière retire le dernier point. Validez avec Entrée, le bouton Valider ou un double-clic. **Relier au départ** ferme le contour à partir de trois sommets. Échap abandonne le tracé. Validez avant de changer d’outil ou de vue. Une seule annulation retire le tracé complet.
-- **Ellipse (O)**. Faites glisser le pointeur entre deux coins opposés du rectangle dans lequel inscrire l’ellipse. Les outils **Cercle (C)** et **Polygone (Y)** ont également leur bouton dans la barre verticale.
-- En mode 3D, choisir un de ces outils ouvre la vue mixte. Dessinez sur la texture pour voir la forme sur le modèle. La vue 3D conserve le repère au sol et le fond pointillé a été retiré.
+- **Polyline (P)** — Click to place each vertex. The next segment follows the pointer. Backspace removes the last point. Press Enter, click the confirm button or double-click to finish. **Close path** connects three or more vertices back to the start. Esc cancels the path. Finish before switching tools or views. One undo removes the entire path.
+- **Ellipse (O)** — Drag between opposite corners of the bounding rectangle. **Circle (C)** and **Polygon (Y)** also have buttons on the vertical toolbar.
+- Selecting one of these tools in 3D opens Split view. Draw on the texture to see the shape on the model. The 3D view keeps its ground marker. The dotted background has been removed.
+- Hold **Shift** to constrain the shape or **Alt** to draw from the center. For a Bézier curve, place the start, two control points and the end.
 
-- Maintenez **Maj** pour contraindre le tracé et **Alt** pour partir du centre. Pour une courbe de Bézier, posez le départ, les deux points de contrôle et l’arrivée.
+### Painting
 
-### Peinture
+- Hold **E** to erase temporarily or **Space** to pan. Adjust stroke stabilization and how pen pressure affects size and opacity. Save brushes, import a PNG stamp or compose text to place on the character.
+- Open **Palettes** to see recent colors, enter RGB, HSV or HSL values, build harmonies, extract skin colors or exchange JSON palettes. Palette replacement and gamma correction use adjustment layers. Hide them to restore the original colors.
+- **Shape** offers square, round and custom tips with adjustable hardness and height. 3D symmetry reflects each point in the character's reference pose. The brush follows shared triangle edges across seams. Check the atlas for overlapping surfaces or islands without a shared edge.
+- Fill spreads to neighboring pixels within tolerance. **Replace color** also reaches disconnected areas of the active layer. Tolerance is the maximum difference per channel, including alpha. With **Clone stamp**, right-click or use **Set source** on the active layer, then draw elsewhere.
+- Linear and radial gradients use both colors. Make a selection first to limit their reach. Draw circles and regular polygons from the center. Intensity controls noise, lightening and darkening. Desaturation converts the area to grayscale. **Noise** offers grain, brushed metal and woven fabric. Transparent pixels use the drawing color as a base. **Patterns** contains six stamps and three original faction emblems called Fleet, Guild and Alliance.
+- **Show unused pixels** darkens pixels whose centers fall outside UV triangles. **Protect outside UVs** restricts strokes to the model surface. Area labels serve as guides and stay out of exported images.
+- **Diffuse + emission** applies a stroke to the active layer and the top layer of the other channel on the same body or helmet texture. A hidden or locked target blocks the stroke. To turn artwork into a light source, select an area and choose **Create emission**. This copies the visible diffuse color to a new emissive layer.
 
-- Maintenez **E** pour gommer temporairement ou **Espace** pour déplacer la vue. Réglez la stabilisation du trait et l’action de la pression du stylet sur la taille et l’opacité. Enregistrez vos brosses, importez un tampon PNG ou composez un texte à poser sur le personnage.
-- Ouvrez **Palettes** pour retrouver les couleurs récentes, saisir des valeurs RVB, HSV ou HSL, composer des harmonies, extraire des couleurs depuis le skin ou échanger des palettes JSON. Le remplacement de palette et les corrections de gamma utilisent des calques de réglage. Vous pouvez les masquer pour retrouver les couleurs d’origine.
+### Selections and layers
 
-- **Forme** propose une pointe carrée, ronde ou personnalisée avec dureté et hauteur réglables. La symétrie 3D réfléchit chaque point dans la pose de référence du personnage. Le pinceau suit les bords communs des triangles aux coutures. Sur les surfaces superposées ou les îlots sans bord commun, vérifiez le résultat sur l’atlas.
-- Le remplissage s’étend aux pixels voisins dans la tolérance choisie. **Remplacer la couleur** atteint aussi les zones séparées du calque actif. La tolérance est l’écart maximal par composante, transparence comprise. Avec **Tampon**, choisissez une source dans ce calque au clic droit ou avec **Définir la source**, puis dessinez ailleurs.
-- Les dégradés linéaire et radial utilisent les deux couleurs. Délimitez d’abord une sélection pour limiter leur étendue. Tracez un cercle ou un polygone régulier depuis son centre. Le curseur d’intensité règle le bruit, l’éclaircissement et l’assombrissement. La désaturation convertit la zone en niveaux de gris. Dans **Bruit**, choisissez Grain, Métal brossé ou Textile tissé. Sur les pixels transparents, la couleur de dessin sert de base. La galerie **Motifs** propose six tampons et trois emblèmes originaux de faction, Flotte, Guilde et Alliance.
-- **Voir les pixels inutilisés** assombrit les pixels dont le centre tombe hors des triangles UV. **Protéger hors UV** limite les coups de pinceau à la surface du modèle. Les noms des zones servent de repères et restent séparés de l’image exportée.
-- **Diffuse + émission** applique le même geste au calque actif et au calque supérieur de l’autre canal du corps ou du casque. Un calque masqué ou verrouillé bloque le geste. Pour créer une lumière à partir du dessin, sélectionnez une zone puis utilisez **Créer une émission**. La couleur diffuse visible est copiée sur un nouveau calque émissif.
+In the flat view, draw a rectangle or lasso, or click a visible color with the wand. The wand uses paint tolerance. Switch back to the pencil to keep the selection. **Deselect** removes the boundary. The internal clipboard supports copy, cut and paste. Duplicate extracts pixels from the active layer into a new one. Rotation works in quarter turns. Mirroring, scaling and X/Y offsets apply to the selection. Anything transformed beyond the texture gets cropped.
 
-### Sélection et calques
+Drag rows to reorder layers. Check the rows to combine with the active layer before grouping or merging. Numbered groups share visibility and have one level. Merging renders the selected layers on transparency and places the result at the highest selected position. Check the result if unselected layers intervene or a blend mode depends on the background.
 
-Dans la vue à plat, délimitez un rectangle ou un lasso, ou cliquez avec la baguette sur une couleur visible. Celle-ci suit la tolérance de peinture. Revenez au crayon en gardant la sélection. **Désélectionner** enlève la limite. Le presse-papiers interne permet de copier, couper et coller. Dupliquer extrait les pixels du calque actif vers un nouveau calque. La rotation se fait par quarts de tour. Les miroirs, le changement d’échelle et les décalages X et Y s’appliquent à la sélection. Une transformation partiellement hors de la texture est rognée.
+Put checked layers into a folder. You can nest, collapse or hide folders. The component library lets you reuse a selection on another skin.
 
-Glissez les lignes pour réordonner les calques. Cochez les lignes à associer au calque actif avant de grouper ou fusionner. Les groupes numérotés ont une visibilité commune et un seul niveau. La fusion rend les calques choisis sur fond transparent et place le résultat à la position du plus haut. Vérifiez le rendu lorsque des calques non sélectionnés se trouvent entre eux ou qu’un mode de fusion dépend du fond.
+Layer lock protects the artwork. Alpha lock preserves transparency. Choose a blend mode or apply **Edit mask** to a selection. Without a selection, the mask starts fully visible. The pencil hides pixels and the eraser reveals them. Click again to leave mask editing. The `.skinproj` stores layers, groups and masks.
 
-Regroupez plusieurs calques cochés dans un dossier. Les dossiers peuvent être imbriqués, repliés ou masqués. La bibliothèque de composants permet de réutiliser une sélection sur un autre skin.
+Shift adds an area and Alt subtracts it. Ctrl + A selects all, Ctrl + I inverts and Ctrl + D deselects. Set the margin to expand, shrink or outline the selection. In free transform, drag a corner to resize or the top handle to rotate. Shift preserves proportions or snaps rotation to 15° steps. Esc cancels. Project format v2 stores up to 64 named selections across four textures. The editor also imports unversioned projects. Alt-click an eye to isolate a layer and repeat to restore previous visibility.
 
-Le verrou du calque protège le dessin. Le verrou alpha conserve la transparence. Choisissez un mode de fusion ou utilisez **Modifier le masque** sur une sélection. Sans sélection, le masque commence entièrement visible. Le crayon masque les pixels, la gomme les révèle. Cliquez à nouveau pour quitter le masque. Les données de calques, groupes et masques sont conservées dans le projet .skinproj.
+### Character
 
-Maj ajoute une zone et Alt la soustrait. Ctrl+A sélectionne tout, Ctrl+I inverse la sélection et Ctrl+D la retire. Réglez la marge pour agrandir, réduire ou tracer un contour. En transformation libre, tirez un coin pour redimensionner ou la poignée supérieure pour tourner. Maj conserve les proportions ou impose des pas de 15°. Échap annule le geste. Le projet v2 conserve jusqu’à 64 sélections nommées réparties sur les quatre textures et importe aussi les projets sans version. Alt + clic sur un œil isole le calque et rétablit les visibilités précédentes au second clic.
+With the hand tool, double-click a limb to frame it. Select its UVs, separate the limbs or lower their opacity. Hover over the texture or model in Split view to see the brush footprint on both surfaces. Symmetry also shows the second point in 3D.
 
-### Personnage
+In **Character → Lighting**, try the Isanth cargo hold or the room facing the Trade Outpost counter. These blueprint sections use game textures and six nearby lamps. Props, materials and light diffusion are approximate. Walls near the camera are cut away for visibility.
 
-Avec la main, double-cliquez sur un membre pour le cadrer. Sélectionnez ses UV, écartez les membres ou diminuez leur opacité. Survolez la texture et le modèle dans la vue mixte pour voir l’empreinte sur les deux surfaces. La symétrie affiche aussi le second point en 3D.
+The playback bar steps by 1/30 s. Three local slots store camera views. **Presentation** starts rotation with the panels hidden. Press Esc to return. The transparent 2,048 × 2,048 PNG preserves the lighting and pose while hiding the environment.
 
-Dans **Personnage → Éclairage**, essayez la soute de l’Isanth ou la salle de Trade Outpost devant le comptoir. Ces extraits des blueprints utilisent les textures du jeu et les six lampes proches du personnage. Les accessoires, les matériaux et la diffusion de la lumière sont approximatifs. Les murs proches de la caméra sont coupés pour dégager la vue.
+Click the cube or one of six fixed views. The wheel zooms toward the pointer. Hide or isolate any of seven parts to reach concealed surfaces. Model bone weights assign body triangles to parts, with approximate boundaries at joints. Try automatic rotation, the eleven environments and brightness control. The animation menu uses StarMade's sequence names. Pause to paint in a pose. Part visibility and lighting affect only the preview.
 
-La barre de lecture avance par pas de 1/30 s. Trois emplacements locaux conservent les cadrages. **Présentation** lance une rotation sans panneaux, Échap restaure la vue. Le PNG transparent de 2 048 × 2 048 conserve l’éclairage et la pose en masquant le décor.
+### Saving and validation
 
-Cliquez sur le cube ou sur une des six vues fixes. La molette zoome vers le pointeur. Masquez ou isolez une des sept parties pour accéder aux surfaces cachées. Les triangles du corps sont répartis selon les poids des os du modèle, avec des limites approximatives aux articulations. Essayez la rotation automatique, l’un des onze environnements et le réglage de luminosité. Le menu des animations reprend les noms des séquences du modèle StarMade. Mettez la lecture en pause pour dessiner dans une pose. La visibilité des parties et l’éclairage affectent l’aperçu uniquement.
+- From **File**, open the home screen to choose a template or recent project. Open variants in editor tabs to compare textures and renders from the same camera. Batch export creates a ZIP with one `.smskin` per tab.
+- Direct save reuses the chosen file during the session where supported. Otherwise, the browser downloads the `.skinproj`. Diagnostics in **Tools** list unused pixels, transparency and emission without diffuse color. Diagnostics require WebGL.
+- **Add to library** stores a named copy with a thumbnail. **Versions** separately keeps the site's last 30 autosaves in this browser profile after 750 ms of inactivity. Both collections use IndexedDB and depend on available quota. Clearing site data removes them. Download your `.skinproj` regularly.
+- **History** restores a session step. **Before / after** compares the active texture with a chosen step. Drag the divider to inspect details.
+- **Validate skin** rereads the archive and checks all four textures before download. Every `.smskin` export also runs this check. Use the gamepad button to enforce standard names and omit extra files.
 
-### Sauvegarde et vérification
+See the [1.0.0 roadmap](reports/roadmap-1.0.md), [54 improvements in 0.8.0](reports/qol-54.md), [acceptance tests for the previous 40 improvements](reports/qol.md) and [compatibility results](reports/recette.md).
 
-- Dans **Fichier**, ouvrez l’accueil pour choisir un modèle ou retrouver un projet récent. Ouvrez plusieurs variantes dans les onglets de l’éditeur pour comparer les textures et les rendus depuis la même caméra. L’export groupé produit un ZIP contenant un .smskin par onglet.
-- La commande d’écriture directe réutilise le fichier choisi pendant la session si le navigateur le permet. Sinon, elle télécharge le .skinproj. Dans **Outils**, le diagnostic détaille les pixels inutilisés, les transparences et les émissions sans couleur diffuse. Il nécessite WebGL.
+## Environment
 
-- **Ajouter à la bibliothèque** conserve une copie nommée du projet avec miniature. **Versions** conserve séparément les 30 derniers enregistrements automatiques du site dans ce profil de navigateur, après 750 ms de pause. Ces deux collections utilisent IndexedDB et dépendent du quota disponible. Effacer les données du site les supprime. Téléchargez régulièrement votre .skinproj.
-- **Historique** permet de restaurer une étape de la session. **Avant / après** compare la texture active avec celle d’une étape de votre choix. Faites glisser la séparation pour inspecter les détails.
-- **Vérifier le skin** relit l’archive et contrôle les quatre textures avant téléchargement. Chaque export .smskin passe aussi par ce contrôle. Utilisez la manette pour imposer les noms standards et omettre les fichiers annexes.
+The main branch uses **Node.js 24** (minimum 24.0.0) and npm 11. With nvm, run `nvm install` and `nvm use` at the repository root. Tests use Chromium through Playwright. The model requires WebGL. The 2D editor also works without WebGL.
 
-Voir la [feuille de route vers la 1.0.0](reports/roadmap-1.0.md), les [54 améliorations de la 0.8.0](reports/qol-54.md), la [recette détaillée des 40 améliorations précédentes](reports/qol.md) et les [résultats de compatibilité](reports/recette.md).
+Place these three repositories alongside SkinCreator. CI pins the following revisions.
 
-## Environnement
-
-La branche principale utilise **Node.js 24** (version minimale 24.0.0) et npm 11. Avec nvm, lancez `nvm install` puis `nvm use` à la racine du dépôt. Les tests utilisent Chromium via Playwright. Le modèle nécessite WebGL. Le mode 2D reste accessible sans WebGL.
-
-Placez les trois dépôts voisins au même niveau que SkinCreator. La CI utilise les révisions suivantes.
-
-| Dépôt | Version | Révision |
+| Repository | Version | Revision |
 | --- | --- | --- |
 | StarMade-Decoder | 2.5.2 | `b1b8500` |
 | StarMade-3D | 1.4.2 | `f160eda` |
 | THREE.OgreMaxLoader | 2.0.0-alpha.9 | `5f538b6` |
 
-Compilez d’abord StarMade-Decoder puis StarMade-3D avec `npm ci --ignore-scripts` et `npm run build` dans chacun de ces deux dépôts. SkinCreator utilise leurs répertoires `dist` par des liens locaux. Les [résultats de la migration Node 24](reports/node24.md) détaillent les contrôles réalisés.
+Build StarMade-Decoder first, then StarMade-3D. Run `npm ci --ignore-scripts` and `npm run build` in each repository. SkinCreator links to their local `dist` directories. The [Node 24 migration results](reports/node24.md) describe the checks.
 
-STARMADE_DIR désigne la racine du jeu contenant les textures Default 64, BlockConfig, BlockTypes et les blueprints Isanth Type-PNR-25-B et Trade Outpost. STARMADE_CHARACTER permet de remplacer le chemin data/models/character sous STARMADE_DIR. La racine par défaut est /srv/StarMade. La CI utilise les ressources de référence de StarMade 0.304.7, build 20260628_193755. Elles restent hors Git. Logo long construit à partir du lettrage vectoriel de StarMade-NPCCreator/ui/npccreator.svg et du cube SC existant. Le ruban, la palette et les panneaux reprennent les conventions de NPCCreator et BlockEditor. Licences des dépendances intégrées dans dist/notices.txt.
+`STARMADE_DIR` points to the game root containing Default 64 textures, BlockConfig, BlockTypes and the Isanth Type-PNR-25-B and Trade Outpost blueprints. `STARMADE_CHARACTER` overrides `data/models/character` under `STARMADE_DIR`. The default root is `/srv/StarMade`. CI uses StarMade 0.304.7 reference assets from build 20260628_193755. These stay outside Git.
+
+The wide logo combines the vector lettering from `StarMade-NPCCreator/ui/npccreator.svg` with the existing SC cube. The ribbon, palette and panels follow NPCCreator and BlockEditor conventions. Bundled dependency licenses appear in `dist/notices.txt`.
 
 ```sh
 npm ci --legacy-peer-deps --ignore-scripts
@@ -179,71 +178,72 @@ npm run test:offline
 npm run build
 ```
 
-Les [comparaisons de peinture et de survol 3D](reports/optimisation-peinture.md) décrivent les opérations mesurées, leurs limites et les commandes de reproduction.
+The [painting and 3D hover benchmarks](reports/optimisation-peinture.md) describe the operations, limitations and reproduction commands.
 
-Deux essais plus longs complètent la recette. `npm run test:endurance` enchaîne pendant 30 minutes les changements de document, la peinture, l’annulation et le rétablissement avant de recharger les huit projets et de lire le ZIP exporté. `npm run test:performance` mesure la fréquence des mises à jour rendues dans trois environnements en résolution normale et réduite. Il enregistre la configuration dans `.tmp/performance.json` et échoue si une mesure est sous 60 images par seconde. Exécuter ces commandes séparément pour limiter les interférences de charge.
+Run the two longer tests separately to reduce interference. `npm run test:endurance` cycles through document changes, painting, undo and redo for 30 minutes, then reloads eight projects and reads the exported ZIP. `npm run test:performance` measures rendered update rates in three environments at normal and reduced resolutions. It records the configuration in `.tmp/performance.json` and fails if any result falls below 60 fps.
 
-Pour vérifier le redémarrage complet, exécutez `npm run test:desktop` sur un poste disposant de Chrome stable, Edge stable, Firefox et WebKit de Playwright. Sous Linux sans écran, utilisez `xvfb-run -a npm run test:desktop`. Les variables `CHROME_BIN` et `EDGE_BIN` permettent de désigner les exécutables hors des chemins habituels. Le test ouvre un profil temporaire par navigateur et ferme le serveur local avant de redémarrer chaque navigateur. Il écrit les empreintes des pixels dans `.tmp/desktop-chrome-edge-firefox-webkit.json`. Pour reproduire un échec isolé, utilisez par exemple `npm run test:desktop -- firefox`. Un essai individuel couvre uniquement le navigateur choisi.
+For a full restart test, run `npm run test:desktop` with stable Chrome and Edge and Playwright's Firefox and WebKit installed. On headless Linux, use `xvfb-run -a npm run test:desktop`. Set `CHROME_BIN` and `EDGE_BIN` for nonstandard paths. The test uses a temporary profile per browser and stops the local server before restarting each browser. It writes pixel hashes to `.tmp/desktop-chrome-edge-firefox-webkit.json`. To reproduce an isolated failure, run a single browser, for example `npm run test:desktop -- firefox`. This covers only the selected browser.
 
-Pour simuler une mise à jour, indiquez le dossier du build précédent avec `PREVIOUS_BUILD=/chemin/vers/le/build/précédent npm run test:update`. Le test change de version à adresse constante, ferme le dernier onglet de l’ancienne version et contrôle la reprise des deux documents et de l’historique sans réseau. En usage courant, fermez toutes les fenêtres de l’éditeur pour que le navigateur puisse activer la nouvelle version mise en cache.
+Simulate an update with `PREVIOUS_BUILD=/path/to/previous/build npm run test:update`. The test switches versions at the same address, closes the last old tab and checks offline recovery of two documents and their history. In normal use, close all editor windows to activate a newly cached version.
 
-Pour contrôler les trois moteurs, installez aussi les navigateurs Firefox et WebKit de Playwright avec leurs dépendances Linux, puis exécutez `npm run test:engines`. Les captures de chaque moteur sont produites dans .tmp.
+To test all three engines, also install Playwright's Firefox and WebKit with their Linux dependencies, then run `npm run test:engines`. Screenshots go to `.tmp`.
 
-Pour comparer les rendus animés dans la soute et la station, lancez `npm run test:renderers` avec un affichage disponible pour Firefox. Sur un serveur Linux doté de Xvfb, utilisez `xvfb-run -a npm run test:renderers`. Ce test exige la 3D sur les trois moteurs. Il compare les pixels de la même pose avec et sans réutilisation de l’éclairage, puis vérifie le changement de résolution, les ombres et la rotation.
+To compare animated renders in the cargo hold and station, run `npm run test:renderers` with a display available to Firefox. On Linux with Xvfb, use `xvfb-run -a npm run test:renderers`. This test requires 3D on all three engines. It compares pixels for the same pose with and without lighting reuse, then checks resolution changes, shadows and rotation.
 
-npm start sert une prévisualisation HTTP locale sur le port 8007 si celui-ci est libre. Sur l’hôte de production, utiliser npm run test:live. Les tests instrumentés utilisent leur propre port local et ne dépendent pas du service public.
+`npm start` serves a local HTTP preview on port 8007 if available. On the production host, use `npm run test:live`. Instrumented tests use their own local port independently of the public service.
 
-## Service HTTPS
+## HTTPS service
 
-L’unité dédiée deploy/starmade-skincreator.service utilise /etc/starmade-skincreator.conf, issu de deploy/skincreator.conf. Sa racine /var/www/starmade-skincreator contient uniquement les fichiers du build. Le certificat existant starmade-3d-preview couvre initsysrev.net. Recharger l’unité SkinCreator après renouvellement du certificat. Ne pas lancer le serveur Vite sur ce port en parallèle.
+The dedicated `deploy/starmade-skincreator.service` unit uses `/etc/starmade-skincreator.conf`, based on `deploy/skincreator.conf`. Its root, `/var/www/starmade-skincreator`, contains only build files. The existing `starmade-3d-preview` certificate covers initsysrev.net. Reload the SkinCreator unit after certificate renewal. Keep Vite off this port while the service runs.
 
-La recette Playwright instrumente chaque fichier applicatif de src avec Istanbul et produit coverage/index.html et coverage/coverage-summary.json. Le seuil bloquant est de 100 % par fichier pour lignes, branches, fonctions et instructions. Le build, les tests et les dépendances externes ont un périmètre distinct. La recette HTTPS contrôle le bundle de production avec un profil Chromium vierge. Elle ne lance pas le client StarMade.
+The Playwright suite instruments each application file in `src` with Istanbul and writes `coverage/index.html` and `coverage/coverage-summary.json`. The mandatory per-file threshold is 100% for lines, branches, functions and statements. Build scripts, tests and external dependencies have separate scopes. The HTTPS check tests the production bundle in a fresh Chromium profile without starting the StarMade client.
 
-## Langues et aide
+## Languages and help
 
-Le sélecteur reprend les six langues de NPCCreator. Le navigateur fournit la langue initiale, avec repli en anglais. Le choix reste local et ne touche ni au projet ni à son historique. Les libellés et les rubriques suivent le même ordre de langues dans src/strings.js, src/guide.js et src/reference.js. Les tests contrôlent la présence des six variantes.
+The selector offers the same six languages as NPCCreator. The initial language follows the browser with English as the fallback. The choice stays local and leaves the project and history unchanged. Labels and topics follow the same language order in `src/strings.js`, `src/guide.js` and `src/reference.js`. Tests check all six variants.
 
-- **Aide → Guide de SkinCreator** ouvre les 69 rubriques illustrées. Cliquez sur une capture pour l’agrandir. Échap ferme d’abord le zoom, puis le guide.
-- **Aide → Référence des commandes** ouvre les fiches des commandes. Chaque fiche associe une explication à une rubrique illustrée. Recherchez plusieurs mots, dans l’ordre de votre choix et sans accents. Les boutons Précédent et Suivant parcourent les résultats.
-- Survolez une commande ou placez-y le focus avec Tab pour lire son infobulle. **F1** ouvre l’aide de la commande ou de l’outil courant. Sur écran tactile, utilisez le menu Aide et la recherche. Les raccourcis personnalisés figurent dans **Aide → Raccourcis**.
-- **Essayer** active la vue, le panneau ou l’outil présenté. Les boutons d’ouverture et d’export indiquent explicitement leur action.
+- **Help → SkinCreator guide** opens 69 illustrated topics. Click a screenshot to enlarge it. Esc closes the zoom first, then the guide.
+- **Help → Command reference** opens entries pairing explanations with illustrated topics. Search for several words in any order, ignoring accents. Previous and Next move through results.
+- Hover or focus a command with Tab for a tooltip. **F1** opens help for the current command or tool. On touchscreens, use the Help menu and search. Custom shortcuts appear under **Help → Shortcuts**.
+- **Try it** activates the featured view, panel or tool. Open and export buttons explicitly describe their actions.
 
-Pour actualiser les illustrations après une modification de l’interface, lancez `npm run build`, puis `node test/manual-images.js` avec Chromium Playwright et WebGL. Un profil vierge produit les PNG dans `public/manual` et les coordonnées des repères dans `src/screens.js`. Relancez le build avant la recette des trois moteurs. Le navigateur charge la capture de la rubrique consultée.
+To refresh illustrations after a UI change, run `npm run build`, then `node test/manual-images.js` with Playwright Chromium and WebGL. A fresh profile generates PNGs in `public/manual` and marker coordinates in `src/screens.js`. Rebuild before testing all three engines. The browser loads the screenshot for the current topic.
 
-### Autres commandes
-- Déposer un PNG, un .skinproj ou un .smskin sur l’éditeur ouvre le fichier. Alt + clic prélève une couleur en conservant l’outil de dessin.
-- Le crayon du panneau Calques renomme la sélection. Un nom vide rétablit le libellé automatique. Les noms personnalisés sont enregistrés dans le .skinproj.
-- Le bouton + près du code couleur mémorise une couleur personnalisée. Sélectionner une couleur mémorisée puis utiliser − pour la retirer.
-- La manette exporte une archive standard de quatre PNG sans fichiers annexes. La commande **Exporter .smskin** conserve les entrées supplémentaires.
+### Other controls
 
-## Recette native StarMade
+- Drop a PNG, `.skinproj` or `.smskin` onto the editor to open it. Alt-click samples a color while keeping your drawing tool.
+- The pencil in Layers renames the selected layer. Clear the name to restore the automatic label. The `.skinproj` retains custom names.
+- Click + beside the color code to save a custom color. Select a saved color and click − to remove it.
+- The gamepad exports a standard four-PNG archive without extra files. **Export .smskin** preserves extra entries.
 
-Exécuter `npm run test:game` avec JAVA_HOME pointant vers un JDK 24 graphique, Xvfb, xauth et les bibliothèques OpenGL logicielles. STARMADE_HOME désigne l’installation locale, par défaut /srv/StarMade. Ce test utilise la version HTTPS publiée, écrit dans .tmp et ne nécessite aucun compte de joueur.
+## Native StarMade tests
 
-La recette extrait l’export Chromium avec FileUtil, vérifie les quatre PNG avec ImageUtil, crée les textures avec PlayerSkin.create et contrôle leurs identifiants et dimensions OpenGL. PlayerSkin.createSkinFile réécrit le skin. Le test compare les octets de chaque PNG, rouvre l’archive native dans l’éditeur et vérifie l’export standard. Le jeu et les ressources graphiques restent hors du dépôt.
+Run `npm run test:game` with `JAVA_HOME` pointing to a graphics-capable JDK 24, plus Xvfb, xauth and software OpenGL libraries. `STARMADE_HOME` points to the local installation and defaults to `/srv/StarMade`. The test uses the published HTTPS version, writes to `.tmp` and requires no player account.
+
+The test extracts the Chromium export with `FileUtil`, checks four PNGs with `ImageUtil`, creates textures with `PlayerSkin.create` and verifies OpenGL IDs and dimensions. `PlayerSkin.createSkinFile` rewrites the skin. The test compares each PNG byte for byte, reopens the native archive in the editor and checks standard export. The game and graphics assets stay outside the repository.
 
 ### Signal-12
 
-Ouvrir le [projet modifiable](examples/Signal-12.skinproj) dans l’éditeur ou sélectionner le [skin prêt à jouer](examples/Signal-12.smskin) dans StarMade. Le bras droit du personnage est orange avec deux bandes blanches. Le gauche est cyan avec une seule bande. Les deux traits du casque permettent de contrôler son orientation indépendamment du corps.
+Open the [editable project](examples/Signal-12.skinproj) in the editor or select the [ready-to-play skin](examples/Signal-12.smskin) in StarMade. The character's right arm is orange with two white stripes. The left arm is cyan with one stripe. Two helmet marks let you check its orientation independently of the body.
 
-Avec les mêmes prérequis que la recette native, `npm run test:witness` régénère la tenue dans Chromium sur la compilation locale, vérifie les exemples, les trois vues et les quatre textures après passage dans le jeu. Les résultats se trouvent dans `.tmp/validation/`. Les fichiers d’exemple restent inchangés.
+With the same prerequisites as the native test, `npm run test:witness` regenerates the outfit in Chromium using the local build. It checks the examples, three views and four textures after processing by the game. Results go to `.tmp/validation/`. The example files remain untouched.
 
-Pour vérifier directement la version HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
+To check the HTTPS version on port 8007 directly, run `node test/check-witness.js --live`. This check writes its files separately to `.tmp/validation/live/`.
 
-## Reproduire et contrôler la version publiée 1.0.1
+## Reproducing and verifying release 1.0.1
 
-L’empreinte locale utilise StarMade 0.305.11, build 20261012_094029, avec le plan Isanth Type-PNR-25-B de 1 156 blocs. Pour la version précédente, consultez le [tag v1.0.0](https://github.com/blackcancer/StarMade-SkinCreator/tree/v1.0.0). Pour compiler la branche principale avec les SDK actuels, utilisez `npm run build`.
+The local fingerprint uses StarMade 0.305.11, build 20261012_094029, with the 1,156-block Isanth Type-PNR-25-B blueprint. For the previous version, see [tag v1.0.0](https://github.com/blackcancer/StarMade-SkinCreator/tree/v1.0.0). To build the main branch with current SDKs, use `npm run build`.
 
-`bash test/reproduce.sh` reconstruit les trois bibliothèques liées à partir de leurs révisions Git de référence et compile l’éditeur dans un dossier unique sous `.tmp/`. La commande requiert les dépôts locaux avec leurs dépendances de développement installées, les ressources du jeu et Python 3. Elle conserve le dossier affiché au démarrage. Aucun dépôt voisin n’est modifié. `python3 test/release.py chemin/vers/dist` contrôle les noms et le contenu de tous les fichiers par rapport à [l’empreinte de la version publiée](reports/release.json). Une différence arrête le contrôle.
+`bash test/reproduce.sh` rebuilds the three linked libraries from their reference Git revisions and compiles the editor in a unique directory under `.tmp/`. It requires local repositories with development dependencies installed, game assets and Python 3. It keeps the directory printed at startup and leaves neighboring repositories unchanged. `python3 test/release.py path/to/dist` checks every filename and file's contents against the [release fingerprint](reports/release.json). Any difference stops the check.
 
-### Safari sur macOS
+### Safari on macOS
 
-La recette native utilise Python 3, le pilote fourni par macOS et une copie de la version publiée. Elle ne requiert ni Node ni StarMade sur le Mac. Depuis la racine du dépôt, après [activation de WebDriver dans Safari](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver), la commande est `python3 -B test/safari.py --site chemin/vers/dist`. Elle vérifie la compilation puis sert le site uniquement sur la boucle locale. Le pilote doit annoncer Safari sur Mac. Le résultat est écrit dans `.tmp/webdriver-safari.json` après réussite des deux cycles.
+The native test uses Python 3, the macOS driver and a copy of the release build. The Mac needs neither Node nor StarMade. After [enabling WebDriver in Safari](https://developer.apple.com/documentation/safari-developer-tools/macos-enabling-webdriver), run `python3 -B test/safari.py --site path/to/dist` from the repository root. The script verifies the build and serves it only on loopback. The driver must identify Safari on Mac. After both cycles pass, results go to `.tmp/webdriver-safari.json`.
 
-Le scénario charge une variante de Signal-12 au format historique, contrôle la migration, peint sur les deux vues, annule, rétablit, restaure, consulte l’aide et vérifie les deux formats. Il intercepte les données préparées pour le téléchargement avant la boîte de dialogue du système. Le deuxième cycle ouvre une URL inédite après arrêt du serveur local. La commande `node test/desktop.js webkit` couvre séparément le redémarrage du navigateur et les fichiers effectivement téléchargés dans WebKit Playwright.
+The scenario loads a legacy Signal-12 variant, checks migration, paints in both views, undoes, redoes, restores, opens help and checks both formats. It intercepts download data before the system dialog. The second cycle opens a fresh URL after the local server stops. Separately, `node test/desktop.js webkit` covers browser restart and actual downloads in Playwright WebKit.
 
 ## Distribution
 
-Les révisions Git des SDK et du projet NPCCreator de référence sont fixées dans [la validation GitHub Actions](.github/workflows/validate.yml). Pour le développement, installez les quatre dépôts voisins sous les noms utilisés par le workflow. Compilez Decoder puis StarMade-3D avant l’installation de SkinCreator. La CI extrait les fichiers nécessaires de l’archive officielle vérifiée dans un répertoire temporaire.
+[GitHub Actions validation](.github/workflows/validate.yml) pins SDK and NPCCreator reference revisions. For development, install the four neighboring repositories under the names used by the workflow. Build Decoder and then StarMade-3D before installing SkinCreator. CI extracts required files from the verified official archive into a temporary directory.
 
-La racine npm reste privée pour éviter d’envoyer les dépendances locales. `npm run pack:release` produit les deux archives publiques et `SHA256SUMS` dans `.tmp/packages`. `STARMADE_DIR=/chemin/vers/StarMade bash packaging/consume.sh` installe chaque archive dans un dossier neuf, audite les dépendances et vérifie l’éditeur hors connexion. La publication sur GitHub Packages utilise l’archive vérifiée par son empreinte dans la Release. L’archive sans préfixe est téléchargeable directement depuis la Release.
+The npm root stays private to prevent publishing local dependencies. `npm run pack:release` produces both public archives and `SHA256SUMS` in `.tmp/packages`. `STARMADE_DIR=/path/to/StarMade bash packaging/consume.sh` installs each archive in a fresh directory, audits dependencies and tests offline editing. GitHub Packages uses the release archive verified by checksum. The unscoped archive is available directly from the release.
