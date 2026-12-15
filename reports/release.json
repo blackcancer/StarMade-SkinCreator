@@ -6,5 +6,9 @@
   "1.0.0": {
     "files": 437,
     "sha256": "78774ae8c178bb21e6eb22e5ad8043da326caa8d55c77557c2cb98cb3411722f"
+  },
+  "1.0.1": {
+    "files": 437,
+    "sha256": "f34d4d5bde27803b5c4257e172f7d9dda42c75feecabd38f1e05e48fbea38579"
   }
 }

@@ -91,7 +91,7 @@ export function anatomy(meshes, part, size) {
   const faces = [],
     zones = new Map(),
     mask = surface(size),
-    brush = context(mask);
+    coverage = new ImageData(size, size);
   const chunks = meshes.map((mesh) => {
     const {
       index,
@@ -107,32 +107,38 @@ export function anatomy(meshes, part, size) {
       const triangle = new Triangle(...points);
       const area = part ? 6 : dominant(mesh, ids);
       const f = { tex, points, triangle, area, ids, adjacent: new Map() };
-      if (!zones.has(area)) zones.set(area, context(surface(size)));
+      if (!zones.has(area)) zones.set(area, new ImageData(size, size));
       const partMask = zones.get(area);
       faces.push(f);
       triangles.push(f);
       // Sample at pixel centres so shared edges between triangles stay covered.
       const [a, b, c] = tex.map((v) => v.clone().multiplyScalar(size));
-      const min = a.clone().min(b).min(c).floor(),
-        max = a.clone().max(b).max(c).ceil();
+      const min = a.clone().min(b).min(c).floor().clampScalar(0, size),
+        max = a.clone().max(b).max(c).ceil().clampScalar(0, size);
       const cross = (u, v, x, y) =>
         (v.x - u.x) * (y - u.y) - (v.y - u.y) * (x - u.x);
       for (let y = min.y; y < max.y; y++)
         for (let x = min.x; x < max.x; x++) {
-          const tests = [
-            cross(a, b, x + 0.5, y + 0.5),
-            cross(b, c, x + 0.5, y + 0.5),
-            cross(c, a, x + 0.5, y + 0.5),
-          ];
-          if (Math.min(...tests) >= 0 || Math.max(...tests) <= 0) {
-            brush.fillRect(x, y, 1, 1);
-            partMask.fillRect(x, y, 1, 1);
+          const ab = cross(a, b, x + 0.5, y + 0.5),
+            bc = cross(b, c, x + 0.5, y + 0.5),
+            ca = cross(c, a, x + 0.5, y + 0.5);
+          if (Math.min(ab, bc, ca) >= 0 || Math.max(ab, bc, ca) <= 0) {
+            const alpha = 4 * (y * size + x) + 3;
+            coverage.data[alpha] = partMask.data[alpha] = 255;
           }
         }
     }
     mesh.userData.faces = triangles;
     return { mesh, triangles };
   });
+  // Upload each UV mask once instead of issuing two canvas calls per texel.
+  context(mask).putImageData(coverage, 0, 0);
+  const zoneCanvases = new Map();
+  for (const [area, image] of zones) {
+    const canvas = surface(size);
+    context(canvas).putImageData(image, 0, 0);
+    zoneCanvases.set(area, canvas);
+  }
   edges(faces);
   const labels = [];
   for (const area of new Set(faces.map((f) => f.area))) {
@@ -152,7 +158,7 @@ export function anatomy(meshes, part, size) {
   return {
     mask,
     seams: seamGroups(faces, size),
-    zone: (id) => zones.get(id).canvas,
+    zone: (id) => zoneCanvases.get(id),
     show(visible) {
       for (const { mesh, triangles } of chunks) {
         const keep = triangles.filter((f) => visible[f.area]);

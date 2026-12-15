@@ -44,39 +44,45 @@ export function adjust(canvas, layer) {
   const mask = layer.mask && context(layer.mask).getImageData(0, 0, n, n).data;
   const a = layer.adjust,
     palette = a.palette?.map(rgb),
+    lookup = new Map(),
     tone = new Color(),
     out = {};
   for (let i = 0; i < d.length; i += 4) {
     if (!d[i + 3]) continue;
     const weight = (layer.opacity / 100) * (mask ? mask[i + 3] / 255 : 1);
-    let result;
-    if (palette) {
-      let best = Infinity;
-      for (const entry of palette) {
-        const distance =
-          (entry[0] - d[i]) ** 2 +
-          (entry[1] - d[i + 1]) ** 2 +
-          (entry[2] - d[i + 2]) ** 2;
-        if (distance < best) {
-          best = distance;
-          result = entry;
+    // Cache the unblended colour only. Mask coverage varies per pixel.
+    const key = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
+    let result = lookup.get(key);
+    if (!result) {
+      if (palette) {
+        let best = Infinity;
+        for (const entry of palette) {
+          const distance =
+            (entry[0] - d[i]) ** 2 +
+            (entry[1] - d[i + 1]) ** 2 +
+            (entry[2] - d[i + 2]) ** 2;
+          if (distance < best) {
+            best = distance;
+            result = entry;
+          }
         }
+      } else {
+        tone.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255).getHSL(out);
+        tone.setHSL(out.h + a.toneHue / 360, out.s + a.saturation / 100, out.l);
+        result = [tone.r, tone.g, tone.b].map(
+          (x) =>
+            255 *
+            Math.max(
+              0,
+              Math.min(
+                1,
+                (x - 0.5) * (1 + a.contrast / 100) + 0.5 + a.brightness / 100,
+              ),
+            ) **
+              (100 / a.gamma),
+        );
       }
-    } else {
-      tone.setRGB(d[i] / 255, d[i + 1] / 255, d[i + 2] / 255).getHSL(out);
-      tone.setHSL(out.h + a.toneHue / 360, out.s + a.saturation / 100, out.l);
-      result = [tone.r, tone.g, tone.b].map(
-        (x) =>
-          255 *
-          Math.max(
-            0,
-            Math.min(
-              1,
-              (x - 0.5) * (1 + a.contrast / 100) + 0.5 + a.brightness / 100,
-            ),
-          ) **
-            (100 / a.gamma),
-      );
+      lookup.set(key, result);
     }
     for (let k = 0; k < 3; k++) d[i + k] += (result[k] - d[i + k]) * weight;
   }
@@ -92,13 +98,13 @@ function dominant(canvas) {
   const counts = new Map();
   for (let i = 0; i < d.length; i += 4)
     if (d[i + 3]) {
-      const code = hex([d[i], d[i + 1], d[i + 2]]);
+      const code = (d[i] << 16) | (d[i + 1] << 8) | d[i + 2];
       counts.set(code, (counts.get(code) || 0) + 1);
     }
   return [...counts]
     .sort((a, b) => b[1] - a[1])
     .slice(0, 16)
-    .map((entry) => entry[0]);
+    .map(([code]) => "#" + code.toString(16).padStart(6, "0"));
 }
 export function colorLab({
   color,

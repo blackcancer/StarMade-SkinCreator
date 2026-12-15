@@ -200,6 +200,8 @@ export function sceneTools(view, cameras, download) {
   sync();
   const box = $("cube");
   function turn() {
+    // OrbitControls can notify us before the deferred WebGL draw.
+    view.camera.updateMatrixWorld();
     const m = view.camera.matrixWorldInverse.clone().setPosition(0, 0, 0);
     // Convert the camera basis from Y-up to CSS's downward Y.
     for (const index of [1, 4, 6, 9]) m.elements[index] *= -1;

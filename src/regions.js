@@ -15,31 +15,43 @@ function solid(n) {
   return mask;
 }
 
-// Two one-dimensional passes keep the cost linear in brush radius.
-// Outside the texture is always empty, including during erosion.
+// A monotonic queue holds candidate extrema for a moving row or column.
+// Each texel enters once and leaves at most once, regardless of radius.
 export function grow(mask, radius, expand) {
   const n = mask.width;
-  let pixels = context(mask).getImageData(0, 0, n, n);
-  for (const horizontal of [true, false]) {
-    const result = new ImageData(n, n);
-    for (let y = 0; y < n; y++)
+  const source = context(mask).getImageData(0, 0, n, n).data;
+  const row = new Uint8Array(n * n * 4),
+    queue = new Uint32Array(n);
+  const image = new ImageData(n, n);
+  function pass(input, output) {
+    for (let line = 0; line < n; line++) {
+      const start = 4 * line * n + 3;
+      let head = 0,
+        tail = 0,
+        right = 0;
       for (let x = 0; x < n; x++) {
-        let v = expand ? 0 : 255;
-        for (let d = -radius; d <= radius; d++) {
-          const a = horizontal ? x + d : x,
-            b = horizontal ? y : y + d;
-          const alpha =
-            a < 0 || b < 0 || a >= n || b >= n
-              ? 0
-              : pixels.data[4 * (b * n + a) + 3];
-          v = expand ? Math.max(alpha, v) : Math.min(alpha, v);
+        while (head < tail && queue[head] < x - radius) head++;
+        const end = Math.min(n - 1, x + radius);
+        while (right <= end) {
+          const value = input[start + 4 * right];
+          while (head < tail) {
+            const last = input[start + 4 * queue[tail - 1]];
+            if (expand ? last > value : last < value) break;
+            tail--;
+          }
+          queue[tail++] = right++;
         }
-        result.data[4 * (y * n + x) + 3] = v;
+        // Outside is transparent. In erosion, this forces a zero border.
+        if (!expand && (x < radius || x + radius >= n)) continue;
+        // Transpose each pass so both scan contiguous rows.
+        output[4 * (x * n + line) + 3] = input[start + 4 * queue[head]];
       }
-    pixels = result;
+    }
   }
+  pass(source, row);
+  pass(row, image.data);
   const result = surface(n);
-  context(result).putImageData(pixels, 0, 0);
+  context(result).putImageData(image, 0, 0);
   return result;
 }
 export function combine(original, part, mode) {

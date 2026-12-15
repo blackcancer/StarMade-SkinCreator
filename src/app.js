@@ -294,11 +294,11 @@ $("fixSeams").onclick = () => {
   });
   commit();
 };
-function preview() {
+function preview({ singleMap } = {}) {
   seams();
   clearImprint();
   compose(index);
-  compose(index ^ 1);
+  if (!singleMap) compose(index ^ 1);
   copy($("atlas"), maps[index]);
   const refs = stack().filter((l) => l.reference && l.visible && !hidden(l));
   const overlay = $("referenceMap");
@@ -310,7 +310,7 @@ function preview() {
       refs.map((l) => ({ ...l, reference: false, clip: false })),
     );
   }
-  view?.refresh();
+  view?.refresh(singleMap ? index : undefined);
 }
 function panel() {
   seams();
@@ -1153,9 +1153,11 @@ function startPaint(p, vertices) {
     o.alphaLock = target.alphaLock;
     return stroke(target.canvas, o, p);
   });
-  return (points) => {
-    for (const brush of brushes) brush(points);
-  };
+  function draw(points, defer) {
+    for (const brush of brushes) brush(points, defer);
+  }
+  draw.singleMap = brushes.length === 1;
+  return draw;
 }
 
 action("selectPart", () => {
@@ -1297,7 +1299,7 @@ for (const id of ["model", "paper"]) {
       lag: shapes.includes(tool) ? 0 : number("stabilize") / 100,
     };
     el.setPointerCapture(e.pointerId);
-    preview();
+    preview({ singleMap: draw.singleMap });
   };
   el.onpointermove = (e) => {
     if (drag?.pan) {
@@ -1363,6 +1365,7 @@ for (const id of ["model", "paper"]) {
     const steps = flat
       ? 1
       : Math.max(1, Math.ceil(Math.hypot(stepX, stepY) / 3));
+    const samples = [];
     for (let i = 1; i <= steps; i++) {
       const hit =
         i === steps
@@ -1378,12 +1381,14 @@ for (const id of ["model", "paper"]) {
       const last = drag.last;
       hit.join =
         flat || (last && Math.hypot(last.x - hit.x, last.y - hit.y) < 12);
-      drag.draw(gesturePoints(hit, last, e));
+      samples.push(gesturePoints(hit, last, e));
       drag.last = hit;
     }
+    for (const [i, points] of samples.entries())
+      drag.draw(points, i + 1 < samples.length);
     drag.x = e.clientX;
     drag.y = e.clientY;
-    preview();
+    preview({ singleMap: drag.draw.singleMap });
   };
   el.onpointerup = (e) => {
     if (drag?.lag) el.onpointermove(e);

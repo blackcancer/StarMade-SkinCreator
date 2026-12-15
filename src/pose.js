@@ -4,6 +4,19 @@ import { Box3, Vector3, Float32BufferAttribute } from "three";
 // use the same local displacement *after* skeletal animation.
 export function articulated(meshes, h) {
   const shift = { value: 0 };
+  // GPU skinning handles display. CPU queries share exact vertex positions
+  // until a mixer, a bone control or the exploded view changes the pose.
+  let revision = 1,
+    dirty = true;
+  function invalidate() {
+    revision++;
+    dirty = true;
+  }
+  function updateBounds() {
+    if (!dirty) return;
+    for (const mesh of meshes) mesh.boundingSphere = null;
+    dirty = false;
+  }
   for (const mesh of meshes) {
     const geometry = (mesh.geometry = mesh.geometry.toNonIndexed());
     const offsets = new Float32BufferAttribute(
@@ -33,11 +46,18 @@ export function articulated(meshes, h) {
     }
     const vertex = mesh.getVertexPosition.bind(mesh),
       offset = new Vector3();
-    mesh.getVertexPosition = (id, out) =>
-      vertex(id, out).addScaledVector(
-        offset.fromBufferAttribute(offsets, id),
-        shift.value,
-      );
+    const stamps = new Float64Array(offsets.count);
+    const positions = new Float64Array(offsets.count * 3);
+    mesh.getVertexPosition = (id, out) => {
+      if (stamps[id] !== revision) {
+        vertex(id, out)
+          .addScaledVector(offset.fromBufferAttribute(offsets, id), shift.value)
+          .toArray(positions, id * 3);
+        stamps[id] = revision;
+        return out;
+      }
+      return out.fromArray(positions, id * 3);
+    };
     mesh.material.onBeforeCompile = (shader) => {
       shader.uniforms.separation = shift;
       shader.vertexShader =
@@ -49,9 +69,11 @@ export function articulated(meshes, h) {
     };
   }
   return {
+    invalidate,
+    updateBounds,
     separate(amount) {
       shift.value = amount;
-      for (const mesh of meshes) mesh.boundingSphere = null;
+      invalidate();
     },
     focus(area, camera, controls) {
       const box = new Box3();

@@ -53,7 +53,7 @@ export function environment(scene, h, renderer, camera, rings) {
   scene.add(stars);
   const cut = new T.Plane();
   renderer.localClippingEnabled = true;
-  // Only consecutive animation frames with a fixed camera can share lighting.
+  // Brush previews and animation can reuse a fixed room until the next scene change.
   // Replay it on the original clipped geometry so walls still write depth.
   const origin = new T.Vector2();
   const cached = new T.ShaderMaterial({

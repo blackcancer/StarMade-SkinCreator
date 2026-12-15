@@ -2,7 +2,7 @@ import * as T from "three";
 import { clone } from "./paint.js";
 import { t } from "./locale.js";
 const $ = (id) => document.getElementById(id);
-export function cast({ scene, meshes, group, h, render }) {
+export function cast({ scene, meshes, group, h, render, invalidate }) {
   const joints = new Map(),
     bone = $("bone"),
     axes = ["axisX", "axisY", "axisZ"].map($);
@@ -33,7 +33,7 @@ export function cast({ scene, meshes, group, h, render }) {
     );
     for (const [joint, q] of item.original)
       joint.quaternion.copy(q).multiply(delta);
-    for (const m of meshes.flat()) m.boundingSphere = null;
+    invalidate();
   }
   for (const axis of axes)
     axis.oninput = () => {

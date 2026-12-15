@@ -41,6 +41,26 @@ export async function backdrop(page) {
     const samples = [];
     // Sample in the frame that renders the pose, before browser compositing.
     try {
+      // Two brush previews should reuse the static cabin, then a change
+      // of lighting must discard it before the next brush preview.
+      const rect = canvas.getBoundingClientRect();
+      const hover = (dx) => {
+        canvas.dispatchEvent(
+          new PointerEvent("pointermove", {
+            clientX: rect.left + rect.width / 2 + dx,
+            clientY: rect.top + rect.height / 2,
+          }),
+        );
+        return pixels();
+      };
+      const firstHover = hover(-12);
+      const nextHover = hover(12);
+      const hoverCopies = copies;
+      $("power").dispatchEvent(new Event("input"));
+      const hoverError = difference(nextHover, pixels());
+      hover(0);
+      const recaptured = copies;
+      canvas.dispatchEvent(new PointerEvent("pointerleave"));
       change("animation", "StandWalkN");
       await frames(4);
       for (const room of ["isanth", "outpost"]) {
@@ -74,6 +94,10 @@ export async function backdrop(page) {
       await frames(3);
       $("shadows").click();
       return {
+        hoverCopies,
+        hoverError,
+        recaptured,
+        brushMoved: difference(firstHover, nextHover),
         samples,
         refreshed,
         resizeError,
@@ -89,6 +113,10 @@ export async function backdrop(page) {
   });
   console.log("Animated scenery", results);
   assert.equal(results.error, 0);
+  assert.equal(results.hoverCopies, 1);
+  assert.equal(results.recaptured, 2);
+  assert.ok(results.brushMoved > 0);
+  assert.ok(results.hoverError < 0.5);
   assert.equal(results.refreshed, 2);
   assert.ok(results.resizeError < 0.5);
   assert.equal(results.bypass, 0);

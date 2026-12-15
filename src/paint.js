@@ -21,29 +21,40 @@ export function region(canvas, point, tolerance, global) {
     mask = surface(n),
     out = context(mask);
   const pixels = context(canvas).getImageData(0, 0, n, n).data;
-  const seed = point.y * n + point.x,
-    seen = new Uint8Array(n * n);
-  const pending = global ? Array.from(seen.keys()) : [seed];
-  while (pending.length) {
-    const p = pending.pop();
-    if (seen[p]) continue;
-    seen[p] = 1;
-    let difference = 0;
+  const seed = 4 * (point.y * n + point.x);
+  const image = out.createImageData(n, n);
+  function matches(p) {
     for (let k = 0; k < 4; k++)
-      difference = Math.max(
-        difference,
-        Math.abs(pixels[seed * 4 + k] - pixels[p * 4 + k]),
-      );
-    if (difference > tolerance) continue;
-    const x = p % n,
-      y = Math.floor(p / n);
-    out.fillRect(x, y, 1, 1);
-    if (global) continue;
-    if (x > 0) pending.push(p - 1);
-    if (x < n - 1) pending.push(p + 1);
-    if (y > 0) pending.push(p - n);
-    if (y < n - 1) pending.push(p + n);
+      if (Math.abs(pixels[seed + k] - pixels[4 * p + k]) > tolerance)
+        return false;
+    return true;
   }
+  if (global) {
+    for (let p = 0; p < n * n; p++) if (matches(p)) image.data[4 * p + 3] = 255;
+  } else {
+    // Mark on insertion so even a full texture fits in n² queue slots.
+    const queue = new Uint32Array(n * n),
+      seen = new Uint8Array(n * n);
+    let count = 0;
+    function enqueue(p) {
+      if (seen[p]) return;
+      seen[p] = 1;
+      if (matches(p)) {
+        queue[count++] = p;
+        image.data[4 * p + 3] = 255;
+      }
+    }
+    enqueue(seed / 4);
+    for (let i = 0; i < count; i++) {
+      const p = queue[i],
+        x = p % n;
+      if (x > 0) enqueue(p - 1);
+      if (x < n - 1) enqueue(p + 1);
+      if (p >= n) enqueue(p - n);
+      if (p < n * (n - 1)) enqueue(p + n);
+    }
+  }
+  out.putImageData(image, 0, 0);
   return mask;
 }
 // Restrict any raster operation (including cuts, transforms and effects) to
@@ -54,12 +65,14 @@ export function constrain(canvas, base, { selection, protection, alphaLock }) {
     c = context(canvas),
     result = c.getImageData(0, 0, n, n);
   const old = context(base).getImageData(0, 0, n, n).data;
+  const before = new Uint32Array(old.buffer),
+    after = new Uint32Array(result.data.buffer);
   const masks = [selection, protection]
     .filter(Boolean)
     .map((m) => context(m).getImageData(0, 0, n, n).data);
   for (let i = 3; i < old.length; i += 4) {
     if (masks.some((m) => m[i] < 128) || (alphaLock && result.data[i] === 0)) {
-      result.data.set(old.subarray(i - 3, i + 1), i - 3);
+      after[i >> 2] = before[i >> 2];
     } else if (alphaLock) result.data[i] = old[i];
   }
   c.putImageData(result, 0, 0);
@@ -365,7 +378,7 @@ export function stroke(canvas, o, start) {
     pen.drawImage(path, 0, 0);
   }
   const prev = [];
-  return (points) => {
+  return (points, defer = false) => {
     for (const [slot, point] of points.entries()) {
       if (point.force !== undefined) {
         const scale = ["size", "both"].includes(o.pressure) ? point.force : 1;
@@ -386,6 +399,8 @@ export function stroke(canvas, o, start) {
       else stamp(point.x, point.y);
       prev[slot] = point;
     }
+    // A pointer event may cover many ray hits. Only its final mask is visible.
+    if (defer) return;
     let ink = mask;
     if (effect || o.tool === "clone") {
       ink = surface(n);

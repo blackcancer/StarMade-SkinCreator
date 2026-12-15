@@ -9,7 +9,16 @@ import { tagValid } from "../src/organization.js";
 import { defaultEffects, validEffects } from "../src/effects.js";
 import { defaults, validAdjustment } from "../src/colors.js";
 import { zipSync, unzipSync } from "fflate";
-import { Vector2, Vector3, Line3 } from "three";
+import {
+  Vector2,
+  Vector3,
+  Line3,
+  PlaneGeometry,
+  SkinnedMesh,
+  Sphere,
+} from "three";
+import { articulated } from "../src/pose.js";
+import { grow } from "../src/regions.js";
 import { bounds, selectionEditor } from "../src/selection.js";
 import { bridge } from "../src/anatomy.js";
 import {
@@ -172,7 +181,49 @@ async function checkOffline() {
   );
 }
 
+function checkPoseCache() {
+  const mesh = new SkinnedMesh(new PlaneGeometry());
+  mesh.userData.faces = [{ area: 2 }, { area: 2 }];
+  let evaluations = 0,
+    move = 0;
+  mesh.applyBoneTransform = (i, out) => out;
+  const original = mesh.getVertexPosition.bind(mesh);
+  mesh.getVertexPosition = (i, out) => {
+    evaluations++;
+    original(i, out).y += move;
+    return out;
+  };
+  const pose = articulated([mesh], 1);
+  const position = () => mesh.getVertexPosition(0, new Vector3());
+  const first = position();
+  check(
+    first.equals(position()) && evaluations === 1,
+    "Pose shared by repeated picks",
+  );
+  mesh.boundingSphere = new Sphere();
+  move = 2;
+  pose.invalidate();
+  check(
+    position().y === first.y + 2 && evaluations === 2,
+    "Pick follows a changed pose",
+  );
+  pose.updateBounds();
+  check(mesh.boundingSphere === null, "Clear stale pick bounds");
+  mesh.computeBoundingSphere();
+  const bounds = mesh.boundingSphere;
+  pose.updateBounds();
+  check(mesh.boundingSphere === bounds, "Keep current pick bounds");
+  pose.separate(1);
+  check(
+    Math.abs(position().x - first.x - 0.23) < 1e-6,
+    "Spread updates cached vertices",
+  );
+  mesh.geometry.dispose();
+  mesh.material.dispose();
+}
+
 export async function verifyRaster() {
+  checkPoseCache();
   await checkOffline();
   let exceeds = false;
   try {
@@ -548,6 +599,55 @@ export async function verifyRaster() {
     moved.left === scaled.left + 2 && moved.top === scaled.top + 3,
     "Translation",
   );
+  // The UI can send multiple 3D samples per pointer event. Composite only
+  // after the last sample, preserving both independent mirror paths.
+  const batched = surface(n),
+    direct = surface(n);
+  const batch = stroke(batched, opt, point),
+    single = stroke(direct, opt, point);
+  const firstPair = [point, { x: 29, y: 12 }];
+  const nextPair = [
+    { x: 7, y: 8, join: true },
+    { x: 22, y: 12, join: true },
+  ];
+  batch(firstPair, true);
+  check(!bounds(batched), "Intermediate samples stay on the scratch mask");
+  batch(nextPair);
+  single(firstPair);
+  single(nextPair);
+  check(
+    batched.toDataURL() === direct.toDataURL(),
+    "Stroke batching preserves pixels",
+  );
+  const probe = surface(9);
+  const field = context(probe).createImageData(9, 9);
+  for (let i = 0; i < 81; i++) field.data[4 * i + 3] = (i * 73 + 47) % 256;
+  context(probe).putImageData(field, 0, 0);
+  for (const expand of [true, false])
+    for (const radius of [1, 3, 9]) {
+      const actual = context(grow(probe, radius, expand)).getImageData(
+        0,
+        0,
+        9,
+        9,
+      ).data;
+      for (let y = 0; y < 9; y++)
+        for (let x = 0; x < 9; x++) {
+          let expected = expand ? 0 : 255;
+          for (let j = y - radius; j <= y + radius; j++)
+            for (let i = x - radius; i <= x + radius; i++) {
+              const a =
+                i < 0 || j < 0 || i >= 9 || j >= 9
+                  ? 0
+                  : field.data[4 * (j * 9 + i) + 3];
+              expected = (expand ? Math.max : Math.min)(expected, a);
+            }
+          check(
+            actual[4 * (y * 9 + x) + 3] === expected,
+            "Sliding mask extrema including edges",
+          );
+        }
+    }
   const draw = stroke(canvas, opt, point);
   draw([point]);
   const a = { adjacent: new Map() },
@@ -648,6 +748,38 @@ export async function verifyRaster() {
       "Tolerance and connectivity",
     );
   }
+  const boundary = surface(4);
+  paint(boundary, 3, 0, 1, 1, "#112233");
+  paint(boundary, 0, 1, 1, 1, "#112233");
+  paint(boundary, 2, 1, 1, 1, "#112233");
+  paint(boundary, 3, 1, 1, 1, "#11223380");
+  const connected = region(boundary, { x: 3, y: 0 }, 0, false);
+  check(
+    pixel(connected, 3, 0)[3] === 255 &&
+      !pixel(connected, 0, 1)[3] &&
+      !pixel(connected, 2, 1)[3] &&
+      !pixel(connected, 3, 1)[3],
+    "Fill respects row boundaries, diagonals and alpha",
+  );
+  const all = context(
+    region(boundary, { x: 3, y: 3 }, 255, false),
+  ).getImageData(0, 0, 4, 4);
+  check(
+    all.data.every((v, i) => v === (i % 4 === 3 ? 255 : 0)),
+    "Full flood reaches all four corners",
+  );
+  const graded = surface(n);
+  paint(graded, 0, 0, n, n, "#00000080");
+  const correction = {
+    ...mod,
+    mask: graded,
+    adjust: { palette: ["#ff8080", "#018080"] },
+  };
+  flatten(out, [base, correction]);
+  check(
+    pixel(out, 10, 10)[0] === 192,
+    "Palette ties keep the first colour and blend with mask alpha",
+  );
   const canvases = [256, 256, 128, 128].map(surface);
   const first = layer(canvases[0]);
   first.group = 1;

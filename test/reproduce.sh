@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the editor with the precise local SDK revisions used by rc.3 and 1.0.0.
+# Build the editor with the precise local SDK revisions used by 1.0.1.
 set -euo pipefail
 root=$PWD
 mkdir -p .tmp
@@ -37,8 +37,8 @@ function extract_library() {
   done
   node "$source/node_modules/typescript/bin/tsc" -p "$dest/$config"
 }
-extract_library starmade-decoder 969aff69732b0b1c003b2ed5ce828e12cc772989 tsconfig.json
-extract_library starmade-3d cf572ca8800c483b772b758f10e754fb38941815 tsconfig.json tsconfig.build.json
+extract_library starmade-decoder b1b85001f7cbb02aee7adac0d523cbe1e2363bae tsconfig.json
+extract_library starmade-3d f160edaeb804a5918733673afb56d68128648f09 tsconfig.json tsconfig.build.json
 extract_library three-ogremax-loader 5f538b638090e1c2ab4158541ebc0c652a40763d OgreMaxLoader.js
 (cd "$work" && node build.js)
 python3 test/release.py "$work/dist"

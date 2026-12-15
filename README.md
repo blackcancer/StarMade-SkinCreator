@@ -2,22 +2,26 @@
 
 [Éditeur en ligne](https://initsysrev.net:8007/) · Interface en six langues. Le navigateur traite les fichiers et les pixels localement. Le serveur fournit les fichiers statiques de l’application et les ressources du personnage.
 
-[![GitHub Actions](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml/badge.svg)](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml) · [Release](https://github.com/blackcancer/StarMade-SkinCreator/releases/tag/v1.0.0) · [npm](https://www.npmjs.com/package/starmade-skincreator)
+[![GitHub Actions](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml/badge.svg)](https://github.com/blackcancer/StarMade-SkinCreator/actions/workflows/validate.yml) · [Release](https://github.com/blackcancer/StarMade-SkinCreator/releases/tag/v1.0.1) · [GitHub Packages](https://github.com/blackcancer/StarMade-SkinCreator/pkgs/npm/starmade-skincreator)
 
 ## Installation locale rapide
 
-Utilisez de préférence Node.js 24. Avec une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail hors du dépôt. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
+Node.js 24 ou supérieur est requis. Avec une installation de StarMade contenant les plans d’origine, lancez ces commandes dans un dossier de travail hors du dépôt. Adaptez le premier chemin à votre installation. Le dossier de sortie doit être nouveau.
 
 ```sh
-npx --yes starmade-skincreator@1.0.0 "/chemin/vers/StarMade" skincreator-site
+npx --yes --package=https://github.com/blackcancer/StarMade-SkinCreator/releases/download/v1.0.1/starmade-skincreator-1.0.1.tgz starmade-skincreator "/chemin/vers/StarMade" skincreator-site
 npx --yes http-server -a 127.0.0.1 -p 8007 -c-1 skincreator-site
 ```
 
 Ouvrez [l’éditeur local](http://127.0.0.1:8007/). Le premier programme lit les fichiers du jeu sans modifier l’installation. Il crée un site statique pour votre usage local. Pour changer d’installation, générez le site dans un autre dossier.
 
-Sur GitHub Packages, le nom est `@blackcancer/starmade-skincreator`. Après [configuration de npm pour GitHub Packages](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), utilisez `npm exec --package=@blackcancer/starmade-skincreator@1.0.0 -- starmade-skincreator "/chemin/vers/StarMade" skincreator-site`. Les deux paquets proposent la même commande. Les archives de la Release peuvent aussi être installées avec `npm install ./starmade-skincreator-1.0.0.tgz`.
+Sur GitHub Packages, le nom est `@blackcancer/starmade-skincreator`. Après [configuration de npm pour GitHub Packages](https://docs.github.com/packages/working-with-a-github-packages-registry/working-with-the-npm-registry), utilisez `npm exec --package=@blackcancer/starmade-skincreator@1.0.1 -- starmade-skincreator "/chemin/vers/StarMade" skincreator-site`. Les deux paquets proposent la même commande. Les archives de la Release peuvent aussi être installées avec `npm install ./starmade-skincreator-1.0.1.tgz`.
 
 Projet communautaire indépendant. Le code d’InitSysRev est sous [licence MIT](LICENSE). StarMade et ses ressources appartiennent à leurs titulaires respectifs. Le jeu, ses maillages, ses textures et ses plans ne sont pas redistribués dans les paquets. Les composants tiers restent soumis à leurs propres licences, reprises dans `notices.txt`. Voir les [conditions de StarMade](https://star-made.org/terms/).
+
+## Version 1.0.1
+
+Cette version adopte Node.js 24, StarMade-Decoder 2.5.2 et StarMade-3D 1.4.2. Les cinq opérations de peinture mesurées sont de 12,56 à 44,97 fois plus rapides. Le survol 3D à caméra fixe gagne un facteur de 1,09 à 3,52 selon la scène. Le seuil de 60 images/s reste hors de portée en rendu logiciel sur le serveur de test. Consultez le [rapport de performance](reports/optimisation-peinture.md) pour les conditions et les limites des mesures.
 
 ## Version 1.0.0
 
@@ -175,6 +179,8 @@ npm run test:offline
 npm run build
 ```
 
+Les [comparaisons de peinture et de survol 3D](reports/optimisation-peinture.md) décrivent les opérations mesurées, leurs limites et les commandes de reproduction.
+
 Deux essais plus longs complètent la recette. `npm run test:endurance` enchaîne pendant 30 minutes les changements de document, la peinture, l’annulation et le rétablissement avant de recharger les huit projets et de lire le ZIP exporté. `npm run test:performance` mesure la fréquence des mises à jour rendues dans trois environnements en résolution normale et réduite. Il enregistre la configuration dans `.tmp/performance.json` et échoue si une mesure est sous 60 images par seconde. Exécuter ces commandes séparément pour limiter les interférences de charge.
 
 Pour vérifier le redémarrage complet, exécutez `npm run test:desktop` sur un poste disposant de Chrome stable, Edge stable, Firefox et WebKit de Playwright. Sous Linux sans écran, utilisez `xvfb-run -a npm run test:desktop`. Les variables `CHROME_BIN` et `EDGE_BIN` permettent de désigner les exécutables hors des chemins habituels. Le test ouvre un profil temporaire par navigateur et ferme le serveur local avant de redémarrer chaque navigateur. Il écrit les empreintes des pixels dans `.tmp/desktop-chrome-edge-firefox-webkit.json`. Pour reproduire un échec isolé, utilisez par exemple `npm run test:desktop -- firefox`. Un essai individuel couvre uniquement le navigateur choisi.
@@ -224,9 +230,9 @@ Avec les mêmes prérequis que la recette native, `npm run test:witness` régén
 
 Pour vérifier directement la version HTTPS sur le port 8007, lancer `node test/check-witness.js --live`. Les fichiers de ce contrôle sont séparés dans `.tmp/validation/live/`.
 
-## Reproduire et contrôler la version publiée 1.0.0
+## Reproduire et contrôler la version publiée 1.0.1
 
-Pour vérifier la version historique, utilisez les ressources StarMade 0.304.7 de la livraison. Le script conserve les révisions d’origine de Decoder et de StarMade-3D. Pour compiler la branche principale avec les SDK actuels, utilisez `npm run build`.
+L’empreinte locale utilise StarMade 0.305.11, build 20261012_094029, avec le plan Isanth Type-PNR-25-B de 1 156 blocs. Pour la version précédente, consultez le [tag v1.0.0](https://github.com/blackcancer/StarMade-SkinCreator/tree/v1.0.0). Pour compiler la branche principale avec les SDK actuels, utilisez `npm run build`.
 
 `bash test/reproduce.sh` reconstruit les trois bibliothèques liées à partir de leurs révisions Git de référence et compile l’éditeur dans un dossier unique sous `.tmp/`. La commande requiert les dépôts locaux avec leurs dépendances de développement installées, les ressources du jeu et Python 3. Elle conserve le dossier affiché au démarrage. Aucun dépôt voisin n’est modifié. `python3 test/release.py chemin/vers/dist` contrôle les noms et le contenu de tous les fichiers par rapport à [l’empreinte de la version publiée](reports/release.json). Une différence arrête le contrôle.
 
@@ -240,4 +246,4 @@ Le scénario charge une variante de Signal-12 au format historique, contrôle la
 
 Les révisions Git des SDK et du projet NPCCreator de référence sont fixées dans [la validation GitHub Actions](.github/workflows/validate.yml). Pour le développement, installez les quatre dépôts voisins sous les noms utilisés par le workflow. Compilez Decoder puis StarMade-3D avant l’installation de SkinCreator. La CI extrait les fichiers nécessaires de l’archive officielle vérifiée dans un répertoire temporaire.
 
-La racine npm reste privée pour éviter d’envoyer les dépendances locales. `npm run pack:release` produit les deux archives publiques et `SHA256SUMS` dans `.tmp/packages`. `STARMADE_DIR=/chemin/vers/StarMade bash packaging/consume.sh` installe chaque archive dans un dossier neuf, audite les dépendances et vérifie l’éditeur hors connexion. La publication sur GitHub Packages utilise l’archive vérifiée par son empreinte dans la Release. La publication npm utilise l’archive sans préfixe de la même Release.
+La racine npm reste privée pour éviter d’envoyer les dépendances locales. `npm run pack:release` produit les deux archives publiques et `SHA256SUMS` dans `.tmp/packages`. `STARMADE_DIR=/chemin/vers/StarMade bash packaging/consume.sh` installe chaque archive dans un dossier neuf, audite les dépendances et vérifie l’éditeur hors connexion. La publication sur GitHub Packages utilise l’archive vérifiée par son empreinte dans la Release. L’archive sans préfixe est téléchargeable directement depuis la Release.

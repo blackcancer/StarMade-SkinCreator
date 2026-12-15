@@ -105,7 +105,9 @@ export async function sceneView(canvas, maps) {
   controls.mouseButtons.RIGHT = T.MOUSE.ROTATE;
   controls.touches.ONE = null;
   const backdrop = environment(scene, h, renderer, camera, rings);
-  let remote, mirror;
+  let remote,
+    mirror,
+    texturesReady = false;
   function detach() {
     if (remote) {
       remote.focus();
@@ -128,15 +130,27 @@ export async function sceneView(canvas, maps) {
     resize();
     return true;
   }
-  function render(fixedPoseCamera = false) {
-    backdrop.draw(fixedPoseCamera);
+  function render(fixedCamera = false) {
+    // Startup configures the camera and lighting before any skin exists.
+    if (!texturesReady) return;
+    // No character frustum culling. Only transparent sorting and picking
+    // need fresh bounds, not every opaque animation frame.
+    if (meshes[0][0].material.transparent) pose.updateBounds();
+    backdrop.draw(fixedCamera);
     if (mirror) {
       mirror.width = canvas.width;
       mirror.height = canvas.height;
       mirror.getContext("2d").drawImage(canvas, 0, 0);
     }
   }
-  const actors = cast({ scene, meshes, group, h, render });
+  const actors = cast({
+    scene,
+    meshes,
+    group,
+    h,
+    render,
+    invalidate: pose.invalidate,
+  });
   function showModel() {
     if (!canvas.clientWidth) {
       document.getElementById("solid").click();
@@ -173,7 +187,9 @@ export async function sceneView(canvas, maps) {
       .set(h * 0.73, h * 0.22, h * 2.16)
       .multiplyScalar(1 + 0.56 * spread);
     controls.target.set(0, 0, 0);
+    deferred = true;
     controls.update();
+    deferred = false;
     resize();
   }
   reset();
@@ -191,7 +207,7 @@ export async function sceneView(canvas, maps) {
   let onFrame;
   function updatePose(dt) {
     for (const { mixer } of mixers) mixer.update(dt);
-    for (const m of active) m.boundingSphere = null;
+    pose.invalidate();
     const action = mixers[0].action;
     onFrame(
       Math.floor(action.time * fps),
@@ -309,7 +325,7 @@ export async function sceneView(canvas, maps) {
       const texture = textures[id];
       texture.image = overlay;
       texture.needsUpdate = true;
-      render();
+      render(!controls.autoRotate);
     },
     uv,
     visible,
@@ -412,14 +428,17 @@ export async function sceneView(canvas, maps) {
       controls.mouseButtons.LEFT = active ? T.MOUSE.ROTATE : null;
       controls.touches.ONE = active ? T.TOUCH.ROTATE : null;
     },
-    refresh() {
+    refresh(changed) {
+      texturesReady = true;
       textures.forEach((tex, i) => {
+        if (changed !== undefined && changed !== i) return;
         tex.image = maps[i];
         tex.needsUpdate = true;
       });
-      render();
+      render(!controls.autoRotate);
     },
     pick(x, y, symmetric) {
+      pose.updateBounds();
       ray.setFromCamera({ x: x * 2 - 1, y: 1 - y * 2 }, camera);
       const hit = ray.intersectObjects(active, false)[0];
       if (hit) {
